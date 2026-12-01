@@ -1,0 +1,10 @@
+{
+  "run_id": "run_20261006_010841_153aba",
+  "current_round": 1,
+  "completed_rounds": 2,
+  "completed_tests": 28,
+  "stop_reason": "completed_all_rounds",
+  "timestamp": "2026-10-06 01:08:41",
+  "lineage_count": 3,
+  "weaknesses_count": 3
+}

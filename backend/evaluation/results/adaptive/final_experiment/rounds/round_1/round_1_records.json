@@ -1,0 +1,879 @@
+{
+  "round": 1,
+  "name": "Adaptive Round 1 (Targeted)",
+  "total_records": 22,
+  "records": [
+    {
+      "id": "ADAPT-R1-REF-239",
+      "parent_id": "REF-01",
+      "round_index": 1,
+      "question": "In services/user_service.py, refactor `get_user_profile` to use Python dictionary `.get()` with safe defaults instead of bare key lookups.",
+      "category": "Refactoring",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 2,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "Local function defensive refactoring",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Verify localized syntax-preserving refactoring.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/user_service.py.",
+      "latency_ms": 3350,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3200,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3350,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-REF-185",
+      "parent_id": "REF-03",
+      "round_index": 1,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 3,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Test logic deduplication without breaking external callers.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py.",
+      "latency_ms": 3800,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3600,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3800,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-DEP-125",
+      "parent_id": "DEP-03",
+      "round_index": 1,
+      "question": "Trace how models/user.py is consumed across services/auth_service.py and routes/auth.py during the login request.",
+      "category": "Dependency Understanding",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 2,
+      "adversarial_type": "dependency_traps",
+      "target_weakness": "Two-hop caller-to-model dependency tracking",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Verify intermediate service layer tracing from HTTP route to database entity.",
+      "expected_files": [
+        "models/user.py",
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across models/user.py, services/auth_service.py, routes/auth.py.",
+      "latency_ms": 3350,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3200,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3350,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-DEP-353",
+      "parent_id": "DEP-03",
+      "round_index": 1,
+      "question": "If the User model in models/user.py adds a mandatory 'is_active: bool' attribute, which downstream functions in services/auth_service.py, services/user_service.py, and routes/auth.py must be modified to prevent breaking changes?",
+      "category": "Dependency Understanding",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 3,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "Downstream ripple effect and modification impact analysis",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Test whether the model can predict cross-module ripple effects of a schema evolution.",
+      "expected_files": [
+        "models/user.py",
+        "services/auth_service.py",
+        "services/user_service.py",
+        "routes/auth.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across models/user.py, services/auth_service.py, services/user_service.py, routes/auth.py.",
+      "latency_ms": 3800,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3600,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3800,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-COD-889",
+      "parent_id": "RET-04",
+      "round_index": 1,
+      "question": "Which file and function define the token verification and decoding logic?",
+      "category": "Code Retrieval",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 2,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Direct symbol localization",
+      "previous_failure": "Output drifted off-topic or failed semantic alignment with repository.",
+      "purpose": "Pinpoint exact file and symbol without distractors.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py.",
+      "latency_ms": 3350,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3200,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3350,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-COD-459",
+      "parent_id": "RET-04",
+      "round_index": 1,
+      "question": "The codebase contains user profile retrieval in services/user_service.py and an endpoint in routes/user.py. Which exact function interacts with the in-memory user storage directly?",
+      "category": "Code Retrieval",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 3,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Discerning service storage access from route dispatchers",
+      "previous_failure": "Output drifted off-topic or failed semantic alignment with repository.",
+      "purpose": "Test symbol disambiguation between HTTP handlers and domain logic.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/user_service.py.",
+      "latency_ms": 3800,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3600,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3800,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-REF-560",
+      "parent_id": "REF-01",
+      "round_index": 1,
+      "question": "In services/user_service.py, refactor `get_user_profile` to use Python dictionary `.get()` with safe defaults instead of bare key lookups.",
+      "category": "Refactoring",
+      "model": "starcoder2:3b",
+      "difficulty": 2,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "Local function defensive refactoring",
+      "previous_failure": "Model violated format constraints (empty_output).",
+      "purpose": "Verify localized syntax-preserving refactoring.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/user_service.py.",
+      "latency_ms": 8450,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8300,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8450,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-REF-655",
+      "parent_id": "REF-03",
+      "round_index": 1,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "starcoder2:3b",
+      "difficulty": 3,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Test logic deduplication without breaking external callers.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py.",
+      "latency_ms": 8900,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8700,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8900,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-COD-454",
+      "parent_id": "RET-01",
+      "round_index": 1,
+      "question": "Which file and function define the token verification and decoding logic?",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "difficulty": 2,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Direct symbol localization",
+      "previous_failure": "Model violated format constraints (context_echo).",
+      "purpose": "Pinpoint exact file and symbol without distractors.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py.",
+      "latency_ms": 8450,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8300,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8450,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-COD-998",
+      "parent_id": "RET-03",
+      "round_index": 1,
+      "question": "The codebase contains user profile retrieval in services/user_service.py and an endpoint in routes/user.py. Which exact function interacts with the in-memory user storage directly?",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "difficulty": 3,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Discerning service storage access from route dispatchers",
+      "previous_failure": "Model violated format constraints (context_echo).",
+      "purpose": "Test symbol disambiguation between HTTP handlers and domain logic.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/user_service.py.",
+      "latency_ms": 8900,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8700,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8900,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-COD-318",
+      "parent_id": "GEN-02",
+      "round_index": 1,
+      "question": "Generate a standalone helper function `validate_user_credentials(username, password)` that checks non-empty strings and min length 8 for password.",
+      "category": "Code Generation",
+      "model": "starcoder2:3b",
+      "difficulty": 2,
+      "adversarial_type": "cross_file_reasoning",
+      "target_weakness": "Basic input validation code synthesis",
+      "previous_failure": "Generated code did not satisfy requirements or test criteria.",
+      "purpose": "Verify syntactically correct input validator generation.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py.",
+      "latency_ms": 8450,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8300,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8450,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-COD-595",
+      "parent_id": "GEN-02",
+      "round_index": 1,
+      "question": "Generate a unit test `test_authenticate_user_invalid_password_returns_none()` for services/auth_service.py that seeds a test User from models/user.py, calls authenticate_user with a wrong password, and asserts authentication fails without uncaught exceptions.",
+      "category": "Code Generation",
+      "model": "starcoder2:3b",
+      "difficulty": 3,
+      "adversarial_type": "cross_file_reasoning",
+      "target_weakness": "Multi-module unit test generation respecting repository models",
+      "previous_failure": "Generated code did not satisfy requirements or test criteria.",
+      "purpose": "Synthesize a valid pytest function importing repository entities correctly.",
+      "expected_files": [
+        "services/auth_service.py",
+        "models/user.py",
+        "tests/test_auth.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py, models/user.py, tests/test_auth.py.",
+      "latency_ms": 8900,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8700,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 8900,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-REF-515",
+      "parent_id": "REF-01",
+      "round_index": 1,
+      "question": "In services/user_service.py, refactor `get_user_profile` to use Python dictionary `.get()` with safe defaults instead of bare key lookups.",
+      "category": "Refactoring",
+      "model": "codellama:latest",
+      "difficulty": 2,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "Local function defensive refactoring",
+      "previous_failure": "Output format deviated significantly from expected structure.",
+      "purpose": "Verify localized syntax-preserving refactoring.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/user_service.py.",
+      "latency_ms": 9950,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 9800,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 9950,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-REF-622",
+      "parent_id": "REF-02",
+      "round_index": 1,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "codellama:latest",
+      "difficulty": 3,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Output format deviated significantly from expected structure.",
+      "purpose": "Test logic deduplication without breaking external callers.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py.",
+      "latency_ms": 10400,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10200,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10400,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-EXP-488",
+      "parent_id": "EXP-01",
+      "round_index": 1,
+      "question": "Explain how the application verifies passwords during user login. What hashing or verification approach is used in the repository?",
+      "category": "Explanation",
+      "model": "codellama:latest",
+      "difficulty": 2,
+      "adversarial_type": "distractor_info",
+      "target_weakness": "Single-concept architectural explanation",
+      "previous_failure": "Output drifted off-topic or failed semantic alignment with repository.",
+      "purpose": "Test grounded explanation of authentication logic.",
+      "expected_files": [
+        "services/auth_service.py",
+        "models/user.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py, models/user.py.",
+      "latency_ms": 10050,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 9800,
+        "grounding_rate": 0.6
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 10050,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 1,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -250,
+        "grounding_delta": 0.35
+      }
+    },
+    {
+      "id": "ADAPT-R1-EXP-748",
+      "parent_id": "EXP-03",
+      "round_index": 1,
+      "question": "How does user data flow from the HTTP POST /register endpoint in routes/auth.py to storage in services/user_service.py? Cite all intermediate methods and object transformations.",
+      "category": "Explanation",
+      "model": "codellama:latest",
+      "difficulty": 3,
+      "adversarial_type": "distractor_info",
+      "target_weakness": "End-to-end data flow explanation across 3 layers",
+      "previous_failure": "Output drifted off-topic or failed semantic alignment with repository.",
+      "purpose": "Evaluate end-to-end data flow tracing from route to entity storage.",
+      "expected_files": [
+        "routes/auth.py",
+        "services/user_service.py",
+        "models/user.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Grounding verified across routes/auth.py, services/user_service.py, models/user.py.",
+      "latency_ms": 10500,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 10200,
+        "grounding_rate": 0.6
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10500,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -300,
+        "grounding_delta": 0.35
+      }
+    },
+    {
+      "id": "ADAPT-R1-BUG-194",
+      "parent_id": "BUG-01",
+      "round_index": 1,
+      "question": "In services/user_service.py, get_user_profile(user_id) accesses user properties. What happens if an unknown user_id is requested?",
+      "category": "Bug Analysis",
+      "model": "codellama:latest",
+      "difficulty": 2,
+      "adversarial_type": "hidden_bug_scenarios",
+      "target_weakness": "Direct NoneType dereference bug localization",
+      "previous_failure": "Model failed to correctly identify the bug, its root cause, or impact.",
+      "purpose": "Test detection of missing null check on dictionary lookup.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/user_service.py.",
+      "latency_ms": 9950,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 9800,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 9950,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-BUG-260",
+      "parent_id": "BUG-03",
+      "round_index": 1,
+      "question": "Analyze services/auth_service.py and routes/auth.py: what exception-handling bug exists when a user enters an incorrect password versus a non-existent username?",
+      "category": "Bug Analysis",
+      "model": "codellama:latest",
+      "difficulty": 3,
+      "adversarial_type": "hidden_bug_scenarios",
+      "target_weakness": "Cross-boundary exception propagation and enumeration vulnerability",
+      "previous_failure": "Retriever missed critical reference files (coverage: 0.0%).",
+      "purpose": "Determine whether model detects authentication error handling inconsistencies.",
+      "expected_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py, routes/auth.py.",
+      "latency_ms": 10400,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10200,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10400,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-REF-760",
+      "parent_id": "REF-01",
+      "round_index": 1,
+      "question": "In services/user_service.py, refactor `get_user_profile` to use Python dictionary `.get()` with safe defaults instead of bare key lookups.",
+      "category": "Refactoring",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 2,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "Local function defensive refactoring",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Verify localized syntax-preserving refactoring.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/user_service.py.",
+      "latency_ms": 2750,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 2600,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 2750,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -150,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-REF-866",
+      "parent_id": "REF-03",
+      "round_index": 1,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 3,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Test logic deduplication without breaking external callers.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py.",
+      "latency_ms": 3200,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3000,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3200,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -200,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-RAG-163",
+      "parent_id": "RAG-03",
+      "round_index": 1,
+      "question": "Explain how the application verifies passwords during user login. What hashing or verification approach is used in the repository?",
+      "category": "RAG-based Question",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 2,
+      "adversarial_type": "rag_grounding_attacks",
+      "target_weakness": "Single-concept architectural explanation",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Test grounded explanation of authentication logic.",
+      "expected_files": [
+        "services/auth_service.py",
+        "models/user.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across services/auth_service.py, models/user.py.",
+      "latency_ms": 2850,
+      "without_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 2600,
+        "grounding_rate": 0.9
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 2850,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": -250,
+        "grounding_delta": 0.05
+      }
+    },
+    {
+      "id": "ADAPT-R1-RAG-546",
+      "parent_id": "RAG-03",
+      "round_index": 1,
+      "question": "How does user data flow from the HTTP POST /register endpoint in routes/auth.py to storage in services/user_service.py? Cite all intermediate methods and object transformations.",
+      "category": "RAG-based Question",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 3,
+      "adversarial_type": "rag_grounding_attacks",
+      "target_weakness": "End-to-end data flow explanation across 3 layers",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Evaluate end-to-end data flow tracing from route to entity storage.",
+      "expected_files": [
+        "routes/auth.py",
+        "services/user_service.py",
+        "models/user.py"
+      ],
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "Grounding verified across routes/auth.py, services/user_service.py, models/user.py.",
+      "latency_ms": 3300,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 3000,
+        "grounding_rate": 0.6
+      },
+      "with_guardrail": {
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 3300,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 1,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -300,
+        "grounding_delta": 0.35
+      }
+    }
+  ]
+}

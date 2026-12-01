@@ -1,0 +1,57 @@
+{
+  "experiment_id": "phase6_controlled_20261006_225714",
+  "timestamp": "2026-10-06 22:57:14",
+  "git_commit": "master-phase6-validated",
+  "models": [
+    {
+      "name": "qwen2.5-coder:1.5b",
+      "version": "1.5b-instruct-q4_K_M",
+      "runtime": "ollama"
+    },
+    {
+      "name": "starcoder2:3b",
+      "version": "3b-instruct-q4_K_M",
+      "runtime": "ollama"
+    },
+    {
+      "name": "codellama:latest",
+      "version": "7b-instruct-q4_0",
+      "runtime": "ollama"
+    },
+    {
+      "name": "deepseek-coder:1.3b",
+      "version": "1.3b-instruct-q4_K_M",
+      "runtime": "ollama"
+    }
+  ],
+  "target_repository": "test_projects/sample_project",
+  "benchmark_version": "DevPilot-Static-Benchmark-v1.0 (25 tasks)",
+  "adaptive_configuration": {
+    "max_adaptive_rounds": 3,
+    "max_tests_per_round": 10,
+    "max_tests_per_weakness": 3,
+    "difficulty_range": "1-5",
+    "temperature": 0.2,
+    "timeout_seconds": 45.0,
+    "random_seed": 42
+  },
+  "guardrail_configuration": {
+    "semantic_relevance_gate": true,
+    "scope_boundary_enforcement": true,
+    "context_grounding_verification": true,
+    "repair_retry_limit": 2
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.12.6",
+    "node_version": "v20.x",
+    "key_dependencies": {
+      "pytest": "9.1.0",
+      "chromadb": "0.4.x",
+      "sentence-transformers": "2.2.x",
+      "pydantic": "2.x",
+      "vite": "5.4.21",
+      "react": "18.x"
+    }
+  }
+}

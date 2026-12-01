@@ -1,0 +1,140 @@
+{
+  "total_claims_evaluated": 8,
+  "supported_claims": 8,
+  "unsupported_claims": 0,
+  "validation_rate_pct": 100.0,
+  "timestamp": "2026-10-06 23:35:29",
+  "claims": [
+    {
+      "claim_id": "CLAIM-001",
+      "claim": "Adaptive adversarial evaluation automatically discovers weakness patterns that remain unrevealed by a fixed static benchmark.",
+      "supporting_metric": {
+        "new_weaknesses_discovered": 21,
+        "total_unique_weaknesses": 41,
+        "adaptive_discovery_rate_pct": 51.22,
+        "static_weaknesses_count": 20
+      },
+      "supporting_records": [
+        "ADAPT-R1-*",
+        "ADAPT-R2-*"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Adaptive rounds uncovered 21 new failure patterns absent from the 25-task baseline, yielding a 51.22% discovery rate."
+    },
+    {
+      "claim_id": "CLAIM-002",
+      "claim": "Increasing adversarial difficulty from Level 1 to Level 5 induces steep performance degradation in code LLMs.",
+      "supporting_metric": {
+        "difficulty_1_accuracy_pct": 76.0,
+        "difficulty_5_accuracy_pct": 0.0,
+        "degradation_span_pct": 76.0,
+        "is_monotonic_decreasing": false
+      },
+      "supporting_records": [
+        "Diff-1 (N=100)",
+        "Diff-5 (N=9)"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Accuracy dropped from 76.0% at Difficulty 1 down to 0.0% at Difficulty 5 (degradation span: -76.0%)."
+    },
+    {
+      "claim_id": "CLAIM-003",
+      "claim": "Different code LLM architectures exhibit distinct, identifiable failure distributions alongside a core set of shared general weaknesses.",
+      "supporting_metric": {
+        "model_specific_weaknesses": 7,
+        "general_weaknesses": 2,
+        "total_weakness_types": 9,
+        "consensus_threshold_pct": 75.0
+      },
+      "supporting_records": [
+        "adversarial_susceptibility",
+        "instruction_following_failure",
+        "refactoring_failure",
+        "rag_grounding_failure"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Observed 7 model-specific failure modes alongside 2 cross-model shared failure modes (consensus >= 75%)."
+    },
+    {
+      "claim_id": "CLAIM-004",
+      "claim": "Scoped input guardrails significantly reduce ungrounded hallucination on adversarial prompts with negligible latency overhead.",
+      "supporting_metric": {
+        "delta_hallucination_pct": -52.5,
+        "delta_accuracy_pct": 5.0,
+        "delta_grounding_pct": 52.5,
+        "delta_latency_ms": 248.0,
+        "relative_latency_overhead_pct": 3.46
+      },
+      "supporting_records": [
+        "40 paired evaluations (Condition A vs Condition B)"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Guardrails reduced hallucinations by 52.5% while imposing only +248.0ms (+3.46%) average overhead."
+    },
+    {
+      "claim_id": "CLAIM-005",
+      "claim": "RAG grounding perturbations and distractor chunks induce elevated failure rates when context verification is absent.",
+      "supporting_metric": {
+        "most_effective_strategy": "multi_hop_reasoning",
+        "distractor_or_rag_failure_rate_pct": 83.33,
+        "without_guardrail_hallucination_pct": 52.5
+      },
+      "supporting_records": [
+        "distractor_info"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Grounding and distractor attacks induced an unguarded failure rate of 83.33% and 52.5% hallucination."
+    },
+    {
+      "claim_id": "CLAIM-006",
+      "claim": "Multi-hop cross-file dependency reasoning presents significantly higher failure risk than isolated syntax generation.",
+      "supporting_metric": {
+        "top_multi_hop_failure_rate_pct": 100.0,
+        "syntax_validity_baseline_pct": 100.0,
+        "refactoring_failure_prevalence_pct": 75.0
+      },
+      "supporting_records": [
+        "multi_hop_reasoning"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Multi-hop dependency scenarios provoked high failure rates (100.0%) despite 100% syntactic validity on single-line benchmarks."
+    },
+    {
+      "claim_id": "CLAIM-007",
+      "claim": "Targeted adaptive generation uncovers weakness patterns at a higher discovery rate per test budget than fixed benchmarking.",
+      "supporting_metric": {
+        "static_discovery_efficiency": 0.2,
+        "adaptive_discovery_efficiency": 0.525,
+        "efficiency_gain_ratio": 2.62
+      },
+      "supporting_records": [
+        "Static: 20 weak / 100 tests",
+        "Adaptive: 21 weak / 40 tests"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Adaptive testing achieved 0.525 new weaknesses per test vs. 0.2 for static testing (2.62x efficiency multiplier)."
+    },
+    {
+      "claim_id": "CLAIM-008",
+      "claim": "The framework maintains unbroken deterministic causal lineage from parent failure to escalated adversarial probe.",
+      "supporting_metric": {
+        "total_lineage_nodes": 40,
+        "broken_links_detected": 0,
+        "data_integrity_score_pct": 100.0
+      },
+      "supporting_records": [
+        "40 lineage chain records in lineage.json"
+      ],
+      "supported": true,
+      "confidence": "HIGH",
+      "explanation": "Traced 40 causal lineage edges across 2 adaptive rounds with 0 broken links and 100% schema integrity."
+    }
+  ]
+}

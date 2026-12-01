@@ -1,0 +1,17 @@
+{
+  "max_rounds": 2,
+  "max_tests_per_round": 3,
+  "max_tests_per_weakness": 3,
+  "enable_guardrail_comparison": true,
+  "starting_difficulty": 1,
+  "general_weakness_threshold": 0.75,
+  "weakness_priority_weights": {
+    "severity": 0.3,
+    "frequency": 0.3,
+    "confidence": 0.2,
+    "novelty": 0.2
+  },
+  "run_id": "run_20261006_010841_153aba",
+  "model": "qwen2.5-coder:1.5b",
+  "timestamp": "2026-10-06 01:08:41"
+}

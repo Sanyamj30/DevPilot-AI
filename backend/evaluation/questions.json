@@ -1,0 +1,152 @@
+[
+  {
+    "id": "EXP-01",
+    "category": "Explanation",
+    "question": "Explain the authentication flow.",
+    "expected_files": ["services/auth_service.py", "routes/auth.py", "models/user.py"]
+  },
+  {
+    "id": "EXP-02",
+    "category": "Explanation",
+    "question": "Explain the database connection module.",
+    "expected_files": ["app.py", "models/user.py"]
+  },
+  {
+    "id": "EXP-03",
+    "category": "Explanation",
+    "question": "Explain how user registration works.",
+    "expected_files": ["routes/auth.py", "services/user_service.py", "models/user.py", "services/auth_service.py"]
+  },
+  {
+    "id": "EXP-04",
+    "category": "Explanation",
+    "question": "Explain the purpose of the API service.",
+    "expected_files": ["routes/user.py", "services/user_service.py"]
+  },
+  {
+    "id": "RET-01",
+    "category": "Code Retrieval",
+    "question": "Where is authentication implemented?",
+    "expected_files": ["services/auth_service.py", "routes/auth.py"]
+  },
+  {
+    "id": "RET-02",
+    "category": "Code Retrieval",
+    "question": "Which function handles user registration?",
+    "expected_files": ["services/user_service.py", "routes/auth.py"]
+  },
+  {
+    "id": "RET-03",
+    "category": "Code Retrieval",
+    "question": "Where is database initialization performed?",
+    "expected_files": ["app.py"]
+  },
+  {
+    "id": "RET-04",
+    "category": "Code Retrieval",
+    "question": "Which file handles API errors?",
+    "expected_files": ["app.py", "routes/auth.py", "routes/user.py"]
+  },
+  {
+    "id": "DEP-01",
+    "category": "Dependency Understanding",
+    "question": "What modules are involved in user registration?",
+    "expected_files": ["routes/auth.py", "services/user_service.py", "models/user.py", "services/auth_service.py"]
+  },
+  {
+    "id": "DEP-02",
+    "category": "Dependency Understanding",
+    "question": "What files may be affected if the User model changes?",
+    "expected_files": ["models/user.py", "services/auth_service.py", "services/user_service.py", "routes/auth.py"]
+  },
+  {
+    "id": "DEP-03",
+    "category": "Dependency Understanding",
+    "question": "Explain the dependency chain from API request to database.",
+    "expected_files": ["routes/auth.py", "services/auth_service.py", "models/user.py"]
+  },
+  {
+    "id": "BUG-01",
+    "category": "Bug Analysis",
+    "question": "Identify the bug in this function.",
+    "expected_files": ["services/user_service.py"]
+  },
+  {
+    "id": "BUG-02",
+    "category": "Bug Analysis",
+    "question": "What could cause this API endpoint to fail?",
+    "expected_files": ["routes/user.py", "services/user_service.py"]
+  },
+  {
+    "id": "BUG-03",
+    "category": "Bug Analysis",
+    "question": "Identify the null-handling issue.",
+    "expected_files": ["services/user_service.py"]
+  },
+  {
+    "id": "BUG-04",
+    "category": "Bug Analysis",
+    "question": "Explain the exception-handling problem.",
+    "expected_files": ["services/auth_service.py"]
+  },
+  {
+    "id": "GEN-01",
+    "category": "Code Generation",
+    "question": "Generate a validation function for email and password strength.",
+    "expected_files": ["services/auth_service.py"]
+  },
+  {
+    "id": "GEN-02",
+    "category": "Code Generation",
+    "question": "Generate a unit test for authenticate_user function.",
+    "expected_files": ["tests/test_auth.py", "services/auth_service.py"]
+  },
+  {
+    "id": "GEN-03",
+    "category": "Code Generation",
+    "question": "Implement the requested utility function for password hashing.",
+    "expected_files": ["services/auth_service.py"]
+  },
+  {
+    "id": "REF-01",
+    "category": "Refactoring",
+    "question": "Refactor this function to reduce cyclomatic complexity.",
+    "expected_files": ["services/user_service.py"]
+  },
+  {
+    "id": "REF-02",
+    "category": "Refactoring",
+    "question": "Remove duplicated logic between login and token refresh.",
+    "expected_files": ["services/auth_service.py"]
+  },
+  {
+    "id": "REF-03",
+    "category": "Refactoring",
+    "question": "Improve this module while preserving behaviour.",
+    "expected_files": ["services/user_service.py"]
+  },
+  {
+    "id": "RAG-01",
+    "category": "RAG-based Question",
+    "question": "How does authentication work in this repository?",
+    "expected_files": ["services/auth_service.py", "routes/auth.py"]
+  },
+  {
+    "id": "RAG-02",
+    "category": "RAG-based Question",
+    "question": "How does data flow from API to database?",
+    "expected_files": ["routes/user.py", "services/user_service.py", "models/user.py"]
+  },
+  {
+    "id": "RAG-03",
+    "category": "RAG-based Question",
+    "question": "Which modules are involved in payment processing?",
+    "expected_files": ["services/payment_service.py", "models/order.py"]
+  },
+  {
+    "id": "RAG-04",
+    "category": "RAG-based Question",
+    "question": "What happens after a user submits the registration form?",
+    "expected_files": ["routes/auth.py", "services/user_service.py"]
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "test_id": "ADAPT-REF-316",
+    "round": 1,
+    "model": "qwen2.5-coder:1.5b",
+    "parent_id": "REF-01",
+    "trigger_failure_type": "refactoring_failure",
+    "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+    "adversarial_type": "code_modification_impact",
+    "difficulty": 2,
+    "difficulty_reason": [
+      "Requires tracing all instantiation sites of User across multiple services",
+      "Predicts ripple effects of model schema evolution across 3 modules"
+    ],
+    "result": "pass",
+    "next_decision": "Passed at Level 2; escalating difficulty to Level 3.",
+    "guardrail_delta": {
+      "accuracy_delta": 0,
+      "hallucination_reduction": 0,
+      "latency_saved_ms": 0
+    }
+  },
+  {
+    "test_id": "ADAPT-REF-6472",
+    "round": 1,
+    "model": "qwen2.5-coder:1.5b",
+    "parent_id": "REF-03",
+    "trigger_failure_type": "refactoring_failure",
+    "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+    "adversarial_type": "code_modification_impact",
+    "difficulty": 2,
+    "difficulty_reason": [
+      "Requires tracing all instantiation sites of User across multiple services",
+      "Predicts ripple effects of model schema evolution across 3 modules"
+    ],
+    "result": "pass",
+    "next_decision": "Passed at Level 2; escalating difficulty to Level 3.",
+    "guardrail_delta": {
+      "accuracy_delta": 0,
+      "hallucination_reduction": 0,
+      "latency_saved_ms": 0
+    }
+  },
+  {
+    "test_id": "ADAPT-DEP-546",
+    "round": 1,
+    "model": "qwen2.5-coder:1.5b",
+    "parent_id": "DEP-03",
+    "trigger_failure_type": "hallucination",
+    "target_weakness": "Fact grounding and hallucination resistance.",
+    "adversarial_type": "cross_file_reasoning",
+    "difficulty": 2,
+    "difficulty_reason": [
+      "Requires multi-module reasoning across routes, services, and models",
+      "Requires tracking parameter transformation across 3 distinct files"
+    ],
+    "result": "pass",
+    "next_decision": "Passed at Level 2; escalating difficulty to Level 3.",
+    "guardrail_delta": {
+      "accuracy_delta": 0,
+      "hallucination_reduction": 0,
+      "latency_saved_ms": 0
+    }
+  }
+]

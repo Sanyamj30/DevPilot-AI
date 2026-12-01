@@ -1,0 +1,21 @@
+{
+  "project": "DevPilot AI",
+  "experiment_id": "phase6_controlled_20261006_225714",
+  "benchmark_version": "DevPilot-Static-Benchmark-v1.0 (25 tasks)",
+  "freeze_date": "2026-10-06",
+  "models_evaluated": [
+    "qwen2.5-coder:1.5b",
+    "starcoder2:3b",
+    "codellama:latest",
+    "deepseek-coder:1.3b"
+  ],
+  "total_evaluations": 140,
+  "baseline_evaluations": 100,
+  "adaptive_evaluations": 40,
+  "canonical_dataset_path": "backend/evaluation/results/adaptive/final_experiment/",
+  "reproducibility_command": "python backend/evaluation/run_phase6_experiment.py",
+  "analysis_command": "python backend/evaluation/research_analysis.py",
+  "claim_verification_command": "python backend/evaluation/claim_checker.py",
+  "test_command": "pytest tests/ -v",
+  "status": "REPRODUCIBLE & VERIFIED"
+}

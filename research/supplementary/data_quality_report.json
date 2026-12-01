@@ -1,0 +1,13 @@
+{
+  "total_records": 140,
+  "valid_records": 140,
+  "invalid_records": 0,
+  "duplicate_records": 0,
+  "missing_fields": 0,
+  "lineage_errors": 0,
+  "metric_errors": 0,
+  "unresolved_issues": 0,
+  "quality_score_pct": 100.0,
+  "issues": [],
+  "audit_timestamp": "2026-10-06 23:33:32"
+}

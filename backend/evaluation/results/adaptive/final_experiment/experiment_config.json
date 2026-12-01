@@ -1,0 +1,22 @@
+{
+  "experiment_id": "phase6_controlled_20261006_225714",
+  "timestamp": "2026-10-06 22:57:14",
+  "models": [
+    "qwen2.5-coder:1.5b",
+    "starcoder2:3b",
+    "codellama:latest",
+    "deepseek-coder:1.3b"
+  ],
+  "max_adaptive_rounds": 3,
+  "max_tests_per_round": 6,
+  "tests_per_weakness": 2,
+  "difficulty_range": [
+    1,
+    5
+  ],
+  "enable_guardrail_comparison": true,
+  "repository": "test_projects/sample_project",
+  "benchmark_version": "DevPilot-v1.0 (25 questions)",
+  "general_weakness_threshold": 0.75,
+  "seed": 42
+}

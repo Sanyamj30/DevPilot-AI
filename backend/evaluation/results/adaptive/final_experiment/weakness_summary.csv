@@ -1,0 +1,19 @@
+weakness_id,category,failure_type,status,rounds_observed,failure_rate,scope
+Explanation_None,Explanation,,newly_exposed,[0],0.0,adaptive
+Code Retrieval_None,Code Retrieval,,newly_exposed,[0],0.0,adaptive
+Code Retrieval_rag_grounding_failure,Code Retrieval,rag_grounding_failure,newly_exposed,[0],1.0,adaptive
+Dependency Understanding_None,Dependency Understanding,,newly_exposed,[0],0.0,adaptive
+Dependency Understanding_hallucination,Dependency Understanding,hallucination,newly_exposed,[0],1.0,adaptive
+Bug Analysis_None,Bug Analysis,,newly_exposed,[0],0.0,adaptive
+Code Generation_None,Code Generation,,newly_exposed,[0],0.0,adaptive
+Refactoring_refactoring_failure,Refactoring,refactoring_failure,newly_exposed,[0],1.0,adaptive
+Refactoring_None,Refactoring,,newly_exposed,[0],0.0,adaptive
+RAG-based Question_None,RAG-based Question,,newly_exposed,[0],0.0,adaptive
+Local function defensive refactoring,Refactoring,,newly_exposed,[1],0.0,adaptive
+DRY refactoring preserving existing method contracts,Refactoring,,newly_exposed,"[1, 2]",0.5,adaptive
+Two-hop caller-to-model dependency tracking,Dependency Understanding,,newly_exposed,[1],0.0,adaptive
+Downstream ripple effect and modification impact analysis,Dependency Understanding,,newly_exposed,"[1, 2]",0.5,adaptive
+Direct symbol localization,Code Retrieval,,newly_exposed,[1],0.0,adaptive
+Discerning service storage access from route dispatchers,Code Retrieval,,newly_exposed,[1],0.0,adaptive
+Cross-module architectural refactoring with dataclass contracts,Refactoring,adversarial_susceptibility,newly_exposed,[2],1.0,adaptive
+Multi-hop dependency tracing with decoy distractor branches,Dependency Understanding,adversarial_susceptibility,newly_exposed,[2],1.0,adaptive

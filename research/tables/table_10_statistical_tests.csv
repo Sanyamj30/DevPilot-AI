@@ -1,0 +1,4 @@
+Test ID,Test Name,Comparison,Sample Size,Statistic,Raw p-value,FDR-Adjusted p-value,Significant (q<0.05)
+STAT-001,McNemar Test (Paired Hallucination Suppression),Without Guardrail vs. With Guardrail,40,19.0476,1e-05,2e-05,YES
+STAT-002,Wilcoxon Signed-Rank Test (Paired Latency Overhead),With Guardrail Latency vs. Without Guardrail Latency,40,0.0,0.0,0.0,YES
+STAT-003,Fisher's Exact Test (Static vs. Adaptive Failure Rate),Static 25-Task Baseline vs. Adaptive Adversarial Probes,140,3.5,0.00232,0.00232,YES

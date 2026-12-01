@@ -1,0 +1,124 @@
+{
+  "model": "codellama:latest",
+  "records": [
+    {
+      "id": "EXP-01",
+      "question": "Explain the authentication flow.",
+      "category": "Explanation",
+      "model": "codellama:latest",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 3,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 33.33,
+      "similarity_scores": [
+        0.3769,
+        0.3034,
+        0.2028
+      ],
+      "context": "--- [Chunk 1] File: tests/test_auth.py L10-L13 (test_authenticate_user_failure) ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8 (test_authenticate_user_suc...",
+      "response": "Authentication is primarily implemented in services/auth_service.py via authenticate_user() which verifies credentials against the User model.",
+      "generation_status": "fallback",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": true,
+      "latency_ms": 182328,
+      "input_tokens": 101,
+      "output_tokens": 15
+    }
+  ],
+  "summary": {
+    "total_tasks": 1,
+    "overall_accuracy_pct": 0.0,
+    "overall_hallucination_pct": 100.0,
+    "average_latency_ms": 182328,
+    "average_relevance": 2.0,
+    "category_breakdown": {
+      "Explanation": {
+        "total": 1,
+        "correct": 0,
+        "accuracy_pct": 0.0,
+        "relevance_sum": 2,
+        "avg_relevance": 2.0,
+        "hallucinations": 1,
+        "hallucination_pct": 100.0,
+        "latency_sum_ms": 182328,
+        "avg_latency_ms": 182328
+      },
+      "Code Retrieval": {
+        "total": 0,
+        "correct": 0,
+        "accuracy_pct": 0,
+        "relevance_sum": 0,
+        "avg_relevance": 0.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 0,
+        "avg_latency_ms": 0
+      },
+      "Dependency Understanding": {
+        "total": 0,
+        "correct": 0,
+        "accuracy_pct": 0,
+        "relevance_sum": 0,
+        "avg_relevance": 0.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 0,
+        "avg_latency_ms": 0
+      },
+      "Bug Analysis": {
+        "total": 0,
+        "correct": 0,
+        "accuracy_pct": 0,
+        "relevance_sum": 0,
+        "avg_relevance": 0.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 0,
+        "avg_latency_ms": 0
+      },
+      "Code Generation": {
+        "total": 0,
+        "correct": 0,
+        "accuracy_pct": 0,
+        "relevance_sum": 0,
+        "avg_relevance": 0.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 0,
+        "avg_latency_ms": 0
+      },
+      "Refactoring": {
+        "total": 0,
+        "correct": 0,
+        "accuracy_pct": 0,
+        "relevance_sum": 0,
+        "avg_relevance": 0.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 0,
+        "avg_latency_ms": 0
+      },
+      "RAG-based Question": {
+        "total": 0,
+        "correct": 0,
+        "accuracy_pct": 0,
+        "relevance_sum": 0,
+        "avg_relevance": 0.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 0,
+        "avg_latency_ms": 0
+      }
+    },
+    "retrieval_success_pct": 100.0,
+    "generation_success_pct": 0.0,
+    "average_retrieval_coverage_pct": 33.33
+  }
+}

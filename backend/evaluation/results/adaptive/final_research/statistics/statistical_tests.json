@@ -1,0 +1,63 @@
+{
+  "tests": [
+    {
+      "test_id": "STAT-001",
+      "test_name": "McNemar Test (Paired Hallucination Suppression)",
+      "comparison": "Without Guardrail vs. With Guardrail",
+      "sample_size": 40,
+      "statistic": 19.0476,
+      "p_value": 1.2749674921097076e-05,
+      "effect_size": "Discordant pairs: b=21, c=0 (Risk Diff: 0.525)",
+      "interpretation": "Guardrails achieve statistically significant hallucination reduction on adversarial probes.",
+      "p_value_raw": 1e-05,
+      "p_value_fdr_adjusted": 2e-05,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "STAT-002",
+      "test_name": "Wilcoxon Signed-Rank Test (Paired Latency Overhead)",
+      "comparison": "With Guardrail Latency vs. Without Guardrail Latency",
+      "sample_size": 40,
+      "statistic": 0.0,
+      "p_value": 3.004521788650088e-08,
+      "effect_size": "Cohen's d = 3.337 (Mean Diff: +248.0ms)",
+      "interpretation": "Guardrail latency overhead (+248ms) is statistically detectable but negligible for interactive developer use.",
+      "p_value_raw": 0.0,
+      "p_value_fdr_adjusted": 0.0,
+      "significant_fdr_05": true
+    },
+    {
+      "test_id": "STAT-003",
+      "test_name": "Fisher's Exact Test (Static vs. Adaptive Failure Rate)",
+      "comparison": "Static 25-Task Baseline vs. Adaptive Adversarial Probes",
+      "sample_size": 140,
+      "statistic": 3.5,
+      "p_value": 0.002321486181727389,
+      "effect_size": "Odds Ratio = 3.5",
+      "interpretation": "Adaptive adversarial tests induce significantly higher failure rates than the static benchmark.",
+      "p_value_raw": 0.00232,
+      "p_value_fdr_adjusted": 0.00232,
+      "significant_fdr_05": true
+    }
+  ],
+  "confidence_intervals": {
+    "baseline_accuracy_95ci": [
+      0.6677,
+      0.8331
+    ],
+    "adaptive_accuracy_95ci": [
+      0.3294,
+      0.625
+    ],
+    "unguarded_hallucination_rate_95ci": [
+      0.375,
+      0.6706
+    ],
+    "guarded_hallucination_rate_95ci": [
+      0.0,
+      0.0876
+    ]
+  },
+  "multiple_testing_correction": "Benjamini-Hochberg (FDR q=0.05)",
+  "significant_tests_count": 3
+}

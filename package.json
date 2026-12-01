@@ -1,0 +1,19 @@
+{
+  "name": "devpilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "desktop": "electron electron/main.cjs",
+    "dev": "npm --prefix frontend run dev",
+    "backend": "python backend/app.py",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "test": "pytest tests/ && pytest test_projects/sample_project/tests/",
+    "lint": "flake8 backend tests test_projects --count --select=E9,F63,F7,F82 --show-source",
+    "ci": "npm run test && npm run build"
+  },
+  "devDependencies": {
+    "electron": "^41.7.1"
+  }
+}

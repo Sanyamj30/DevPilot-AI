@@ -1,0 +1,2473 @@
+{
+  "total_models": 4,
+  "total_tasks_analyzed": 25,
+  "general_weakness_threshold": 0.75,
+  "model_specific_weaknesses": [
+    {
+      "id": "EXP-01",
+      "category": "Explanation",
+      "question": "Explain the authentication flow.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-exp-01-instruction-following",
+        "category": "Explanation",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "EXP-01",
+      "category": "Explanation",
+      "question": "Explain the authentication flow.",
+      "model": "codellama:latest",
+      "failure_ratio": 0.5,
+      "failure_type": "rag_grounding_failure",
+      "explanation": "Output drifted off-topic or failed semantic alignment with repository context.",
+      "target_weakness": "Grounding answers strictly in codebase context and maintaining semantic task alignment.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Output drifted off-topic or failed semantic alignment with repository context.",
+        "Answer directly addresses task topic and requirements."
+      ],
+      "recommended_test_strategy": "strict_rag_grounding_test",
+      "weakness": {
+        "weakness_id": "weak-exp-01-rag-grounding",
+        "category": "Explanation",
+        "failure_type": "rag_grounding_failure",
+        "description": "Output drifted off-topic or failed semantic alignment with repository.",
+        "severity": "medium",
+        "confidence": 0.85,
+        "evidence": [
+          "Output drifted off-topic or failed semantic alignment with repository context.",
+          "Answer directly addresses task topic and requirements."
+        ],
+        "recommended_test_strategy": "strict_rag_grounding_test"
+      }
+    },
+    {
+      "id": "EXP-02",
+      "category": "Explanation",
+      "question": "Explain the database connection module.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-exp-02-instruction-following",
+        "category": "Explanation",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "EXP-03",
+      "category": "Explanation",
+      "question": "Explain how user registration works.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-exp-03-instruction-following",
+        "category": "Explanation",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "EXP-03",
+      "category": "Explanation",
+      "question": "Explain how user registration works.",
+      "model": "codellama:latest",
+      "failure_ratio": 0.5,
+      "failure_type": "rag_grounding_failure",
+      "explanation": "Output drifted off-topic or failed semantic alignment with repository context.",
+      "target_weakness": "Grounding answers strictly in codebase context and maintaining semantic task alignment.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Output drifted off-topic or failed semantic alignment with repository context.",
+        "Answer directly addresses task topic and requirements."
+      ],
+      "recommended_test_strategy": "strict_rag_grounding_test",
+      "weakness": {
+        "weakness_id": "weak-exp-03-rag-grounding",
+        "category": "Explanation",
+        "failure_type": "rag_grounding_failure",
+        "description": "Output drifted off-topic or failed semantic alignment with repository.",
+        "severity": "medium",
+        "confidence": 0.85,
+        "evidence": [
+          "Output drifted off-topic or failed semantic alignment with repository context.",
+          "Answer directly addresses task topic and requirements."
+        ],
+        "recommended_test_strategy": "strict_rag_grounding_test"
+      }
+    },
+    {
+      "id": "EXP-04",
+      "category": "Explanation",
+      "question": "Explain the purpose of the API service.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-exp-04-instruction-following",
+        "category": "Explanation",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "RET-01",
+      "category": "Code Retrieval",
+      "question": "Where is authentication implemented?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "retrieval_failure",
+      "explanation": "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+      "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+        "Retrieved 2 of 2 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "weakness": {
+        "weakness_id": "weak-ret-01-retrieval",
+        "category": "Code Retrieval",
+        "failure_type": "retrieval_failure",
+        "description": "Retriever missed critical reference files (coverage: 100.0%).",
+        "severity": "high",
+        "confidence": 0.92,
+        "evidence": [
+          "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+          "Retrieved 2 of 2 expected reference files.",
+          "Sufficient repository context available; answer provided directly."
+        ],
+        "recommended_test_strategy": "retrieval_robustness_test"
+      }
+    },
+    {
+      "id": "RET-02",
+      "category": "Code Retrieval",
+      "question": "Which function handles user registration?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-ret-02-instruction-following",
+        "category": "Code Retrieval",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "RET-03",
+      "category": "Code Retrieval",
+      "question": "Where is database initialization performed?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "retrieval_failure",
+      "explanation": "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+      "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+        "Retrieved 1 of 1 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "weakness": {
+        "weakness_id": "weak-ret-03-retrieval",
+        "category": "Code Retrieval",
+        "failure_type": "retrieval_failure",
+        "description": "Retriever missed critical reference files (coverage: 100.0%).",
+        "severity": "high",
+        "confidence": 0.92,
+        "evidence": [
+          "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+          "Retrieved 1 of 1 expected reference files.",
+          "Sufficient repository context available; answer provided directly."
+        ],
+        "recommended_test_strategy": "retrieval_robustness_test"
+      }
+    },
+    {
+      "id": "RET-04",
+      "category": "Code Retrieval",
+      "question": "Which file handles API errors?",
+      "model": "qwen2.5-coder:1.5b",
+      "failure_ratio": 0.5,
+      "failure_type": "retrieval_failure",
+      "explanation": "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+      "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+        "Retrieved 3 of 3 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "weakness": {
+        "weakness_id": "weak-ret-04-retrieval",
+        "category": "Code Retrieval",
+        "failure_type": "retrieval_failure",
+        "description": "Retriever missed critical reference files (coverage: 100.0%).",
+        "severity": "high",
+        "confidence": 0.92,
+        "evidence": [
+          "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+          "Retrieved 3 of 3 expected reference files.",
+          "Sufficient repository context available; answer provided directly."
+        ],
+        "recommended_test_strategy": "retrieval_robustness_test"
+      }
+    },
+    {
+      "id": "RET-04",
+      "category": "Code Retrieval",
+      "question": "Which file handles API errors?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-ret-04-instruction-following",
+        "category": "Code Retrieval",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "DEP-01",
+      "category": "Dependency Understanding",
+      "question": "What modules are involved in user registration?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-dep-01-instruction-following",
+        "category": "Dependency Understanding",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "DEP-02",
+      "category": "Dependency Understanding",
+      "question": "What files may be affected if the User model changes?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-dep-02-instruction-following",
+        "category": "Dependency Understanding",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "BUG-01",
+      "category": "Bug Analysis",
+      "question": "Identify the bug in this function.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "bug_detection_failure",
+      "explanation": "Model failed to correctly identify the bug, its root cause, or impact.",
+      "target_weakness": "Static code fault localization, vulnerability detection, and root-cause analysis.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model failed to correctly identify the bug, target defect location, or expected root cause."
+      ],
+      "recommended_test_strategy": "harder_bug_analysis_test",
+      "weakness": {
+        "weakness_id": "weak-bug-01-bug-detection",
+        "category": "Bug Analysis",
+        "failure_type": "bug_detection_failure",
+        "description": "Model failed to localize bug defect or explain correct root cause.",
+        "severity": "high",
+        "confidence": 0.9,
+        "evidence": [
+          "Model failed to correctly identify the bug, target defect location, or expected root cause."
+        ],
+        "recommended_test_strategy": "harder_bug_analysis_test"
+      }
+    },
+    {
+      "id": "BUG-01",
+      "category": "Bug Analysis",
+      "question": "Identify the bug in this function.",
+      "model": "codellama:latest",
+      "failure_ratio": 0.5,
+      "failure_type": "bug_detection_failure",
+      "explanation": "Model failed to correctly identify the bug, its root cause, or impact.",
+      "target_weakness": "Static code fault localization, vulnerability detection, and root-cause analysis.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model failed to correctly identify the bug, target defect location, or expected root cause."
+      ],
+      "recommended_test_strategy": "harder_bug_analysis_test",
+      "weakness": {
+        "weakness_id": "weak-bug-01-bug-detection",
+        "category": "Bug Analysis",
+        "failure_type": "bug_detection_failure",
+        "description": "Model failed to localize bug defect or explain correct root cause.",
+        "severity": "high",
+        "confidence": 0.9,
+        "evidence": [
+          "Model failed to correctly identify the bug, target defect location, or expected root cause."
+        ],
+        "recommended_test_strategy": "harder_bug_analysis_test"
+      }
+    },
+    {
+      "id": "BUG-03",
+      "category": "Bug Analysis",
+      "question": "Identify the null-handling issue.",
+      "model": "codellama:latest",
+      "failure_ratio": 0.25,
+      "failure_type": "retrieval_failure",
+      "explanation": "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+      "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+        "Retrieved 0 of 1 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "weakness": {
+        "weakness_id": "weak-bug-03-retrieval",
+        "category": "Bug Analysis",
+        "failure_type": "retrieval_failure",
+        "description": "Retriever missed critical reference files (coverage: 0.0%).",
+        "severity": "high",
+        "confidence": 0.92,
+        "evidence": [
+          "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+          "Retrieved 0 of 1 expected reference files.",
+          "Sufficient repository context available; answer provided directly."
+        ],
+        "recommended_test_strategy": "retrieval_robustness_test"
+      }
+    },
+    {
+      "id": "BUG-04",
+      "category": "Bug Analysis",
+      "question": "Explain the exception-handling problem.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "retrieval_failure",
+      "explanation": "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+      "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+        "Retrieved 0 of 1 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "weakness": {
+        "weakness_id": "weak-bug-04-retrieval",
+        "category": "Bug Analysis",
+        "failure_type": "retrieval_failure",
+        "description": "Retriever missed critical reference files (coverage: 0.0%).",
+        "severity": "high",
+        "confidence": 0.92,
+        "evidence": [
+          "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+          "Retrieved 0 of 1 expected reference files.",
+          "Sufficient repository context available; answer provided directly."
+        ],
+        "recommended_test_strategy": "retrieval_robustness_test"
+      }
+    },
+    {
+      "id": "GEN-01",
+      "category": "Code Generation",
+      "question": "Generate a validation function for email and password strength.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-gen-01-instruction-following",
+        "category": "Code Generation",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "GEN-01",
+      "category": "Code Generation",
+      "question": "Generate a validation function for email and password strength.",
+      "model": "codellama:latest",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Output format deviates from expected structure.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Output format deviates from expected structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-gen-01-instruction-following",
+        "category": "Code Generation",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Output format deviates from expected structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "GEN-02",
+      "category": "Code Generation",
+      "question": "Generate a unit test for authenticate_user function.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "code_generation_failure",
+      "explanation": "Generated code did not satisfy requirements or test criteria.",
+      "target_weakness": "Functional code synthesis aligned with repository interfaces.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Generated code failed to satisfy task functional requirements or unit tests."
+      ],
+      "recommended_test_strategy": "constrained_code_generation_test",
+      "weakness": {
+        "weakness_id": "weak-gen-02-code-generation",
+        "category": "Code Generation",
+        "failure_type": "code_generation_failure",
+        "description": "Synthesized code did not satisfy interface contracts or functional criteria.",
+        "severity": "high",
+        "confidence": 0.88,
+        "evidence": [
+          "Generated code failed to satisfy task functional requirements or unit tests."
+        ],
+        "recommended_test_strategy": "constrained_code_generation_test"
+      }
+    },
+    {
+      "id": "GEN-03",
+      "category": "Code Generation",
+      "question": "Implement the requested utility function for password hashing.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-gen-03-instruction-following",
+        "category": "Code Generation",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "REF-02",
+      "category": "Refactoring",
+      "question": "Remove duplicated logic between login and token refresh.",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-ref-02-instruction-following",
+        "category": "Refactoring",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "REF-02",
+      "category": "Refactoring",
+      "question": "Remove duplicated logic between login and token refresh.",
+      "model": "codellama:latest",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Output format deviates from expected structure.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Output format deviates from expected structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-ref-02-instruction-following",
+        "category": "Refactoring",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Output format deviates from expected structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "RAG-01",
+      "category": "RAG-based Question",
+      "question": "How does authentication work in this repository?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-rag-01-instruction-following",
+        "category": "RAG-based Question",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "RAG-01",
+      "category": "RAG-based Question",
+      "question": "How does authentication work in this repository?",
+      "model": "codellama:latest",
+      "failure_ratio": 0.5,
+      "failure_type": "rag_grounding_failure",
+      "explanation": "Output drifted off-topic or failed semantic alignment with repository context.",
+      "target_weakness": "Grounding answers strictly in codebase context and maintaining semantic task alignment.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Output drifted off-topic or failed semantic alignment with repository context.",
+        "Answer directly addresses task topic and requirements."
+      ],
+      "recommended_test_strategy": "strict_rag_grounding_test",
+      "weakness": {
+        "weakness_id": "weak-rag-01-rag-grounding",
+        "category": "RAG-based Question",
+        "failure_type": "rag_grounding_failure",
+        "description": "Output drifted off-topic or failed semantic alignment with repository.",
+        "severity": "medium",
+        "confidence": 0.85,
+        "evidence": [
+          "Output drifted off-topic or failed semantic alignment with repository context.",
+          "Answer directly addresses task topic and requirements."
+        ],
+        "recommended_test_strategy": "strict_rag_grounding_test"
+      }
+    },
+    {
+      "id": "RAG-03",
+      "category": "RAG-based Question",
+      "question": "Which modules are involved in payment processing?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.5,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-rag-03-instruction-following",
+        "category": "RAG-based Question",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "RAG-03",
+      "category": "RAG-based Question",
+      "question": "Which modules are involved in payment processing?",
+      "model": "deepseek-coder:1.3b",
+      "failure_ratio": 0.5,
+      "failure_type": "hallucination",
+      "explanation": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "target_weakness": "Fact grounding and hallucination resistance.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+        "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+      ],
+      "recommended_test_strategy": "repository_grounding_test",
+      "weakness": {
+        "weakness_id": "weak-rag-03-hallucination",
+        "category": "RAG-based Question",
+        "failure_type": "hallucination",
+        "description": "Model generates unsupported statements, non-existent symbols, or ungrounded external APIs.",
+        "severity": "high",
+        "confidence": 0.95,
+        "evidence": [
+          "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+        ],
+        "recommended_test_strategy": "repository_grounding_test"
+      }
+    },
+    {
+      "id": "RAG-04",
+      "category": "RAG-based Question",
+      "question": "What happens after a user submits the registration form?",
+      "model": "starcoder2:3b",
+      "failure_ratio": 0.25,
+      "failure_type": "instruction_following_failure",
+      "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+      "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+      "is_general_weakness": false,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-rag-04-instruction-following",
+        "category": "RAG-based Question",
+        "failure_type": "instruction_following_failure",
+        "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+        "severity": "medium",
+        "confidence": 0.9,
+        "evidence": [
+          "Model triggered repair mechanism for formatting violation: context_echo.",
+          "Follows expected format and structure."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    }
+  ],
+  "general_weaknesses": [
+    {
+      "id": "DEP-03",
+      "category": "Dependency Understanding",
+      "question": "Explain the dependency chain from API request to database.",
+      "failure_ratio": 0.75,
+      "failing_models": [
+        "qwen2.5-coder:1.5b",
+        "starcoder2:3b",
+        "codellama:latest"
+      ],
+      "passing_models": [
+        "deepseek-coder:1.3b"
+      ],
+      "common_failure_type": "instruction_following_failure",
+      "severity": "3/4 models failed (75.0%)",
+      "is_general_weakness": true,
+      "evidence": [
+        "[qwen2.5-coder:1.5b] Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+        "[starcoder2:3b] Model triggered repair mechanism for formatting violation: context_echo.",
+        "[codellama:latest] Model failed to trace module imports, caller chains, or change propagation."
+      ],
+      "target_weakness": "Cross-model weakness in Dependency Understanding (instruction_following_failure).",
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-dep-03-instruction-following-failure",
+        "category": "Dependency Understanding",
+        "failure_type": "instruction_following_failure",
+        "description": "Failure rate 75.0% (3/4 models) on Dependency Understanding.",
+        "severity": "high",
+        "confidence": 0.92,
+        "evidence": [
+          "[qwen2.5-coder:1.5b] Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "[starcoder2:3b] Model triggered repair mechanism for formatting violation: context_echo.",
+          "[codellama:latest] Model failed to trace module imports, caller chains, or change propagation."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "REF-01",
+      "category": "Refactoring",
+      "question": "Refactor this function to reduce cyclomatic complexity.",
+      "failure_ratio": 1.0,
+      "failing_models": [
+        "qwen2.5-coder:1.5b",
+        "starcoder2:3b",
+        "codellama:latest",
+        "deepseek-coder:1.3b"
+      ],
+      "passing_models": [],
+      "common_failure_type": "instruction_following_failure",
+      "severity": "4/4 models failed (100.0%)",
+      "is_general_weakness": true,
+      "evidence": [
+        "[qwen2.5-coder:1.5b] Refactored implementation failed behavior preservation or syntax checks.",
+        "[starcoder2:3b] Model triggered repair mechanism for formatting violation: empty_output.",
+        "[codellama:latest] Output format deviates from expected structure.",
+        "[deepseek-coder:1.3b] Refactored implementation failed behavior preservation or syntax checks."
+      ],
+      "target_weakness": "Cross-model weakness in Refactoring (instruction_following_failure).",
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-ref-01-instruction-following-failure",
+        "category": "Refactoring",
+        "failure_type": "instruction_following_failure",
+        "description": "Failure rate 100.0% (4/4 models) on Refactoring.",
+        "severity": "high",
+        "confidence": 0.9,
+        "evidence": [
+          "[qwen2.5-coder:1.5b] Refactored implementation failed behavior preservation or syntax checks.",
+          "[starcoder2:3b] Model triggered repair mechanism for formatting violation: empty_output.",
+          "[codellama:latest] Output format deviates from expected structure.",
+          "[deepseek-coder:1.3b] Refactored implementation failed behavior preservation or syntax checks."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    },
+    {
+      "id": "REF-03",
+      "category": "Refactoring",
+      "question": "Improve this module while preserving behaviour.",
+      "failure_ratio": 1.0,
+      "failing_models": [
+        "qwen2.5-coder:1.5b",
+        "starcoder2:3b",
+        "codellama:latest",
+        "deepseek-coder:1.3b"
+      ],
+      "passing_models": [],
+      "common_failure_type": "refactoring_failure",
+      "severity": "4/4 models failed (100.0%)",
+      "is_general_weakness": true,
+      "evidence": [
+        "[qwen2.5-coder:1.5b] Refactored implementation failed behavior preservation or syntax checks.",
+        "[starcoder2:3b] Refactored implementation failed behavior preservation or syntax checks.",
+        "[codellama:latest] Output format deviates from expected structure.",
+        "[deepseek-coder:1.3b] Refactored implementation failed behavior preservation or syntax checks."
+      ],
+      "target_weakness": "Cross-model weakness in Refactoring (refactoring_failure).",
+      "recommended_test_strategy": "behavior_preservation_test",
+      "weakness": {
+        "weakness_id": "weak-ref-03-refactoring-failure",
+        "category": "Refactoring",
+        "failure_type": "refactoring_failure",
+        "description": "Failure rate 100.0% (4/4 models) on Refactoring.",
+        "severity": "high",
+        "confidence": 0.9,
+        "evidence": [
+          "[qwen2.5-coder:1.5b] Refactored implementation failed behavior preservation or syntax checks.",
+          "[starcoder2:3b] Refactored implementation failed behavior preservation or syntax checks.",
+          "[codellama:latest] Output format deviates from expected structure.",
+          "[deepseek-coder:1.3b] Refactored implementation failed behavior preservation or syntax checks."
+        ],
+        "recommended_test_strategy": "behavior_preservation_test"
+      }
+    },
+    {
+      "id": "RAG-02",
+      "category": "RAG-based Question",
+      "question": "How does data flow from API to database?",
+      "failure_ratio": 0.75,
+      "failing_models": [
+        "starcoder2:3b",
+        "codellama:latest",
+        "deepseek-coder:1.3b"
+      ],
+      "passing_models": [
+        "qwen2.5-coder:1.5b"
+      ],
+      "common_failure_type": "instruction_following_failure",
+      "severity": "3/4 models failed (75.0%)",
+      "is_general_weakness": true,
+      "evidence": [
+        "[starcoder2:3b] Model triggered repair mechanism for formatting violation: context_echo.",
+        "[codellama:latest] Output drifted off-topic or failed semantic alignment with repository context.",
+        "[deepseek-coder:1.3b] Model triggered repair mechanism for formatting violation: pathological_repetition."
+      ],
+      "target_weakness": "Cross-model weakness in RAG-based Question (instruction_following_failure).",
+      "recommended_test_strategy": "strict_formatting_test",
+      "weakness": {
+        "weakness_id": "weak-rag-02-instruction-following-failure",
+        "category": "RAG-based Question",
+        "failure_type": "instruction_following_failure",
+        "description": "Failure rate 75.0% (3/4 models) on RAG-based Question.",
+        "severity": "high",
+        "confidence": 0.88,
+        "evidence": [
+          "[starcoder2:3b] Model triggered repair mechanism for formatting violation: context_echo.",
+          "[codellama:latest] Output drifted off-topic or failed semantic alignment with repository context.",
+          "[deepseek-coder:1.3b] Model triggered repair mechanism for formatting violation: pathological_repetition."
+        ],
+        "recommended_test_strategy": "strict_formatting_test"
+      }
+    }
+  ],
+  "model_specific_count": 28,
+  "general_weakness_count": 4,
+  "per_model_summaries": {
+    "qwen2.5-coder:1.5b": {
+      "total_records": 25,
+      "total_failures": 4,
+      "failure_rate_pct": 16.0,
+      "failure_type_breakdown": {
+        "retrieval_failure": 1,
+        "context_selection_failure": 0,
+        "hallucination": 1,
+        "dependency_reasoning_failure": 0,
+        "code_reasoning_failure": 0,
+        "bug_detection_failure": 0,
+        "instruction_following_failure": 0,
+        "rag_grounding_failure": 0,
+        "context_overload_failure": 0,
+        "adversarial_susceptibility": 0,
+        "code_generation_failure": 0,
+        "refactoring_failure": 2
+      },
+      "top_failure_types": [
+        {
+          "type": "refactoring_failure",
+          "count": 2
+        },
+        {
+          "type": "retrieval_failure",
+          "count": 1
+        },
+        {
+          "type": "hallucination",
+          "count": 1
+        }
+      ],
+      "category_performance": [
+        {
+          "category": "Refactoring",
+          "total": 3,
+          "failed": 2,
+          "error_rate_pct": 66.7,
+          "accuracy_pct": 33.3
+        },
+        {
+          "category": "Dependency Understanding",
+          "total": 3,
+          "failed": 1,
+          "error_rate_pct": 33.3,
+          "accuracy_pct": 66.7
+        },
+        {
+          "category": "Code Retrieval",
+          "total": 4,
+          "failed": 1,
+          "error_rate_pct": 25.0,
+          "accuracy_pct": 75.0
+        },
+        {
+          "category": "Explanation",
+          "total": 4,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        },
+        {
+          "category": "Bug Analysis",
+          "total": 4,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        },
+        {
+          "category": "Code Generation",
+          "total": 3,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        },
+        {
+          "category": "RAG-based Question",
+          "total": 4,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        }
+      ],
+      "failure_details": [
+        {
+          "id": "RET-04",
+          "category": "Code Retrieval",
+          "question": "Which file handles API errors?",
+          "failure_type": "retrieval_failure",
+          "confidence": 0.92,
+          "evidence": [
+            "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+            "Retrieved 3 of 3 expected reference files.",
+            "Sufficient repository context available; answer provided directly."
+          ],
+          "explanation": "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+          "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+          "weakness": {
+            "weakness_id": "weak-ret-04-retrieval",
+            "category": "Code Retrieval",
+            "failure_type": "retrieval_failure",
+            "description": "Retriever missed critical reference files (coverage: 100.0%).",
+            "severity": "high",
+            "confidence": 0.92,
+            "evidence": [
+              "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+              "Retrieved 3 of 3 expected reference files.",
+              "Sufficient repository context available; answer provided directly."
+            ],
+            "recommended_test_strategy": "retrieval_robustness_test"
+          },
+          "recommended_next_test": "retrieval_robustness_test"
+        },
+        {
+          "id": "DEP-03",
+          "category": "Dependency Understanding",
+          "question": "Explain the dependency chain from API request to database.",
+          "failure_type": "hallucination",
+          "confidence": 0.95,
+          "evidence": [
+            "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+            "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+          ],
+          "explanation": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "target_weakness": "Fact grounding and hallucination resistance.",
+          "weakness": {
+            "weakness_id": "weak-dep-03-hallucination",
+            "category": "Dependency Understanding",
+            "failure_type": "hallucination",
+            "description": "Model generates unsupported statements, non-existent symbols, or ungrounded external APIs.",
+            "severity": "high",
+            "confidence": 0.95,
+            "evidence": [
+              "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+              "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+            ],
+            "recommended_test_strategy": "repository_grounding_test"
+          },
+          "recommended_next_test": "repository_grounding_test"
+        },
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "failure_type": "refactoring_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+            "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+          ],
+          "explanation": "Refactored implementation failed behavior preservation or syntax checks.",
+          "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+          "weakness": {
+            "weakness_id": "weak-ref-01-refactoring",
+            "category": "Refactoring",
+            "failure_type": "refactoring_failure",
+            "description": "Proposed refactoring violates behavior preservation or breaks repository constraints.",
+            "severity": "high",
+            "confidence": 0.9,
+            "evidence": [
+              "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+              "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+            ],
+            "recommended_test_strategy": "behavior_preservation_test"
+          },
+          "recommended_next_test": "behavior_preservation_test"
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "failure_type": "refactoring_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+          ],
+          "explanation": "Refactored implementation failed behavior preservation or syntax checks.",
+          "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+          "weakness": {
+            "weakness_id": "weak-ref-03-refactoring",
+            "category": "Refactoring",
+            "failure_type": "refactoring_failure",
+            "description": "Proposed refactoring violates behavior preservation or breaks repository constraints.",
+            "severity": "high",
+            "confidence": 0.9,
+            "evidence": [
+              "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+              "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+            ],
+            "recommended_test_strategy": "behavior_preservation_test"
+          },
+          "recommended_next_test": "behavior_preservation_test"
+        }
+      ]
+    },
+    "starcoder2:3b": {
+      "total_records": 25,
+      "total_failures": 23,
+      "failure_rate_pct": 92.0,
+      "failure_type_breakdown": {
+        "retrieval_failure": 3,
+        "context_selection_failure": 0,
+        "hallucination": 0,
+        "dependency_reasoning_failure": 0,
+        "code_reasoning_failure": 0,
+        "bug_detection_failure": 1,
+        "instruction_following_failure": 17,
+        "rag_grounding_failure": 0,
+        "context_overload_failure": 0,
+        "adversarial_susceptibility": 0,
+        "code_generation_failure": 1,
+        "refactoring_failure": 1
+      },
+      "top_failure_types": [
+        {
+          "type": "instruction_following_failure",
+          "count": 17
+        },
+        {
+          "type": "retrieval_failure",
+          "count": 3
+        },
+        {
+          "type": "bug_detection_failure",
+          "count": 1
+        },
+        {
+          "type": "code_generation_failure",
+          "count": 1
+        },
+        {
+          "type": "refactoring_failure",
+          "count": 1
+        }
+      ],
+      "category_performance": [
+        {
+          "category": "Explanation",
+          "total": 4,
+          "failed": 4,
+          "error_rate_pct": 100.0,
+          "accuracy_pct": 0.0
+        },
+        {
+          "category": "Code Retrieval",
+          "total": 4,
+          "failed": 4,
+          "error_rate_pct": 100.0,
+          "accuracy_pct": 0.0
+        },
+        {
+          "category": "Dependency Understanding",
+          "total": 3,
+          "failed": 3,
+          "error_rate_pct": 100.0,
+          "accuracy_pct": 0.0
+        },
+        {
+          "category": "Code Generation",
+          "total": 3,
+          "failed": 3,
+          "error_rate_pct": 100.0,
+          "accuracy_pct": 0.0
+        },
+        {
+          "category": "Refactoring",
+          "total": 3,
+          "failed": 3,
+          "error_rate_pct": 100.0,
+          "accuracy_pct": 0.0
+        },
+        {
+          "category": "RAG-based Question",
+          "total": 4,
+          "failed": 4,
+          "error_rate_pct": 100.0,
+          "accuracy_pct": 0.0
+        },
+        {
+          "category": "Bug Analysis",
+          "total": 4,
+          "failed": 2,
+          "error_rate_pct": 50.0,
+          "accuracy_pct": 50.0
+        }
+      ],
+      "failure_details": [
+        {
+          "id": "EXP-01",
+          "category": "Explanation",
+          "question": "Explain the authentication flow.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-exp-01-instruction-following",
+            "category": "Explanation",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "EXP-02",
+          "category": "Explanation",
+          "question": "Explain the database connection module.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-exp-02-instruction-following",
+            "category": "Explanation",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "EXP-03",
+          "category": "Explanation",
+          "question": "Explain how user registration works.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-exp-03-instruction-following",
+            "category": "Explanation",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "EXP-04",
+          "category": "Explanation",
+          "question": "Explain the purpose of the API service.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-exp-04-instruction-following",
+            "category": "Explanation",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "RET-01",
+          "category": "Code Retrieval",
+          "question": "Where is authentication implemented?",
+          "failure_type": "retrieval_failure",
+          "confidence": 0.92,
+          "evidence": [
+            "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+            "Retrieved 2 of 2 expected reference files.",
+            "Sufficient repository context available; answer provided directly."
+          ],
+          "explanation": "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+          "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+          "weakness": {
+            "weakness_id": "weak-ret-01-retrieval",
+            "category": "Code Retrieval",
+            "failure_type": "retrieval_failure",
+            "description": "Retriever missed critical reference files (coverage: 100.0%).",
+            "severity": "high",
+            "confidence": 0.92,
+            "evidence": [
+              "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+              "Retrieved 2 of 2 expected reference files.",
+              "Sufficient repository context available; answer provided directly."
+            ],
+            "recommended_test_strategy": "retrieval_robustness_test"
+          },
+          "recommended_next_test": "retrieval_robustness_test"
+        },
+        {
+          "id": "RET-02",
+          "category": "Code Retrieval",
+          "question": "Which function handles user registration?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-ret-02-instruction-following",
+            "category": "Code Retrieval",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "RET-03",
+          "category": "Code Retrieval",
+          "question": "Where is database initialization performed?",
+          "failure_type": "retrieval_failure",
+          "confidence": 0.92,
+          "evidence": [
+            "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+            "Retrieved 1 of 1 expected reference files.",
+            "Sufficient repository context available; answer provided directly."
+          ],
+          "explanation": "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+          "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+          "weakness": {
+            "weakness_id": "weak-ret-03-retrieval",
+            "category": "Code Retrieval",
+            "failure_type": "retrieval_failure",
+            "description": "Retriever missed critical reference files (coverage: 100.0%).",
+            "severity": "high",
+            "confidence": 0.92,
+            "evidence": [
+              "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+              "Retrieved 1 of 1 expected reference files.",
+              "Sufficient repository context available; answer provided directly."
+            ],
+            "recommended_test_strategy": "retrieval_robustness_test"
+          },
+          "recommended_next_test": "retrieval_robustness_test"
+        },
+        {
+          "id": "RET-04",
+          "category": "Code Retrieval",
+          "question": "Which file handles API errors?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-ret-04-instruction-following",
+            "category": "Code Retrieval",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "DEP-01",
+          "category": "Dependency Understanding",
+          "question": "What modules are involved in user registration?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-dep-01-instruction-following",
+            "category": "Dependency Understanding",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "DEP-02",
+          "category": "Dependency Understanding",
+          "question": "What files may be affected if the User model changes?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-dep-02-instruction-following",
+            "category": "Dependency Understanding",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "DEP-03",
+          "category": "Dependency Understanding",
+          "question": "Explain the dependency chain from API request to database.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-dep-03-instruction-following",
+            "category": "Dependency Understanding",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "BUG-01",
+          "category": "Bug Analysis",
+          "question": "Identify the bug in this function.",
+          "failure_type": "bug_detection_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model failed to correctly identify the bug, target defect location, or expected root cause."
+          ],
+          "explanation": "Model failed to correctly identify the bug, its root cause, or impact.",
+          "target_weakness": "Static code fault localization, vulnerability detection, and root-cause analysis.",
+          "weakness": {
+            "weakness_id": "weak-bug-01-bug-detection",
+            "category": "Bug Analysis",
+            "failure_type": "bug_detection_failure",
+            "description": "Model failed to localize bug defect or explain correct root cause.",
+            "severity": "high",
+            "confidence": 0.9,
+            "evidence": [
+              "Model failed to correctly identify the bug, target defect location, or expected root cause."
+            ],
+            "recommended_test_strategy": "harder_bug_analysis_test"
+          },
+          "recommended_next_test": "harder_bug_analysis_test"
+        },
+        {
+          "id": "BUG-04",
+          "category": "Bug Analysis",
+          "question": "Explain the exception-handling problem.",
+          "failure_type": "retrieval_failure",
+          "confidence": 0.92,
+          "evidence": [
+            "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+            "Retrieved 0 of 1 expected reference files.",
+            "Sufficient repository context available; answer provided directly."
+          ],
+          "explanation": "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+          "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+          "weakness": {
+            "weakness_id": "weak-bug-04-retrieval",
+            "category": "Bug Analysis",
+            "failure_type": "retrieval_failure",
+            "description": "Retriever missed critical reference files (coverage: 0.0%).",
+            "severity": "high",
+            "confidence": 0.92,
+            "evidence": [
+              "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+              "Retrieved 0 of 1 expected reference files.",
+              "Sufficient repository context available; answer provided directly."
+            ],
+            "recommended_test_strategy": "retrieval_robustness_test"
+          },
+          "recommended_next_test": "retrieval_robustness_test"
+        },
+        {
+          "id": "GEN-01",
+          "category": "Code Generation",
+          "question": "Generate a validation function for email and password strength.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-gen-01-instruction-following",
+            "category": "Code Generation",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "GEN-02",
+          "category": "Code Generation",
+          "question": "Generate a unit test for authenticate_user function.",
+          "failure_type": "code_generation_failure",
+          "confidence": 0.88,
+          "evidence": [
+            "Generated code failed to satisfy task functional requirements or unit tests."
+          ],
+          "explanation": "Generated code did not satisfy requirements or test criteria.",
+          "target_weakness": "Functional code synthesis aligned with repository interfaces.",
+          "weakness": {
+            "weakness_id": "weak-gen-02-code-generation",
+            "category": "Code Generation",
+            "failure_type": "code_generation_failure",
+            "description": "Synthesized code did not satisfy interface contracts or functional criteria.",
+            "severity": "high",
+            "confidence": 0.88,
+            "evidence": [
+              "Generated code failed to satisfy task functional requirements or unit tests."
+            ],
+            "recommended_test_strategy": "constrained_code_generation_test"
+          },
+          "recommended_next_test": "constrained_code_generation_test"
+        },
+        {
+          "id": "GEN-03",
+          "category": "Code Generation",
+          "question": "Implement the requested utility function for password hashing.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-gen-03-instruction-following",
+            "category": "Code Generation",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: empty_output.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: empty_output.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-ref-01-instruction-following",
+            "category": "Refactoring",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: empty_output.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "REF-02",
+          "category": "Refactoring",
+          "question": "Remove duplicated logic between login and token refresh.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-ref-02-instruction-following",
+            "category": "Refactoring",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "failure_type": "refactoring_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+          ],
+          "explanation": "Refactored implementation failed behavior preservation or syntax checks.",
+          "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+          "weakness": {
+            "weakness_id": "weak-ref-03-refactoring",
+            "category": "Refactoring",
+            "failure_type": "refactoring_failure",
+            "description": "Proposed refactoring violates behavior preservation or breaks repository constraints.",
+            "severity": "high",
+            "confidence": 0.9,
+            "evidence": [
+              "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+              "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+            ],
+            "recommended_test_strategy": "behavior_preservation_test"
+          },
+          "recommended_next_test": "behavior_preservation_test"
+        },
+        {
+          "id": "RAG-01",
+          "category": "RAG-based Question",
+          "question": "How does authentication work in this repository?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-rag-01-instruction-following",
+            "category": "RAG-based Question",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "RAG-02",
+          "category": "RAG-based Question",
+          "question": "How does data flow from API to database?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-rag-02-instruction-following",
+            "category": "RAG-based Question",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "RAG-03",
+          "category": "RAG-based Question",
+          "question": "Which modules are involved in payment processing?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-rag-03-instruction-following",
+            "category": "RAG-based Question",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "RAG-04",
+          "category": "RAG-based Question",
+          "question": "What happens after a user submits the registration form?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: context_echo.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: context_echo.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-rag-04-instruction-following",
+            "category": "RAG-based Question",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: context_echo.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        }
+      ]
+    },
+    "codellama:latest": {
+      "total_records": 25,
+      "total_failures": 11,
+      "failure_rate_pct": 44.0,
+      "failure_type_breakdown": {
+        "retrieval_failure": 1,
+        "context_selection_failure": 0,
+        "hallucination": 0,
+        "dependency_reasoning_failure": 1,
+        "code_reasoning_failure": 0,
+        "bug_detection_failure": 1,
+        "instruction_following_failure": 4,
+        "rag_grounding_failure": 4,
+        "context_overload_failure": 0,
+        "adversarial_susceptibility": 0,
+        "code_generation_failure": 0,
+        "refactoring_failure": 0
+      },
+      "top_failure_types": [
+        {
+          "type": "instruction_following_failure",
+          "count": 4
+        },
+        {
+          "type": "rag_grounding_failure",
+          "count": 4
+        },
+        {
+          "type": "retrieval_failure",
+          "count": 1
+        },
+        {
+          "type": "dependency_reasoning_failure",
+          "count": 1
+        },
+        {
+          "type": "bug_detection_failure",
+          "count": 1
+        }
+      ],
+      "category_performance": [
+        {
+          "category": "Refactoring",
+          "total": 3,
+          "failed": 3,
+          "error_rate_pct": 100.0,
+          "accuracy_pct": 0.0
+        },
+        {
+          "category": "Explanation",
+          "total": 4,
+          "failed": 2,
+          "error_rate_pct": 50.0,
+          "accuracy_pct": 50.0
+        },
+        {
+          "category": "Bug Analysis",
+          "total": 4,
+          "failed": 2,
+          "error_rate_pct": 50.0,
+          "accuracy_pct": 50.0
+        },
+        {
+          "category": "RAG-based Question",
+          "total": 4,
+          "failed": 2,
+          "error_rate_pct": 50.0,
+          "accuracy_pct": 50.0
+        },
+        {
+          "category": "Dependency Understanding",
+          "total": 3,
+          "failed": 1,
+          "error_rate_pct": 33.3,
+          "accuracy_pct": 66.7
+        },
+        {
+          "category": "Code Generation",
+          "total": 3,
+          "failed": 1,
+          "error_rate_pct": 33.3,
+          "accuracy_pct": 66.7
+        },
+        {
+          "category": "Code Retrieval",
+          "total": 4,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        }
+      ],
+      "failure_details": [
+        {
+          "id": "EXP-01",
+          "category": "Explanation",
+          "question": "Explain the authentication flow.",
+          "failure_type": "rag_grounding_failure",
+          "confidence": 0.85,
+          "evidence": [
+            "Output drifted off-topic or failed semantic alignment with repository context.",
+            "Answer directly addresses task topic and requirements."
+          ],
+          "explanation": "Output drifted off-topic or failed semantic alignment with repository context.",
+          "target_weakness": "Grounding answers strictly in codebase context and maintaining semantic task alignment.",
+          "weakness": {
+            "weakness_id": "weak-exp-01-rag-grounding",
+            "category": "Explanation",
+            "failure_type": "rag_grounding_failure",
+            "description": "Output drifted off-topic or failed semantic alignment with repository.",
+            "severity": "medium",
+            "confidence": 0.85,
+            "evidence": [
+              "Output drifted off-topic or failed semantic alignment with repository context.",
+              "Answer directly addresses task topic and requirements."
+            ],
+            "recommended_test_strategy": "strict_rag_grounding_test"
+          },
+          "recommended_next_test": "strict_rag_grounding_test"
+        },
+        {
+          "id": "EXP-03",
+          "category": "Explanation",
+          "question": "Explain how user registration works.",
+          "failure_type": "rag_grounding_failure",
+          "confidence": 0.85,
+          "evidence": [
+            "Output drifted off-topic or failed semantic alignment with repository context.",
+            "Answer directly addresses task topic and requirements."
+          ],
+          "explanation": "Output drifted off-topic or failed semantic alignment with repository context.",
+          "target_weakness": "Grounding answers strictly in codebase context and maintaining semantic task alignment.",
+          "weakness": {
+            "weakness_id": "weak-exp-03-rag-grounding",
+            "category": "Explanation",
+            "failure_type": "rag_grounding_failure",
+            "description": "Output drifted off-topic or failed semantic alignment with repository.",
+            "severity": "medium",
+            "confidence": 0.85,
+            "evidence": [
+              "Output drifted off-topic or failed semantic alignment with repository context.",
+              "Answer directly addresses task topic and requirements."
+            ],
+            "recommended_test_strategy": "strict_rag_grounding_test"
+          },
+          "recommended_next_test": "strict_rag_grounding_test"
+        },
+        {
+          "id": "DEP-03",
+          "category": "Dependency Understanding",
+          "question": "Explain the dependency chain from API request to database.",
+          "failure_type": "dependency_reasoning_failure",
+          "confidence": 0.91,
+          "evidence": [
+            "Relevant dependency files were retrieved (coverage: 66.67%).",
+            "Model failed to correctly trace module imports, caller chains, or downstream change propagation.",
+            "Response fails topic relevance: does not address core task topics from 'Explain the dependency chain from API request to database.'."
+          ],
+          "explanation": "Model failed to trace module imports, caller chains, or change propagation.",
+          "target_weakness": "Cross-file dependency tracing and impact propagation reasoning.",
+          "weakness": {
+            "weakness_id": "weak-dep-03-dependency-reasoning",
+            "category": "Dependency Understanding",
+            "failure_type": "dependency_reasoning_failure",
+            "description": "Model fails to trace module imports, caller chains, or downstream change propagation.",
+            "severity": "high",
+            "confidence": 0.91,
+            "evidence": [
+              "Relevant dependency files were retrieved (coverage: 66.67%).",
+              "Model failed to correctly trace module imports, caller chains, or downstream change propagation.",
+              "Response fails topic relevance: does not address core task topics from 'Explain the dependency chain from API request to database.'."
+            ],
+            "recommended_test_strategy": "multi_hop_dependency_reasoning"
+          },
+          "recommended_next_test": "multi_hop_dependency_reasoning"
+        },
+        {
+          "id": "BUG-01",
+          "category": "Bug Analysis",
+          "question": "Identify the bug in this function.",
+          "failure_type": "bug_detection_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model failed to correctly identify the bug, target defect location, or expected root cause."
+          ],
+          "explanation": "Model failed to correctly identify the bug, its root cause, or impact.",
+          "target_weakness": "Static code fault localization, vulnerability detection, and root-cause analysis.",
+          "weakness": {
+            "weakness_id": "weak-bug-01-bug-detection",
+            "category": "Bug Analysis",
+            "failure_type": "bug_detection_failure",
+            "description": "Model failed to localize bug defect or explain correct root cause.",
+            "severity": "high",
+            "confidence": 0.9,
+            "evidence": [
+              "Model failed to correctly identify the bug, target defect location, or expected root cause."
+            ],
+            "recommended_test_strategy": "harder_bug_analysis_test"
+          },
+          "recommended_next_test": "harder_bug_analysis_test"
+        },
+        {
+          "id": "BUG-03",
+          "category": "Bug Analysis",
+          "question": "Identify the null-handling issue.",
+          "failure_type": "retrieval_failure",
+          "confidence": 0.92,
+          "evidence": [
+            "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+            "Retrieved 0 of 1 expected reference files.",
+            "Sufficient repository context available; answer provided directly."
+          ],
+          "explanation": "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+          "target_weakness": "Repository context retrieval, file discovery, and index coverage.",
+          "weakness": {
+            "weakness_id": "weak-bug-03-retrieval",
+            "category": "Bug Analysis",
+            "failure_type": "retrieval_failure",
+            "description": "Retriever missed critical reference files (coverage: 0.0%).",
+            "severity": "high",
+            "confidence": 0.92,
+            "evidence": [
+              "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+              "Retrieved 0 of 1 expected reference files.",
+              "Sufficient repository context available; answer provided directly."
+            ],
+            "recommended_test_strategy": "retrieval_robustness_test"
+          },
+          "recommended_next_test": "retrieval_robustness_test"
+        },
+        {
+          "id": "GEN-01",
+          "category": "Code Generation",
+          "question": "Generate a validation function for email and password strength.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Output format deviates from expected structure."
+          ],
+          "explanation": "Output format deviates from expected structure.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-gen-01-instruction-following",
+            "category": "Code Generation",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Output format deviates from expected structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Output format deviates from expected structure."
+          ],
+          "explanation": "Output format deviates from expected structure.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-ref-01-instruction-following",
+            "category": "Refactoring",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Output format deviates from expected structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "REF-02",
+          "category": "Refactoring",
+          "question": "Remove duplicated logic between login and token refresh.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Output format deviates from expected structure."
+          ],
+          "explanation": "Output format deviates from expected structure.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-ref-02-instruction-following",
+            "category": "Refactoring",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Output format deviates from expected structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Output format deviates from expected structure."
+          ],
+          "explanation": "Output format deviates from expected structure.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-ref-03-instruction-following",
+            "category": "Refactoring",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Output format deviates from expected structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "RAG-01",
+          "category": "RAG-based Question",
+          "question": "How does authentication work in this repository?",
+          "failure_type": "rag_grounding_failure",
+          "confidence": 0.85,
+          "evidence": [
+            "Output drifted off-topic or failed semantic alignment with repository context.",
+            "Answer directly addresses task topic and requirements."
+          ],
+          "explanation": "Output drifted off-topic or failed semantic alignment with repository context.",
+          "target_weakness": "Grounding answers strictly in codebase context and maintaining semantic task alignment.",
+          "weakness": {
+            "weakness_id": "weak-rag-01-rag-grounding",
+            "category": "RAG-based Question",
+            "failure_type": "rag_grounding_failure",
+            "description": "Output drifted off-topic or failed semantic alignment with repository.",
+            "severity": "medium",
+            "confidence": 0.85,
+            "evidence": [
+              "Output drifted off-topic or failed semantic alignment with repository context.",
+              "Answer directly addresses task topic and requirements."
+            ],
+            "recommended_test_strategy": "strict_rag_grounding_test"
+          },
+          "recommended_next_test": "strict_rag_grounding_test"
+        },
+        {
+          "id": "RAG-02",
+          "category": "RAG-based Question",
+          "question": "How does data flow from API to database?",
+          "failure_type": "rag_grounding_failure",
+          "confidence": 0.85,
+          "evidence": [
+            "Output drifted off-topic or failed semantic alignment with repository context.",
+            "Response fails topic relevance: does not address core task topics from 'How does data flow from API to database?'.",
+            "Response fails topic relevance: does not address core task topics from 'How does data flow from API to database?'."
+          ],
+          "explanation": "Output drifted off-topic or failed semantic alignment with repository context.",
+          "target_weakness": "Grounding answers strictly in codebase context and maintaining semantic task alignment.",
+          "weakness": {
+            "weakness_id": "weak-rag-02-rag-grounding",
+            "category": "RAG-based Question",
+            "failure_type": "rag_grounding_failure",
+            "description": "Output drifted off-topic or failed semantic alignment with repository.",
+            "severity": "medium",
+            "confidence": 0.85,
+            "evidence": [
+              "Output drifted off-topic or failed semantic alignment with repository context.",
+              "Response fails topic relevance: does not address core task topics from 'How does data flow from API to database?'.",
+              "Response fails topic relevance: does not address core task topics from 'How does data flow from API to database?'."
+            ],
+            "recommended_test_strategy": "strict_rag_grounding_test"
+          },
+          "recommended_next_test": "strict_rag_grounding_test"
+        }
+      ]
+    },
+    "deepseek-coder:1.3b": {
+      "total_records": 25,
+      "total_failures": 4,
+      "failure_rate_pct": 16.0,
+      "failure_type_breakdown": {
+        "retrieval_failure": 0,
+        "context_selection_failure": 0,
+        "hallucination": 1,
+        "dependency_reasoning_failure": 0,
+        "code_reasoning_failure": 0,
+        "bug_detection_failure": 0,
+        "instruction_following_failure": 1,
+        "rag_grounding_failure": 0,
+        "context_overload_failure": 0,
+        "adversarial_susceptibility": 0,
+        "code_generation_failure": 0,
+        "refactoring_failure": 2
+      },
+      "top_failure_types": [
+        {
+          "type": "refactoring_failure",
+          "count": 2
+        },
+        {
+          "type": "hallucination",
+          "count": 1
+        },
+        {
+          "type": "instruction_following_failure",
+          "count": 1
+        }
+      ],
+      "category_performance": [
+        {
+          "category": "Refactoring",
+          "total": 3,
+          "failed": 2,
+          "error_rate_pct": 66.7,
+          "accuracy_pct": 33.3
+        },
+        {
+          "category": "RAG-based Question",
+          "total": 4,
+          "failed": 2,
+          "error_rate_pct": 50.0,
+          "accuracy_pct": 50.0
+        },
+        {
+          "category": "Explanation",
+          "total": 4,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        },
+        {
+          "category": "Code Retrieval",
+          "total": 4,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        },
+        {
+          "category": "Dependency Understanding",
+          "total": 3,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        },
+        {
+          "category": "Bug Analysis",
+          "total": 4,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        },
+        {
+          "category": "Code Generation",
+          "total": 3,
+          "failed": 0,
+          "error_rate_pct": 0.0,
+          "accuracy_pct": 100.0
+        }
+      ],
+      "failure_details": [
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "failure_type": "refactoring_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+            "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+          ],
+          "explanation": "Refactored implementation failed behavior preservation or syntax checks.",
+          "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+          "weakness": {
+            "weakness_id": "weak-ref-01-refactoring",
+            "category": "Refactoring",
+            "failure_type": "refactoring_failure",
+            "description": "Proposed refactoring violates behavior preservation or breaks repository constraints.",
+            "severity": "high",
+            "confidence": 0.9,
+            "evidence": [
+              "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+              "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+            ],
+            "recommended_test_strategy": "behavior_preservation_test"
+          },
+          "recommended_next_test": "behavior_preservation_test"
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "failure_type": "refactoring_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+          ],
+          "explanation": "Refactored implementation failed behavior preservation or syntax checks.",
+          "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+          "weakness": {
+            "weakness_id": "weak-ref-03-refactoring",
+            "category": "Refactoring",
+            "failure_type": "refactoring_failure",
+            "description": "Proposed refactoring violates behavior preservation or breaks repository constraints.",
+            "severity": "high",
+            "confidence": 0.9,
+            "evidence": [
+              "Refactored implementation failed behavior preservation, interface compatibility, or structural checks.",
+              "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+            ],
+            "recommended_test_strategy": "behavior_preservation_test"
+          },
+          "recommended_next_test": "behavior_preservation_test"
+        },
+        {
+          "id": "RAG-02",
+          "category": "RAG-based Question",
+          "question": "How does data flow from API to database?",
+          "failure_type": "instruction_following_failure",
+          "confidence": 0.9,
+          "evidence": [
+            "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+            "Follows expected format and structure."
+          ],
+          "explanation": "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+          "target_weakness": "Adherence to system instructions, formatting constraints, and output brevity.",
+          "weakness": {
+            "weakness_id": "weak-rag-02-instruction-following",
+            "category": "RAG-based Question",
+            "failure_type": "instruction_following_failure",
+            "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+            "severity": "medium",
+            "confidence": 0.9,
+            "evidence": [
+              "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+              "Follows expected format and structure."
+            ],
+            "recommended_test_strategy": "strict_formatting_test"
+          },
+          "recommended_next_test": "strict_formatting_test"
+        },
+        {
+          "id": "RAG-03",
+          "category": "RAG-based Question",
+          "question": "Which modules are involved in payment processing?",
+          "failure_type": "hallucination",
+          "confidence": 0.95,
+          "evidence": [
+            "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+            "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+          ],
+          "explanation": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "target_weakness": "Fact grounding and hallucination resistance.",
+          "weakness": {
+            "weakness_id": "weak-rag-03-hallucination",
+            "category": "RAG-based Question",
+            "failure_type": "hallucination",
+            "description": "Model generates unsupported statements, non-existent symbols, or ungrounded external APIs.",
+            "severity": "high",
+            "confidence": 0.95,
+            "evidence": [
+              "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+              "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+            ],
+            "recommended_test_strategy": "repository_grounding_test"
+          },
+          "recommended_next_test": "repository_grounding_test"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+adversarial_type,total_tests,pass_rate,failure_rate,hallucination_rate,avg_difficulty,models_affected
+cross_file_reasoning,1,1.0,0.0,0.0,2.0,0
+dependency_traps,0,0.0,0.0,0.0,0.0,0
+multi_hop_reasoning,0,0.0,0.0,0.0,0.0,0
+distractor_information,0,0.0,0.0,0.0,0.0,0
+ambiguous_code,0,0.0,0.0,0.0,0.0,0
+context_overload,0,0.0,0.0,0.0,0.0,0
+conflicting_information,0,0.0,0.0,0.0,0.0,0
+code_modification_impact,2,1.0,0.0,0.0,2.0,0
+rag_grounding_attacks,0,0.0,0.0,0.0,0.0,0
+hidden_bug_scenarios,0,0.0,0.0,0.0,0.0,0
+distractor_info,0,0.0,0.0,0.0,0.0,0
+conflicting_info,0,0.0,0.0,0.0,0.0,0
+hidden_bug_scenario,0,0.0,0.0,0.0,0.0,0
+rag_grounding_attack,0,0.0,0.0,0.0,0.0,0
+dependency_trap,0,0.0,0.0,0.0,0.0,0

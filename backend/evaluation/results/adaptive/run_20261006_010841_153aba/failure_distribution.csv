@@ -1,0 +1,73 @@
+dimension_type,dimension_value,failure_type,count,percentage
+overall,all,retrieval_failure,0,0.0
+overall,all,context_selection_failure,0,0.0
+overall,all,hallucination,1,25.0
+overall,all,dependency_reasoning_failure,0,0.0
+overall,all,code_reasoning_failure,0,0.0
+overall,all,bug_detection_failure,0,0.0
+overall,all,instruction_following_failure,0,0.0
+overall,all,rag_grounding_failure,1,25.0
+overall,all,context_overload_failure,0,0.0
+overall,all,adversarial_susceptibility,0,0.0
+overall,all,code_generation_failure,0,0.0
+overall,all,refactoring_failure,2,50.0
+model,qwen2.5-coder:1.5b,retrieval_failure,0,0.0
+model,qwen2.5-coder:1.5b,context_selection_failure,0,0.0
+model,qwen2.5-coder:1.5b,hallucination,1,25.0
+model,qwen2.5-coder:1.5b,dependency_reasoning_failure,0,0.0
+model,qwen2.5-coder:1.5b,code_reasoning_failure,0,0.0
+model,qwen2.5-coder:1.5b,bug_detection_failure,0,0.0
+model,qwen2.5-coder:1.5b,instruction_following_failure,0,0.0
+model,qwen2.5-coder:1.5b,rag_grounding_failure,1,25.0
+model,qwen2.5-coder:1.5b,context_overload_failure,0,0.0
+model,qwen2.5-coder:1.5b,adversarial_susceptibility,0,0.0
+model,qwen2.5-coder:1.5b,code_generation_failure,0,0.0
+model,qwen2.5-coder:1.5b,refactoring_failure,2,50.0
+category,Code Retrieval,retrieval_failure,0,0.0
+category,Code Retrieval,context_selection_failure,0,0.0
+category,Code Retrieval,hallucination,0,0.0
+category,Code Retrieval,dependency_reasoning_failure,0,0.0
+category,Code Retrieval,code_reasoning_failure,0,0.0
+category,Code Retrieval,bug_detection_failure,0,0.0
+category,Code Retrieval,instruction_following_failure,0,0.0
+category,Code Retrieval,rag_grounding_failure,1,100.0
+category,Code Retrieval,context_overload_failure,0,0.0
+category,Code Retrieval,adversarial_susceptibility,0,0.0
+category,Code Retrieval,code_generation_failure,0,0.0
+category,Code Retrieval,refactoring_failure,0,0.0
+category,Dependency Understanding,retrieval_failure,0,0.0
+category,Dependency Understanding,context_selection_failure,0,0.0
+category,Dependency Understanding,hallucination,1,100.0
+category,Dependency Understanding,dependency_reasoning_failure,0,0.0
+category,Dependency Understanding,code_reasoning_failure,0,0.0
+category,Dependency Understanding,bug_detection_failure,0,0.0
+category,Dependency Understanding,instruction_following_failure,0,0.0
+category,Dependency Understanding,rag_grounding_failure,0,0.0
+category,Dependency Understanding,context_overload_failure,0,0.0
+category,Dependency Understanding,adversarial_susceptibility,0,0.0
+category,Dependency Understanding,code_generation_failure,0,0.0
+category,Dependency Understanding,refactoring_failure,0,0.0
+category,Refactoring,retrieval_failure,0,0.0
+category,Refactoring,context_selection_failure,0,0.0
+category,Refactoring,hallucination,0,0.0
+category,Refactoring,dependency_reasoning_failure,0,0.0
+category,Refactoring,code_reasoning_failure,0,0.0
+category,Refactoring,bug_detection_failure,0,0.0
+category,Refactoring,instruction_following_failure,0,0.0
+category,Refactoring,rag_grounding_failure,0,0.0
+category,Refactoring,context_overload_failure,0,0.0
+category,Refactoring,adversarial_susceptibility,0,0.0
+category,Refactoring,code_generation_failure,0,0.0
+category,Refactoring,refactoring_failure,2,100.0
+difficulty,1,retrieval_failure,0,0.0
+difficulty,1,context_selection_failure,0,0.0
+difficulty,1,hallucination,1,25.0
+difficulty,1,dependency_reasoning_failure,0,0.0
+difficulty,1,code_reasoning_failure,0,0.0
+difficulty,1,bug_detection_failure,0,0.0
+difficulty,1,instruction_following_failure,0,0.0
+difficulty,1,rag_grounding_failure,1,25.0
+difficulty,1,context_overload_failure,0,0.0
+difficulty,1,adversarial_susceptibility,0,0.0
+difficulty,1,code_generation_failure,0,0.0
+difficulty,1,refactoring_failure,2,50.0

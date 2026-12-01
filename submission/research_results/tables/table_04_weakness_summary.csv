@@ -1,0 +1,10 @@
+Weakness,Classification,Persistence,qwen2.5-coder:1.5b,starcoder2:3b,codellama:latest,deepseek-coder:1.3b
+adversarial_susceptibility,general,persistent,4,4,9,4
+instruction_following_failure,model_specific,mitigated,0,4,4,0
+refactoring_failure,general,mitigated,2,1,0,2
+rag_grounding_failure,model_specific,mitigated,1,0,4,0
+hallucination,model_specific,mitigated,1,0,0,1
+code_generation_failure,model_specific,mitigated,0,1,0,0
+dependency_reasoning_failure,model_specific,mitigated,0,0,1,0
+bug_detection_failure,model_specific,mitigated,0,0,1,0
+retrieval_failure,model_specific,mitigated,0,0,1,0

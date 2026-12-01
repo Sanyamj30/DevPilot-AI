@@ -1,0 +1,4 @@
+Condition,Accuracy (%),Hallucination (%),Grounding (%),Avg Latency (ms)
+Without Guardrail,42.5,52.5,47.5,7161.2
+With Guardrail,47.5,0.0,100.0,7409.2
+Delta (Net Gain),5.0,-52.5,52.5,248.0

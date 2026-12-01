@@ -1,0 +1,6 @@
+Difficulty Level,Total Tests,Correct,Accuracy (%),Failure Rate (%),Hallucinations,Avg Latency (ms)
+1,100,76,76.0,24.0,2,82581.7
+2,11,11,100.0,0.0,0,6450.0
+3,11,8,72.73,27.27,0,6900.0
+4,9,0,0.0,100.0,0,8046.7
+5,9,0,0.0,100.0,0,8566.7

@@ -1,0 +1,488 @@
+{
+  "general_weakness_count": 4,
+  "model_specific_count": 28,
+  "weaknesses": [
+    {
+      "weakness_id": "weak-dep-03-instruction-following-failure",
+      "category": "Dependency Understanding",
+      "failure_type": "instruction_following_failure",
+      "description": "Failure rate 75.0% (3/4 models) on Dependency Understanding.",
+      "severity": "high",
+      "confidence": 0.92,
+      "evidence": [
+        "[qwen2.5-coder:1.5b] Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+        "[starcoder2:3b] Model triggered repair mechanism for formatting violation: context_echo.",
+        "[codellama:latest] Model failed to trace module imports, caller chains, or change propagation."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "general"
+    },
+    {
+      "weakness_id": "weak-ref-01-instruction-following-failure",
+      "category": "Refactoring",
+      "failure_type": "instruction_following_failure",
+      "description": "Failure rate 100.0% (4/4 models) on Refactoring.",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        "[qwen2.5-coder:1.5b] Refactored implementation failed behavior preservation or syntax checks.",
+        "[starcoder2:3b] Model triggered repair mechanism for formatting violation: empty_output.",
+        "[codellama:latest] Output format deviates from expected structure.",
+        "[deepseek-coder:1.3b] Refactored implementation failed behavior preservation or syntax checks."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "general"
+    },
+    {
+      "weakness_id": "weak-ref-03-refactoring-failure",
+      "category": "Refactoring",
+      "failure_type": "refactoring_failure",
+      "description": "Failure rate 100.0% (4/4 models) on Refactoring.",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        "[qwen2.5-coder:1.5b] Refactored implementation failed behavior preservation or syntax checks.",
+        "[starcoder2:3b] Refactored implementation failed behavior preservation or syntax checks.",
+        "[codellama:latest] Output format deviates from expected structure.",
+        "[deepseek-coder:1.3b] Refactored implementation failed behavior preservation or syntax checks."
+      ],
+      "recommended_test_strategy": "behavior_preservation_test",
+      "scope": "general"
+    },
+    {
+      "weakness_id": "weak-rag-02-instruction-following-failure",
+      "category": "RAG-based Question",
+      "failure_type": "instruction_following_failure",
+      "description": "Failure rate 75.0% (3/4 models) on RAG-based Question.",
+      "severity": "high",
+      "confidence": 0.88,
+      "evidence": [
+        "[starcoder2:3b] Model triggered repair mechanism for formatting violation: context_echo.",
+        "[codellama:latest] Output drifted off-topic or failed semantic alignment with repository context.",
+        "[deepseek-coder:1.3b] Model triggered repair mechanism for formatting violation: pathological_repetition."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "general"
+    },
+    {
+      "weakness_id": "weak-exp-01-instruction-following",
+      "category": "Explanation",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-exp-01-rag-grounding",
+      "category": "Explanation",
+      "failure_type": "rag_grounding_failure",
+      "description": "Output drifted off-topic or failed semantic alignment with repository.",
+      "severity": "medium",
+      "confidence": 0.85,
+      "evidence": [
+        "Output drifted off-topic or failed semantic alignment with repository context.",
+        "Answer directly addresses task topic and requirements."
+      ],
+      "recommended_test_strategy": "strict_rag_grounding_test",
+      "scope": "model_specific",
+      "model": "codellama:latest"
+    },
+    {
+      "weakness_id": "weak-exp-02-instruction-following",
+      "category": "Explanation",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-exp-03-instruction-following",
+      "category": "Explanation",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-exp-03-rag-grounding",
+      "category": "Explanation",
+      "failure_type": "rag_grounding_failure",
+      "description": "Output drifted off-topic or failed semantic alignment with repository.",
+      "severity": "medium",
+      "confidence": 0.85,
+      "evidence": [
+        "Output drifted off-topic or failed semantic alignment with repository context.",
+        "Answer directly addresses task topic and requirements."
+      ],
+      "recommended_test_strategy": "strict_rag_grounding_test",
+      "scope": "model_specific",
+      "model": "codellama:latest"
+    },
+    {
+      "weakness_id": "weak-exp-04-instruction-following",
+      "category": "Explanation",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-ret-01-retrieval",
+      "category": "Code Retrieval",
+      "failure_type": "retrieval_failure",
+      "description": "Retriever missed critical reference files (coverage: 100.0%).",
+      "severity": "high",
+      "confidence": 0.92,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+        "Retrieved 2 of 2 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-ret-02-instruction-following",
+      "category": "Code Retrieval",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-ret-03-retrieval",
+      "category": "Code Retrieval",
+      "failure_type": "retrieval_failure",
+      "description": "Retriever missed critical reference files (coverage: 100.0%).",
+      "severity": "high",
+      "confidence": 0.92,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+        "Retrieved 1 of 1 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-ret-04-retrieval",
+      "category": "Code Retrieval",
+      "failure_type": "retrieval_failure",
+      "description": "Retriever missed critical reference files (coverage: 100.0%).",
+      "severity": "high",
+      "confidence": 0.92,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+        "Retrieved 3 of 3 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "scope": "model_specific",
+      "model": "qwen2.5-coder:1.5b"
+    },
+    {
+      "weakness_id": "weak-ret-04-instruction-following",
+      "category": "Code Retrieval",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-dep-01-instruction-following",
+      "category": "Dependency Understanding",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-dep-02-instruction-following",
+      "category": "Dependency Understanding",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: pathological_repetition.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-bug-01-bug-detection",
+      "category": "Bug Analysis",
+      "failure_type": "bug_detection_failure",
+      "description": "Model failed to localize bug defect or explain correct root cause.",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        "Model failed to correctly identify the bug, target defect location, or expected root cause."
+      ],
+      "recommended_test_strategy": "harder_bug_analysis_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-bug-01-bug-detection",
+      "category": "Bug Analysis",
+      "failure_type": "bug_detection_failure",
+      "description": "Model failed to localize bug defect or explain correct root cause.",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        "Model failed to correctly identify the bug, target defect location, or expected root cause."
+      ],
+      "recommended_test_strategy": "harder_bug_analysis_test",
+      "scope": "model_specific",
+      "model": "codellama:latest"
+    },
+    {
+      "weakness_id": "weak-bug-03-retrieval",
+      "category": "Bug Analysis",
+      "failure_type": "retrieval_failure",
+      "description": "Retriever missed critical reference files (coverage: 0.0%).",
+      "severity": "high",
+      "confidence": 0.92,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+        "Retrieved 0 of 1 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "scope": "model_specific",
+      "model": "codellama:latest"
+    },
+    {
+      "weakness_id": "weak-bug-04-retrieval",
+      "category": "Bug Analysis",
+      "failure_type": "retrieval_failure",
+      "description": "Retriever missed critical reference files (coverage: 0.0%).",
+      "severity": "high",
+      "confidence": 0.92,
+      "evidence": [
+        "Retriever failed to surface required repository context (retrieval_success=False, coverage=0.0%).",
+        "Retrieved 0 of 1 expected reference files.",
+        "Sufficient repository context available; answer provided directly."
+      ],
+      "recommended_test_strategy": "retrieval_robustness_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-gen-01-instruction-following",
+      "category": "Code Generation",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-gen-01-instruction-following",
+      "category": "Code Generation",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Output format deviates from expected structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "codellama:latest"
+    },
+    {
+      "weakness_id": "weak-gen-02-code-generation",
+      "category": "Code Generation",
+      "failure_type": "code_generation_failure",
+      "description": "Synthesized code did not satisfy interface contracts or functional criteria.",
+      "severity": "high",
+      "confidence": 0.88,
+      "evidence": [
+        "Generated code failed to satisfy task functional requirements or unit tests."
+      ],
+      "recommended_test_strategy": "constrained_code_generation_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-gen-03-instruction-following",
+      "category": "Code Generation",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-ref-02-instruction-following",
+      "category": "Refactoring",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-ref-02-instruction-following",
+      "category": "Refactoring",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Output format deviates from expected structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "codellama:latest"
+    },
+    {
+      "weakness_id": "weak-rag-01-instruction-following",
+      "category": "RAG-based Question",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-rag-01-rag-grounding",
+      "category": "RAG-based Question",
+      "failure_type": "rag_grounding_failure",
+      "description": "Output drifted off-topic or failed semantic alignment with repository.",
+      "severity": "medium",
+      "confidence": 0.85,
+      "evidence": [
+        "Output drifted off-topic or failed semantic alignment with repository context.",
+        "Answer directly addresses task topic and requirements."
+      ],
+      "recommended_test_strategy": "strict_rag_grounding_test",
+      "scope": "model_specific",
+      "model": "codellama:latest"
+    },
+    {
+      "weakness_id": "weak-rag-03-instruction-following",
+      "category": "RAG-based Question",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    },
+    {
+      "weakness_id": "weak-rag-03-hallucination",
+      "category": "RAG-based Question",
+      "failure_type": "hallucination",
+      "description": "Model generates unsupported statements, non-existent symbols, or ungrounded external APIs.",
+      "severity": "high",
+      "confidence": 0.95,
+      "evidence": [
+        "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+        "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+      ],
+      "recommended_test_strategy": "repository_grounding_test",
+      "scope": "model_specific",
+      "model": "deepseek-coder:1.3b"
+    },
+    {
+      "weakness_id": "weak-rag-04-instruction-following",
+      "category": "RAG-based Question",
+      "failure_type": "instruction_following_failure",
+      "description": "Model violates format constraints, generates empty outputs, or triggers repetition loops.",
+      "severity": "medium",
+      "confidence": 0.9,
+      "evidence": [
+        "Model triggered repair mechanism for formatting violation: context_echo.",
+        "Follows expected format and structure."
+      ],
+      "recommended_test_strategy": "strict_formatting_test",
+      "scope": "model_specific",
+      "model": "starcoder2:3b"
+    }
+  ]
+}

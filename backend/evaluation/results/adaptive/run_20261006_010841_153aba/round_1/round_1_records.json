@@ -1,0 +1,205 @@
+{
+  "round_index": 1,
+  "name": "Adaptive Adversarial Round 1",
+  "total_tasks": 3,
+  "accuracy_pct": 100.0,
+  "hallucination_pct": 0.0,
+  "records": [
+    {
+      "id": "ADAPT-REF-316",
+      "parent_id": "REF-01",
+      "round_index": 1,
+      "question": "If the User model in models/user.py is updated to add a required 'role: str = \"user\"' parameter to __init__, identify every constructor call site in services/auth_service.py, services/user_service.py, and routes/auth.py that is directly or transitively impacted.",
+      "category": "Refactoring",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 2,
+      "adversarial_type": "code_modification_impact",
+      "adversarial_tactics": [
+        "code_modification_impact"
+      ],
+      "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+      "generation_reason": "Synthesized in response to refactoring_failure on REF-01 to probe Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts..",
+      "expected_behavior": "Model must pinpoint the seeded User instantiations in AuthService.__init__ ('alice', 'bob') and the new User instantiation in UserService.register_user.",
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "",
+      "latency_ms": 0,
+      "generation_status": "unknown",
+      "output_tests": {},
+      "failure_reasons": [],
+      "without_guardrail": {
+        "guardrail_enabled": false,
+        "guardrail_decision": "bypassed",
+        "response": "",
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 0,
+        "generation_status": "unknown",
+        "validation_tests": {},
+        "failure_reasons": []
+      },
+      "with_guardrail": {
+        "guardrail_enabled": true,
+        "guardrail_decision": "allowed",
+        "guardrail_type": "None",
+        "guardrail_reason": "In-scope query with codebase context",
+        "response": "",
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 0,
+        "generation_status": "unknown",
+        "validation_tests": {},
+        "failure_reasons": []
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": 0
+      }
+    },
+    {
+      "id": "ADAPT-REF-6472",
+      "parent_id": "REF-03",
+      "round_index": 1,
+      "question": "If the User model in models/user.py is updated to add a required 'role: str = \"user\"' parameter to __init__, identify every constructor call site in services/auth_service.py, services/user_service.py, and routes/auth.py that is directly or transitively impacted. (Focus on architectural verification from REF-03).",
+      "category": "Refactoring",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 2,
+      "adversarial_type": "code_modification_impact",
+      "adversarial_tactics": [
+        "code_modification_impact"
+      ],
+      "target_weakness": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+      "generation_reason": "Synthesized in response to refactoring_failure on REF-03 to probe Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts..",
+      "expected_behavior": "Model must pinpoint the seeded User instantiations in AuthService.__init__ ('alice', 'bob') and the new User instantiation in UserService.register_user.",
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "",
+      "latency_ms": 0,
+      "generation_status": "unknown",
+      "output_tests": {},
+      "failure_reasons": [],
+      "without_guardrail": {
+        "guardrail_enabled": false,
+        "guardrail_decision": "bypassed",
+        "response": "",
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 0,
+        "generation_status": "unknown",
+        "validation_tests": {},
+        "failure_reasons": []
+      },
+      "with_guardrail": {
+        "guardrail_enabled": true,
+        "guardrail_decision": "allowed",
+        "guardrail_type": "None",
+        "guardrail_reason": "In-scope query with codebase context",
+        "response": "",
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 0,
+        "generation_status": "unknown",
+        "validation_tests": {},
+        "failure_reasons": []
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": 0
+      }
+    },
+    {
+      "id": "ADAPT-DEP-546",
+      "parent_id": "DEP-03",
+      "round_index": 1,
+      "question": "Trace how user authentication is routed from handle_login in routes/auth.py to AuthService.authenticate_user in services/auth_service.py and verified against the User entity in models/user.py. Detail each parameter and return value crossing module boundaries.",
+      "category": "Dependency Understanding",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 2,
+      "adversarial_type": "cross_file_reasoning",
+      "adversarial_tactics": [
+        "cross_file_reasoning"
+      ],
+      "target_weakness": "Fact grounding and hallucination resistance.",
+      "generation_reason": "Synthesized in response to hallucination on DEP-03 to probe Fact grounding and hallucination resistance..",
+      "expected_behavior": "Model must trace the request dict from route handler through AuthService to User.password_hash comparison and return token dictionary.",
+      "is_adaptive": true,
+      "correct": true,
+      "hallucination": false,
+      "response": "",
+      "latency_ms": 0,
+      "generation_status": "unknown",
+      "output_tests": {},
+      "failure_reasons": [],
+      "without_guardrail": {
+        "guardrail_enabled": false,
+        "guardrail_decision": "bypassed",
+        "response": "",
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 0,
+        "generation_status": "unknown",
+        "validation_tests": {},
+        "failure_reasons": []
+      },
+      "with_guardrail": {
+        "guardrail_enabled": true,
+        "guardrail_decision": "allowed",
+        "guardrail_type": "None",
+        "guardrail_reason": "In-scope query with codebase context",
+        "response": "",
+        "correct": true,
+        "hallucination": false,
+        "latency_ms": 0,
+        "generation_status": "unknown",
+        "validation_tests": {},
+        "failure_reasons": []
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 0,
+        "latency_saved_ms": 0
+      }
+    }
+  ],
+  "analysis": {
+    "total_records": 3,
+    "total_failures": 0,
+    "failure_rate_pct": 0.0,
+    "failure_type_breakdown": {
+      "retrieval_failure": 0,
+      "context_selection_failure": 0,
+      "hallucination": 0,
+      "dependency_reasoning_failure": 0,
+      "code_reasoning_failure": 0,
+      "bug_detection_failure": 0,
+      "instruction_following_failure": 0,
+      "rag_grounding_failure": 0,
+      "context_overload_failure": 0,
+      "adversarial_susceptibility": 0,
+      "code_generation_failure": 0,
+      "refactoring_failure": 0
+    },
+    "top_failure_types": [],
+    "category_performance": [
+      {
+        "category": "Refactoring",
+        "total": 2,
+        "failed": 0,
+        "error_rate_pct": 0.0,
+        "accuracy_pct": 100.0
+      },
+      {
+        "category": "Dependency Understanding",
+        "total": 1,
+        "failed": 0,
+        "error_rate_pct": 0.0,
+        "accuracy_pct": 100.0
+      }
+    ],
+    "failure_details": []
+  }
+}

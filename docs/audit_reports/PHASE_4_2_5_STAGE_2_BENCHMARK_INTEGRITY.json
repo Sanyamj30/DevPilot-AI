@@ -1,0 +1,80 @@
+{
+  "audit_timestamp_iso": "2026-11-21T21:47:12Z",
+  "verification_scope": "Phase 4.2.5 Stage 2 Benchmark and Historical Evaluation Integrity",
+  "total_files_verified": 12,
+  "all_files_intact": true,
+  "files": {
+    "agent_eval_run_1794511349_8937e8.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_eval_run_1794511349_8937e8.json",
+      "sha256": "7c02cc10cbf61fe46ec908c12906954a50553c0a276c4812ff92eaceefd83b55",
+      "size_bytes": 3602,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_eval_run_1794513863_92cd08.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_eval_run_1794513863_92cd08.json",
+      "sha256": "b04f849a8f9a105c74213cd3c9beec8fa7bf1a3d84058153688e8400db658cdf",
+      "size_bytes": 14949,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_eval_run_1794513968_0c9008.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_eval_run_1794513968_0c9008.json",
+      "sha256": "1e92c6a64827f9135629f8e187fcb1b56506c67cb35a67dad128079dc6522151",
+      "size_bytes": 14955,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_eval_v2_run_1794516253_9024f0.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_eval_v2_run_1794516253_9024f0.json",
+      "sha256": "13315199be27678710f8664b3922cdd45b2a7299d76bb685412408dc5a4cdfc9",
+      "size_bytes": 94694,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_eval_v2_run_1794517446_e57ca8.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_eval_v2_run_1794517446_e57ca8.json",
+      "sha256": "3598f3cc624d81f2cb9bc571a5cf0138519cec29b8dd15146c87eb642fe36f9f",
+      "size_bytes": 96299,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_eval_v2_run_1794517969_d3502c.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_eval_v2_run_1794517969_d3502c.json",
+      "sha256": "40ae38884d0959b1ce5f1884541453bade56410e89079ce2dd3f984697bc8ac3",
+      "size_bytes": 96352,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_evaluation_latest.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_evaluation_latest.json",
+      "sha256": "1e92c6a64827f9135629f8e187fcb1b56506c67cb35a67dad128079dc6522151",
+      "size_bytes": 14955,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_evaluation_v2_1_recalculated.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_evaluation_v2_1_recalculated.json",
+      "sha256": "43fa88347491684594a23ac0899dfdb002eb796b7f784118a8cfc8f072c353f7",
+      "size_bytes": 158188,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_evaluation_v2_2_recalculated.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_evaluation_v2_2_recalculated.json",
+      "sha256": "4fe8f2faa127fee087cb7c2ec2ca64bdaf7829ff6fe7aec3bfd768336b259162",
+      "size_bytes": 158274,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_evaluation_v2_3_recalculated.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_evaluation_v2_3_recalculated.json",
+      "sha256": "cc4d72025830149dd0b2fd9de6e953cac7cb2eb6f570017f8cee5c5e34afd9df",
+      "size_bytes": 327570,
+      "status": "INTACT_VERIFIED"
+    },
+    "agent_evaluation_v2_latest.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/agent_evaluation_v2_latest.json",
+      "sha256": "40ae38884d0959b1ce5f1884541453bade56410e89079ce2dd3f984697bc8ac3",
+      "size_bytes": 96352,
+      "status": "INTACT_VERIFIED"
+    },
+    "rca_task_dump.json": {
+      "relative_path": "backend/evaluation/results/agent_evaluations/rca_task_dump.json",
+      "sha256": "188f2be512e9f685c05a8904c956511532a876cb3e6e29c750ec7332e83e072f",
+      "size_bytes": 137586,
+      "status": "INTACT_VERIFIED"
+    }
+  }
+}

@@ -1,0 +1,221 @@
+name: DevPilot AI CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+# Principle of least privilege: default read-only access to repository contents
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-tests:
+    name: Backend Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Run Core Backend Tests
+        env:
+          PYTHONPATH: backend
+          DEVPILOT_RANDOM_SEED: "42"
+          DEVPILOT_TIMEOUT_SECONDS: "45.0"
+          FLASK_ENV: "testing"
+        run: |
+          python -m pytest tests/ -v --tb=short
+
+      - name: Run Sample-Project Tests
+        run: |
+          python -m pytest test_projects/sample_project/tests/ -v --tb=short
+
+  frontend-build:
+    name: Frontend Build & Asset Verification
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend Dependencies (Clean Install)
+        run: |
+          npm --prefix frontend ci
+
+      - name: Build Frontend Application
+        run: |
+          npm --prefix frontend run build
+
+      - name: Verify Build Artifacts
+        run: |
+          test -f frontend/dist/index.html || { echo "Missing frontend/dist/index.html"; exit 1; }
+          echo "Frontend build successfully generated distribution bundle."
+
+  code-quality-and-security:
+    name: Code Quality & Security Audits
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Code Quality & Security Tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 pip-audit
+
+      - name: Python Critical Syntax & Undefined Variables Check
+        run: |
+          # Stop build if there are Python syntax errors or undefined names
+          flake8 backend tests test_projects --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Python Style & Complexity Advisory Diagnostics
+        run: |
+          # Report warnings as informational diagnostics without breaking on legacy formatting
+          flake8 backend tests test_projects --count --exit-zero --max-line-length=120 --statistics
+
+      - name: Backend Python Dependency Vulnerability Audit
+        run: |
+          pip-audit -r backend/requirements.txt
+
+      - name: Frontend Dependency Vulnerability Audit (Critical Level Gate)
+        run: |
+          # Audits frontend dependencies; fails on critical vulnerabilities while reporting high/moderate dev findings
+          npm --prefix frontend audit --audit-level=critical
+
+  linux-stage-2-security-verification:
+    name: Linux Stage 2 Security & Full Verification (Ubuntu 22.04)
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        run: |
+          npm --prefix frontend ci
+
+      - name: Build Frontend Application
+        run: |
+          npm --prefix frontend run build
+
+      - name: Verify Frontend Build Artifacts
+        run: |
+          test -f frontend/dist/index.html || { echo "Missing frontend/dist/index.html"; exit 1; }
+          echo "Frontend build successfully verified on Linux."
+
+      - name: Execute Security & E2E Suite (POSIX fcntl.flock, Concurrency, RBAC)
+        env:
+          PYTHONPATH: backend
+          DEVPILOT_RANDOM_SEED: "42"
+          DEVPILOT_TIMEOUT_SECONDS: "45.0"
+          DEVPILOT_AUTH_SIGNING_SECRET: "c0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffee"
+          DEVPILOT_SIGNING_SECRET: "c0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffeec0ffee"
+          FLASK_ENV: "testing"
+        run: |
+          python -m pytest backend/tests/security/ -v --tb=short
+
+      - name: Execute Core Backend Regression Suite
+        env:
+          PYTHONPATH: backend
+          DEVPILOT_RANDOM_SEED: "42"
+          DEVPILOT_TIMEOUT_SECONDS: "45.0"
+          FLASK_ENV: "testing"
+        run: |
+          python -m pytest tests/ -v --tb=short
+
+      - name: Execute Sample-Project Tests
+        run: |
+          python -m pytest test_projects/sample_project/tests/ -v --tb=short
+
+  pipeline-gate:
+    name: Pipeline Status Gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    needs: [backend-tests, frontend-build, code-quality-and-security, linux-stage-2-security-verification]
+    if: always()
+    steps:
+      - name: Assess All Job Results
+        run: |
+          if [ "${{ needs.backend-tests.result }}" != "success" ] || \
+             [ "${{ needs.frontend-build.result }}" != "success" ] || \
+             [ "${{ needs.code-quality-and-security.result }}" != "success" ] || \
+             [ "${{ needs.linux-stage-2-security-verification.result }}" != "success" ]; then
+            echo "CI Pipeline Failed: One or more required checks did not succeed."
+            echo "Backend Tests Result: ${{ needs.backend-tests.result }}"
+            echo "Frontend Build Result: ${{ needs.frontend-build.result }}"
+            echo "Quality & Security Result: ${{ needs.code-quality-and-security.result }}"
+            echo "Linux Stage 2 Security Result: ${{ needs.linux-stage-2-security-verification.result }}"
+            exit 1
+          fi
+          echo "CI Pipeline Succeeded: All backend tests, frontend builds, quality, security checks, and Linux Stage 2 verifications passed."

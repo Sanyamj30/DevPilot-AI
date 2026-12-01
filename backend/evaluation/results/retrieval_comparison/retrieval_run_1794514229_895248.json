@@ -1,0 +1,1579 @@
+{
+  "run_id": "retrieval_run_1794514229_895248",
+  "timestamp": 1794514229.8539224,
+  "timestamp_iso": "2026-11-12T20:10:29.853922+00:00",
+  "benchmark_dataset": "backend/evaluation/questions.json",
+  "dataset_version": "1.0.0",
+  "total_benchmark_questions": 25,
+  "embedding_backend": {
+    "backend_type": "subword_hash_fallback",
+    "is_neural": false,
+    "status": "ACTIVE_HASH_FALLBACK",
+    "model_name": "all-MiniLM-L6-v2",
+    "dimension": 384,
+    "status_description": "SentenceTransformers unavailable (sentence-transformers library not installed in Python environment.). Active backend is a deterministic 384-dimensional subword and character n-gram hashing projection with L2 normalization. (Academic note: Lexical-hash fallback, not neural MiniLM).",
+    "normalization": "L2_unit_sphere",
+    "similarity_metric": "cosine_similarity (dot_product_normalized)"
+  },
+  "retriever_configuration": {
+    "top_k": 5,
+    "components": [
+      "vector_similarity",
+      "bm25_lexical_tokenization",
+      "symbol_exact_boost",
+      "dependency_graph_propagation"
+    ]
+  },
+  "sourcegraph_environment": {
+    "endpoint": "https://sourcegraph.com/.api/graphql",
+    "is_configured": false,
+    "has_token": false,
+    "token_masked": null,
+    "target_repo": null,
+    "timeout_seconds": 5.0
+  },
+  "sourcegraph_connectivity": {
+    "timestamp": 1794514230.1328948,
+    "endpoint": "https://sourcegraph.com/.api/graphql",
+    "is_configured": false,
+    "connected": true,
+    "authenticated": false,
+    "user": null,
+    "repo_accessible": null,
+    "repo_message": "No target repository configured.",
+    "latency_ms": 1140,
+    "status": "PUBLIC_UNAUTHENTICATED",
+    "message": "Connected to public Sourcegraph instance, but no API token or target repository is configured. Local repository code cannot be indexed without a self-hosted instance or remote repo link."
+  },
+  "approach_a_local": {
+    "total_queries": 25,
+    "aggregation_method": "macro_average_over_queries",
+    "precision_at_1": 0.6,
+    "recall_at_1": 0.3467,
+    "f1_at_1": 0.4187,
+    "hit_rate_at_1": 0.6,
+    "precision_at_3": 0.4533,
+    "recall_at_3": 0.7067,
+    "f1_at_3": 0.5232,
+    "hit_rate_at_3": 0.88,
+    "precision_at_5": 0.304,
+    "recall_at_5": 0.7567,
+    "f1_at_5": 0.4133,
+    "hit_rate_at_5": 0.92,
+    "mrr": 0.7233,
+    "micro_averages": {
+      "micro_precision_at_1": 0.6,
+      "micro_recall_at_1": 0.2941,
+      "micro_precision_at_3": 0.4533,
+      "micro_recall_at_3": 0.6667,
+      "micro_precision_at_5": 0.304,
+      "micro_recall_at_5": 0.7451
+    },
+    "median_latency_ms": 10.75,
+    "p95_latency_ms": 12.41,
+    "error_rate": 0.0,
+    "unavailable_rate": 0.0,
+    "approach_name": "DevPilot Local Hybrid Retriever (BM25 + Dense + AST Dependencies)",
+    "status": "COMPLETED",
+    "repository_identifier": "sample_project",
+    "embedding_backend": "subword_hash_fallback"
+  },
+  "approach_b_sourcegraph": {
+    "approach_name": "Sourcegraph-Enhanced Code Search",
+    "status": "PENDING_SOURCEGRAPH_INSTANCE",
+    "total_queries": 25,
+    "precision_at_1": null,
+    "precision_at_3": null,
+    "precision_at_5": null,
+    "recall_at_1": null,
+    "recall_at_3": null,
+    "recall_at_5": null,
+    "f1_at_1": null,
+    "f1_at_3": null,
+    "f1_at_5": null,
+    "mrr": null,
+    "hit_rate_at_1": null,
+    "hit_rate_at_3": null,
+    "hit_rate_at_5": null,
+    "median_latency_ms": null,
+    "p95_latency_ms": null,
+    "error_rate": 0.0,
+    "unavailable_rate": 1.0,
+    "note": "Sourcegraph status: PUBLIC_UNAUTHENTICATED. Connected to public Sourcegraph instance, but no API token or target repository is configured. Local repository code cannot be indexed without a self-hosted instance or remote repo link. Target repository sample_project is not indexed on a remote Sourcegraph server. Per academic evaluation integrity rules, metrics are marked PENDING rather than fabricated."
+  },
+  "detailed_queries_local": [
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.3333,
+      "f1_at_1": 0.5,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.6667,
+      "f1_at_3": 0.6667,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.6667,
+      "f1_at_5": 0.5,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 3,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "tests/test_auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "EXP-01",
+      "category": "Explanation",
+      "question": "Explain the authentication flow.",
+      "expected_files": [
+        "services/auth_service.py",
+        "routes/auth.py",
+        "models/user.py"
+      ],
+      "retrieved_files": [
+        "services/auth_service.py",
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 12.72,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "f1_at_1": 0.6667,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 0.5,
+      "f1_at_3": 0.4,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "f1_at_5": 0.2857,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 2,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "app.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "app.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "models/order.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "EXP-02",
+      "category": "Explanation",
+      "question": "Explain the database connection module.",
+      "expected_files": [
+        "app.py",
+        "models/user.py"
+      ],
+      "retrieved_files": [
+        "app.py",
+        "routes/user.py",
+        "routes/auth.py",
+        "models/order.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 15.96,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.25,
+      "f1_at_1": 0.4,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "f1_at_3": 0.5714,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.6,
+      "recall_at_5": 0.75,
+      "f1_at_5": 0.6667,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 4,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "services/user_service.py",
+        "models/user.py",
+        "routes/auth.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "tests/test_user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "models/user.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 4,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "EXP-03",
+      "category": "Explanation",
+      "question": "Explain how user registration works.",
+      "expected_files": [
+        "routes/auth.py",
+        "services/user_service.py",
+        "models/user.py",
+        "services/auth_service.py"
+      ],
+      "retrieved_files": [
+        "services/user_service.py",
+        "tests/test_user.py",
+        "models/user.py",
+        "routes/auth.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.8,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 0.5,
+      "f1_at_3": 0.4,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "f1_at_5": 0.2857,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.3333,
+      "first_hit_rank": 3,
+      "num_expected": 2,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "routes/user.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "app.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "routes/user.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 4,
+          "file": "services/auth_service.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "EXP-04",
+      "category": "Explanation",
+      "question": "Explain the purpose of the API service.",
+      "expected_files": [
+        "routes/user.py",
+        "services/user_service.py"
+      ],
+      "retrieved_files": [
+        "app.py",
+        "routes/auth.py",
+        "routes/user.py",
+        "services/auth_service.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 11.04,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "f1_at_1": 0.6667,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.8,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.5714,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 2,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "tests/test_auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RET-01",
+      "category": "Code Retrieval",
+      "question": "Where is authentication implemented?",
+      "expected_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "retrieved_files": [
+        "services/auth_service.py",
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.75,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "f1_at_1": 0.6667,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.8,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.5714,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 2,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "routes/auth.py",
+        "services/user_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "app.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RET-02",
+      "category": "Code Retrieval",
+      "question": "Which function handles user registration?",
+      "expected_files": [
+        "services/user_service.py",
+        "routes/auth.py"
+      ],
+      "retrieved_files": [
+        "routes/auth.py",
+        "services/user_service.py",
+        "routes/user.py",
+        "app.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.56,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "f1_at_1": 1.0,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.5,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.3333,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 1,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "app.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "app.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "models/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "services/auth_service.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "services/user_service.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RET-03",
+      "category": "Code Retrieval",
+      "question": "Where is database initialization performed?",
+      "expected_files": [
+        "app.py"
+      ],
+      "retrieved_files": [
+        "app.py",
+        "models/user.py",
+        "services/auth_service.py",
+        "services/user_service.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.9,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.3333,
+      "f1_at_1": 0.5,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 1.0,
+      "recall_at_3": 1.0,
+      "f1_at_3": 1.0,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.6,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.75,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 3,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "app.py",
+        "routes/user.py",
+        "routes/auth.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "app.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "routes/user.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RET-04",
+      "category": "Code Retrieval",
+      "question": "Which file handles API errors?",
+      "expected_files": [
+        "app.py",
+        "routes/auth.py",
+        "routes/user.py"
+      ],
+      "retrieved_files": [
+        "app.py",
+        "routes/user.py",
+        "routes/auth.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.71,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "f1_at_3": 0.5714,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.6,
+      "recall_at_5": 0.75,
+      "f1_at_5": 0.6667,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "first_hit_rank": 2,
+      "num_expected": 4,
+      "num_retrieved": 5,
+      "relevant_retrieved_files": [
+        "services/user_service.py",
+        "routes/auth.py",
+        "models/user.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 4,
+          "file": "models/user.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 5,
+          "file": "app.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "DEP-01",
+      "category": "Dependency Understanding",
+      "question": "What modules are involved in user registration?",
+      "expected_files": [
+        "routes/auth.py",
+        "services/user_service.py",
+        "models/user.py",
+        "services/auth_service.py"
+      ],
+      "retrieved_files": [
+        "routes/user.py",
+        "services/user_service.py",
+        "routes/auth.py",
+        "models/user.py",
+        "app.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.74,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.25,
+      "f1_at_1": 0.4,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.5,
+      "f1_at_3": 0.5714,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.6,
+      "recall_at_5": 0.75,
+      "f1_at_5": 0.6667,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 4,
+      "num_retrieved": 5,
+      "relevant_retrieved_files": [
+        "models/user.py",
+        "services/auth_service.py",
+        "services/user_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "models/user.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 5,
+          "file": "models/order.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "DEP-02",
+      "category": "Dependency Understanding",
+      "question": "What files may be affected if the User model changes?",
+      "expected_files": [
+        "models/user.py",
+        "services/auth_service.py",
+        "services/user_service.py",
+        "routes/auth.py"
+      ],
+      "retrieved_files": [
+        "models/user.py",
+        "services/auth_service.py",
+        "routes/user.py",
+        "services/user_service.py",
+        "models/order.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 11.0,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 0.6667,
+      "f1_at_3": 0.6667,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.6667,
+      "f1_at_5": 0.5,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "first_hit_rank": 2,
+      "num_expected": 3,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "routes/auth.py",
+        "services/auth_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "app.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "DEP-03",
+      "category": "Dependency Understanding",
+      "question": "Explain the dependency chain from API request to database.",
+      "expected_files": [
+        "routes/auth.py",
+        "services/auth_service.py",
+        "models/user.py"
+      ],
+      "retrieved_files": [
+        "app.py",
+        "routes/auth.py",
+        "services/auth_service.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 11.12,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "f1_at_1": 1.0,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.5,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.3333,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 1,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "models/user.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "BUG-01",
+      "category": "Bug Analysis",
+      "question": "Identify the bug in this function.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_files": [
+        "services/user_service.py",
+        "routes/user.py",
+        "models/user.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.45,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.0,
+      "recall_at_3": 0.0,
+      "f1_at_3": 0.0,
+      "hit_rate_at_3": 0.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "f1_at_5": 0.2857,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.25,
+      "first_hit_rank": 4,
+      "num_expected": 2,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "app.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "services/auth_service.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "BUG-02",
+      "category": "Bug Analysis",
+      "question": "What could cause this API endpoint to fail?",
+      "expected_files": [
+        "routes/user.py",
+        "services/user_service.py"
+      ],
+      "retrieved_files": [
+        "app.py",
+        "routes/auth.py",
+        "services/auth_service.py",
+        "services/user_service.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.48,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.0,
+      "recall_at_3": 0.0,
+      "f1_at_3": 0.0,
+      "hit_rate_at_3": 0.0,
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "f1_at_5": 0.0,
+      "hit_rate_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_hit_rank": null,
+      "num_expected": 1,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "app.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "FAILED_ZERO_HITS",
+      "question_id": "BUG-03",
+      "category": "Bug Analysis",
+      "question": "Identify the null-handling issue.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_files": [
+        "routes/user.py",
+        "routes/auth.py",
+        "app.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 11.17,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.0,
+      "recall_at_3": 0.0,
+      "f1_at_3": 0.0,
+      "hit_rate_at_3": 0.0,
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "f1_at_5": 0.0,
+      "hit_rate_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "first_hit_rank": null,
+      "num_expected": 1,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "app.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "FAILED_ZERO_HITS",
+      "question_id": "BUG-04",
+      "category": "Bug Analysis",
+      "question": "Explain the exception-handling problem.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "retrieved_files": [
+        "routes/user.py",
+        "routes/auth.py",
+        "app.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.71,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "f1_at_1": 1.0,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.5,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.3333,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 1,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "services/auth_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "models/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "services/user_service.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "routes/user.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "GEN-01",
+      "category": "Code Generation",
+      "question": "Generate a validation function for email and password strength.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "retrieved_files": [
+        "services/auth_service.py",
+        "models/user.py",
+        "services/user_service.py",
+        "routes/user.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.74,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "f1_at_1": 0.6667,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.8,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.5714,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 2,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "tests/test_auth.py",
+        "services/auth_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "tests/test_auth.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "tests/test_user.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "GEN-02",
+      "category": "Code Generation",
+      "question": "Generate a unit test for authenticate_user function.",
+      "expected_files": [
+        "tests/test_auth.py",
+        "services/auth_service.py"
+      ],
+      "retrieved_files": [
+        "tests/test_auth.py",
+        "services/auth_service.py",
+        "tests/test_user.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.89,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 1.0,
+      "f1_at_1": 1.0,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.5,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.3333,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 1,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "services/auth_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "models/user.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "GEN-03",
+      "category": "Code Generation",
+      "question": "Implement the requested utility function for password hashing.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "retrieved_files": [
+        "services/auth_service.py",
+        "routes/auth.py",
+        "models/user.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 11.2,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.5,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.3333,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.3333,
+      "first_hit_rank": 3,
+      "num_expected": 1,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "models/order.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "app.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 4,
+          "file": "routes/user.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "REF-01",
+      "category": "Refactoring",
+      "question": "Refactor this function to reduce cyclomatic complexity.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_files": [
+        "models/order.py",
+        "app.py",
+        "services/user_service.py",
+        "routes/user.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.52,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.5,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.3333,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "first_hit_rank": 2,
+      "num_expected": 1,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "services/auth_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "tests/test_auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "app.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "REF-02",
+      "category": "Refactoring",
+      "question": "Remove duplicated logic between login and token refresh.",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "retrieved_files": [
+        "routes/auth.py",
+        "services/auth_service.py",
+        "tests/test_auth.py",
+        "app.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.62,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.5,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.3333,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.3333,
+      "first_hit_rank": 3,
+      "num_expected": 1,
+      "num_retrieved": 5,
+      "relevant_retrieved_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "services/auth_service.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 4,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "file": "services/payment_service.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "REF-03",
+      "category": "Refactoring",
+      "question": "Improve this module while preserving behaviour.",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_files": [
+        "routes/user.py",
+        "services/auth_service.py",
+        "services/user_service.py",
+        "routes/auth.py",
+        "services/payment_service.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.71,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "f1_at_1": 0.6667,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.8,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.5714,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 2,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/auth_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "tests/test_auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "routes/auth.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RAG-01",
+      "category": "RAG-based Question",
+      "question": "How does authentication work in this repository?",
+      "expected_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "retrieved_files": [
+        "services/auth_service.py",
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.49,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 0.0,
+      "recall_at_1": 0.0,
+      "f1_at_1": 0.0,
+      "hit_rate_at_1": 0.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 0.3333,
+      "f1_at_3": 0.3333,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.3333,
+      "f1_at_5": 0.25,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 0.3333,
+      "first_hit_rank": 3,
+      "num_expected": 3,
+      "num_retrieved": 3,
+      "relevant_retrieved_files": [
+        "routes/user.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "app.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "routes/user.py",
+          "is_relevant": true
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RAG-02",
+      "category": "RAG-based Question",
+      "question": "How does data flow from API to database?",
+      "expected_files": [
+        "routes/user.py",
+        "services/user_service.py",
+        "models/user.py"
+      ],
+      "retrieved_files": [
+        "app.py",
+        "routes/auth.py",
+        "routes/user.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.67,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "f1_at_1": 0.6667,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_3": 1.0,
+      "f1_at_3": 0.8,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0,
+      "f1_at_5": 0.5714,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 2,
+      "num_retrieved": 5,
+      "relevant_retrieved_files": [
+        "services/payment_service.py",
+        "models/order.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/payment_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "models/order.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "file": "routes/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "routes/auth.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "file": "app.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RAG-03",
+      "category": "RAG-based Question",
+      "question": "Which modules are involved in payment processing?",
+      "expected_files": [
+        "services/payment_service.py",
+        "models/order.py"
+      ],
+      "retrieved_files": [
+        "services/payment_service.py",
+        "models/order.py",
+        "routes/user.py",
+        "routes/auth.py",
+        "app.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.99,
+      "error_details": null
+    },
+    {
+      "precision_at_1": 1.0,
+      "recall_at_1": 0.5,
+      "f1_at_1": 0.6667,
+      "hit_rate_at_1": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 0.5,
+      "f1_at_3": 0.4,
+      "hit_rate_at_3": 1.0,
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5,
+      "f1_at_5": 0.2857,
+      "hit_rate_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "first_hit_rank": 1,
+      "num_expected": 2,
+      "num_retrieved": 4,
+      "relevant_retrieved_files": [
+        "services/user_service.py"
+      ],
+      "retrieved_ranks": [
+        {
+          "rank": 1,
+          "file": "services/user_service.py",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "file": "tests/test_user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "file": "models/user.py",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "file": "routes/user.py",
+          "is_relevant": false
+        }
+      ],
+      "status": "PASSED",
+      "question_id": "RAG-04",
+      "category": "RAG-based Question",
+      "question": "What happens after a user submits the registration form?",
+      "expected_files": [
+        "routes/auth.py",
+        "services/user_service.py"
+      ],
+      "retrieved_files": [
+        "services/user_service.py",
+        "tests/test_user.py",
+        "models/user.py",
+        "routes/user.py"
+      ],
+      "repository": "sample_project",
+      "latency_ms": 10.79,
+      "error_details": null
+    }
+  ],
+  "detailed_queries_sourcegraph": [],
+  "comparability_warning": "Historical Phase 2C baseline contained preliminary test artifacts where len(retrieved) was used in place of standard IR cutoff K. Phase 2D enforces strict standard IR denominators (K=1, 3, 5). Direct percentage comparisons with Phase 2C preliminary files are labeled non-comparable.",
+  "evaluation_integrity_statement": "Retrieval metrics are strictly calculated against ground-truth expected_files. Retrieval metrics are measured separately from generation accuracy. No values are fabricated when remote services are offline."
+}

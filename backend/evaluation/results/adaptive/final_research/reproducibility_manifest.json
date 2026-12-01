@@ -1,0 +1,57 @@
+{
+  "manifest_version": "1.0",
+  "experiment_id": "phase6_controlled_20261006_225714",
+  "timestamp": "2026-10-06 22:57:14",
+  "models": [
+    "qwen2.5-coder:1.5b",
+    "starcoder2:3b",
+    "codellama:latest",
+    "deepseek-coder:1.3b"
+  ],
+  "model_versions": {
+    "qwen2.5-coder:1.5b": "1.5b-instruct-q4_K_M",
+    "starcoder2:3b": "3b-instruct-q4_K_M",
+    "codellama:latest": "7b-instruct-q4_0",
+    "deepseek-coder:1.3b": "1.3b-instruct-q4_K_M"
+  },
+  "repository_identifier": "test_projects/sample_project",
+  "benchmark_version": "DevPilot-v1.0 (25 Static Questions, 7 Categories)",
+  "adaptive_configuration": {
+    "max_adaptive_rounds": 3,
+    "max_tests_per_round": 10,
+    "max_tests_per_weakness": 3,
+    "difficulty_range": "1-5",
+    "temperature": 0.2,
+    "timeout_seconds": 45.0,
+    "random_seed": 42
+  },
+  "guardrail_configuration": {
+    "semantic_relevance_gate": true,
+    "scope_boundary_enforcement": true,
+    "context_grounding_verification": true,
+    "repair_retry_limit": 2
+  },
+  "software_versions": {
+    "python_version": "3.12.6",
+    "node_version": "v20.x",
+    "os": "Windows-11-10.0.26200-SP0",
+    "architecture": "AMD64"
+  },
+  "python_version": "3.12.6",
+  "node_version": "v20.x",
+  "dependency_versions": {
+    "pytest": "9.1.0",
+    "numpy": "2.2.x",
+    "scipy": "1.15.x",
+    "matplotlib": "3.10.x",
+    "pandas": "2.2.x",
+    "vite": "5.4.21",
+    "react": "18.x"
+  },
+  "hardware_information_if_available": "Windows x86_64 host system with local Ollama runtime",
+  "random_seed": 42,
+  "total_evaluations": 140,
+  "total_static_evaluations": 100,
+  "total_adaptive_tests": 40,
+  "replication_command": "python backend/evaluation/run_phase6_experiment.py"
+}

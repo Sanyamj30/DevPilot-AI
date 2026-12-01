@@ -1,0 +1,5 @@
+Model,Static Acc (%),Latency Mean (ms),Latency P95 (ms),Hallucination (%),Retrieval Success (%),Syntax Validity (%)
+qwen2.5-coder:1.5b,77.0,18794.4,60001,2.86,94.28999999999999,94.28999999999999
+starcoder2:3b,71.0,88271.8,259639,0.0,94.28999999999999,34.29
+codellama:latest,46.0,103271.68,182480,0.0,94.59,70.27
+deepseek-coder:1.3b,79.0,29884.0,59078,3.03,93.94,93.94

@@ -1,0 +1,10 @@
+Rank,Failure Type,Frequency,Models Affected,Prevalence (%),Classification
+1,adversarial_susceptibility,21,4,100.0,general
+2,instruction_following_failure,8,2,50.0,model_specific
+3,refactoring_failure,5,3,75.0,general
+4,rag_grounding_failure,5,2,50.0,model_specific
+5,hallucination,2,2,50.0,model_specific
+6,code_generation_failure,1,1,25.0,model_specific
+7,dependency_reasoning_failure,1,1,25.0,model_specific
+8,bug_detection_failure,1,1,25.0,model_specific
+9,retrieval_failure,1,1,25.0,model_specific

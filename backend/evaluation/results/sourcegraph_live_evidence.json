@@ -1,0 +1,49 @@
+{
+  "timestamp": 1794507108.1752143,
+  "endpoint": "https://sourcegraph.com/.api/graphql",
+  "connectivity": {
+    "timestamp": 1794507087.3604014,
+    "endpoint": "https://sourcegraph.com/.api/graphql",
+    "is_configured": false,
+    "connected": true,
+    "authenticated": false,
+    "user": null,
+    "repo_accessible": null,
+    "repo_message": "No target repository configured.",
+    "latency_ms": 8623,
+    "status": "PUBLIC_UNAUTHENTICATED",
+    "message": "Connected to public Sourcegraph instance, but no API token or target repository is configured. Local repository code cannot be indexed without a self-hosted instance or remote repo link."
+  },
+  "live_public_repo_search": {
+    "repo": "github.com/pallets/flask",
+    "query": "def route",
+    "result_status": "SUCCESS",
+    "latency_ms": 6840,
+    "sample_match": {
+      "file": "src/flask/sansio/scaffold.py",
+      "repository": "github.com/pallets/flask",
+      "start_line": 343,
+      "end_line": 343,
+      "lines": "L343",
+      "content": "def route(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:",
+      "preview": "def route(self, rule: str, **options: t.Any) -> t.Callable[[T_route], T_route]:",
+      "source_url": "/r/github.com/pallets/flask@49943b5a94413a530761350f04e896f76e8d620e/-/blob/src/flask/sansio/scaffold.py",
+      "source_type": "sourcegraph",
+      "similarity": 0.9,
+      "symbol": "",
+      "provenance": {
+        "repository": "github.com/pallets/flask",
+        "path": "src/flask/sansio/scaffold.py",
+        "line": 343,
+        "canonical_url": "/r/github.com/pallets/flask@49943b5a94413a530761350f04e896f76e8d620e/-/blob/src/flask/sansio/scaffold.py"
+      }
+    }
+  },
+  "local_repo_search": {
+    "repo": "sample_project",
+    "query": "authenticate_user",
+    "result_status": "EMPTY_RESULTS",
+    "results_count": 0,
+    "classification": "PENDING_EXTERNAL_SETUP"
+  }
+}

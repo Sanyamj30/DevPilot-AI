@@ -1,0 +1,6 @@
+model,round,total_tests,accuracy,hallucination_rate,retrieval_success_rate,generation_success_rate,validation_success_rate,avg_latency_ms,median_latency_ms,avg_tokens,robustness_score
+qwen2.5-coder:1.5b,0,25,0.84,0.04,0.92,1.0,0.92,24663.76,19573.0,775.56,N/A
+starcoder2:3b,0,25,0.76,0.0,0.92,0.96,0.08,119844.12,106849.0,1798.12,N/A
+codellama:latest,0,25,0.56,0.0,0.92,0.56,0.56,147550.48,160661.0,580.0,N/A
+deepseek-coder:1.3b,0,25,0.88,0.04,0.92,1.0,0.92,38268.48,35039.0,1211.88,N/A
+qwen2.5-coder:1.5b,adaptive_final,40,0.475,0.0,0.92,1.0,0.92,24663.76,19573.0,775.56,0.7104

@@ -1,0 +1,14 @@
+weakness_id,category,failure_type,status,rounds_observed,failure_rate,scope
+"Repository context retrieval, file discovery, and index coverage.",Code Retrieval,retrieval_failure,newly_exposed,[],0.0,adaptive
+Fact grounding and hallucination resistance.,Dependency Understanding,hallucination,mitigated,[1],0.0,adaptive
+"Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",Refactoring,refactoring_failure,mitigated,[1],0.0,adaptive
+Explanation_None,Explanation,,newly_exposed,[0],0.0,adaptive
+Code Retrieval_None,Code Retrieval,,newly_exposed,[0],0.0,adaptive
+Code Retrieval_rag_grounding_failure,Code Retrieval,rag_grounding_failure,newly_exposed,[0],1.0,adaptive
+Dependency Understanding_None,Dependency Understanding,,newly_exposed,[0],0.0,adaptive
+Dependency Understanding_hallucination,Dependency Understanding,hallucination,newly_exposed,[0],1.0,adaptive
+Bug Analysis_None,Bug Analysis,,newly_exposed,[0],0.0,adaptive
+Code Generation_None,Code Generation,,newly_exposed,[0],0.0,adaptive
+Refactoring_refactoring_failure,Refactoring,refactoring_failure,newly_exposed,[0],1.0,adaptive
+Refactoring_None,Refactoring,,newly_exposed,[0],0.0,adaptive
+RAG-based Question_None,RAG-based Question,,newly_exposed,[0],0.0,adaptive

@@ -1,0 +1,4 @@
+Round Index,Round Name,Evaluations,Accuracy (%),Failure Rate (%),Avg Difficulty
+0,Static Baseline,100,76.0,24.0,1.0
+1,Adaptive Round 1,22,86.36,13.64,2.5
+2,Adaptive Round 2,18,0.0,100.0,4.5

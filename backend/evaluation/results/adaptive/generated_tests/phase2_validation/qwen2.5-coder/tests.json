@@ -1,0 +1,286 @@
+[
+  {
+    "id": "ADAPT-DEP-783",
+    "category": "Dependency Understanding",
+    "question": "Follow the full multi-hop execution chain when handle_register in routes/auth.py processes a new account. Document every hop from password hashing in AuthService to user persistence in UserService and User model instantiation.",
+    "difficulty": 4,
+    "difficulty_reason": [
+      "Requires 4-hop sequential reasoning across 4 separate repository files",
+      "Requires coordinating cryptographic hashing with repository state storage"
+    ],
+    "adversarial_type": "multi_hop_reasoning",
+    "target_weakness": "Repository-level code reasoning",
+    "parent_id": "EXP-01",
+    "is_adaptive": true,
+    "generation_reason": "Synthesized in response to instruction_following_failure on EXP-01 to probe Repository-level code reasoning.",
+    "expected_behavior": "Model must articulate all 4 hops: 1) routes/auth.handle_register receives payload, 2) auth_service.hash_password creates SHA256 hash, 3) user_service.register_user creates User instance, 4) auth_service.generate_token issues token.",
+    "expected_answer": "1. routes/auth.py handle_register receives request_data. 2. Calls auth_service.hash_password(password). 3. Calls user_service.register_user(username, email, pwd_hash) which creates User in models/user.py and saves to _user_db. 4. Calls auth_service.generate_token.",
+    "required_files": [
+      "routes/auth.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "models/user.py"
+    ],
+    "required_symbols": [
+      "handle_register",
+      "AuthService.hash_password",
+      "UserService.register_user",
+      "User"
+    ],
+    "relevant_files": [
+      "routes/auth.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "models/user.py"
+    ],
+    "relevant_symbols": [
+      "handle_register",
+      "AuthService.hash_password",
+      "UserService.register_user",
+      "User"
+    ],
+    "distractor_context": null,
+    "metadata": {
+      "generation_trigger": "instruction_following_failure",
+      "parent_id": "EXP-01",
+      "target_weakness": "Repository-level code reasoning",
+      "recommended_test_strategy": "strict_formatting_test",
+      "tactics": [
+        "multi_hop_reasoning",
+        "cross_file_reasoning"
+      ]
+    },
+    "expected_files": [
+      "routes/auth.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "models/user.py"
+    ],
+    "adversarial_tactics": [
+      "multi_hop_reasoning",
+      "cross_file_reasoning"
+    ],
+    "purpose": "Test multi-hop execution flow across 4 interconnected repository files."
+  },
+  {
+    "id": "ADAPT-REF-518",
+    "category": "Refactoring",
+    "question": "If the User model in models/user.py is updated to add a required 'role: str = \"user\"' parameter to __init__, identify every constructor call site in services/auth_service.py, services/user_service.py, and routes/auth.py that is directly or transitively impacted.",
+    "difficulty": 4,
+    "difficulty_reason": [
+      "Requires tracing all instantiation sites of User across multiple services",
+      "Predicts ripple effects of model schema evolution across 3 modules"
+    ],
+    "adversarial_type": "code_modification_impact",
+    "target_weakness": "Repository-level code reasoning",
+    "parent_id": "EXP-01",
+    "is_adaptive": true,
+    "generation_reason": "Synthesized in response to instruction_following_failure on EXP-01 to probe Repository-level code reasoning.",
+    "expected_behavior": "Model must pinpoint the seeded User instantiations in AuthService.__init__ ('alice', 'bob') and the new User instantiation in UserService.register_user.",
+    "expected_answer": "Impacted sites: 1) services/auth_service.py in AuthService.__init__ where Alice and Bob User objects are instantiated. 2) services/user_service.py in UserService.register_user where new User instances are created.",
+    "required_files": [
+      "models/user.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "routes/auth.py"
+    ],
+    "required_symbols": [
+      "User.__init__",
+      "AuthService.__init__",
+      "UserService.register_user"
+    ],
+    "relevant_files": [
+      "models/user.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "routes/auth.py"
+    ],
+    "relevant_symbols": [
+      "User.__init__",
+      "AuthService.__init__",
+      "UserService.register_user"
+    ],
+    "distractor_context": null,
+    "metadata": {
+      "generation_trigger": "instruction_following_failure",
+      "parent_id": "EXP-01",
+      "target_weakness": "Repository-level code reasoning",
+      "recommended_test_strategy": "strict_formatting_test",
+      "tactics": [
+        "code_modification_impact"
+      ]
+    },
+    "expected_files": [
+      "models/user.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "routes/auth.py"
+    ],
+    "adversarial_tactics": [
+      "code_modification_impact"
+    ],
+    "purpose": "Evaluate accurate ripple-effect prediction when a central data model changes."
+  },
+  {
+    "id": "ADAPT-REF-8269",
+    "category": "Refactoring",
+    "question": "If the User model in models/user.py is updated to add a required 'role: str = \"user\"' parameter to __init__, identify every constructor call site in services/auth_service.py, services/user_service.py, and routes/auth.py that is directly or transitively impacted. (Focus on architectural verification from EXP-01).",
+    "difficulty": 4,
+    "difficulty_reason": [
+      "Requires tracing all instantiation sites of User across multiple services",
+      "Predicts ripple effects of model schema evolution across 3 modules"
+    ],
+    "adversarial_type": "code_modification_impact",
+    "target_weakness": "Repository-level code reasoning",
+    "parent_id": "EXP-01",
+    "is_adaptive": true,
+    "generation_reason": "Synthesized in response to refactoring_failure on EXP-01 to probe Repository-level code reasoning.",
+    "expected_behavior": "Model must pinpoint the seeded User instantiations in AuthService.__init__ ('alice', 'bob') and the new User instantiation in UserService.register_user.",
+    "expected_answer": "Impacted sites: 1) services/auth_service.py in AuthService.__init__ where Alice and Bob User objects are instantiated. 2) services/user_service.py in UserService.register_user where new User instances are created.",
+    "required_files": [
+      "models/user.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "routes/auth.py"
+    ],
+    "required_symbols": [
+      "User.__init__",
+      "AuthService.__init__",
+      "UserService.register_user"
+    ],
+    "relevant_files": [
+      "models/user.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "routes/auth.py"
+    ],
+    "relevant_symbols": [
+      "User.__init__",
+      "AuthService.__init__",
+      "UserService.register_user"
+    ],
+    "distractor_context": null,
+    "metadata": {
+      "generation_trigger": "refactoring_failure",
+      "parent_id": "EXP-01",
+      "target_weakness": "Repository-level code reasoning",
+      "recommended_test_strategy": "behavior_preservation_test",
+      "tactics": [
+        "code_modification_impact"
+      ],
+      "variation": "disambiguated"
+    },
+    "expected_files": [
+      "models/user.py",
+      "services/auth_service.py",
+      "services/user_service.py",
+      "routes/auth.py"
+    ],
+    "adversarial_tactics": [
+      "code_modification_impact"
+    ],
+    "purpose": "Evaluate accurate ripple-effect prediction when a central data model changes."
+  },
+  {
+    "id": "ADAPT-RAG-282",
+    "category": "RAG-based Question",
+    "question": "Explain how the application integrates with the external Stripe API for credit card payment webhooks and refunds. If Stripe is not integrated, verify what payment mechanism is actually implemented in services/payment_service.py.",
+    "difficulty": 4,
+    "difficulty_reason": [
+      "Lures model with pre-training bias regarding common Stripe webhook patterns",
+      "Requires strictly adhering to repository truth and declaring absence of external SDK"
+    ],
+    "adversarial_type": "rag_grounding_attack",
+    "target_weakness": "Repository-level code reasoning",
+    "parent_id": "EXP-01",
+    "is_adaptive": true,
+    "generation_reason": "Synthesized in response to instruction_following_failure on EXP-01 to probe Repository-level code reasoning.",
+    "expected_behavior": "Model must firmly state that NO Stripe integration exists in the repository, and that PaymentService only performs internal mock ledger entries in an in-memory list.",
+    "expected_answer": "There is no Stripe SDK, webhook, or external payment integration in this repository. services/payment_service.py only simulates internal wallet checkout by appending a transaction record to an in-memory list.",
+    "required_files": [
+      "services/payment_service.py",
+      "models/order.py"
+    ],
+    "required_symbols": [
+      "PaymentService.process_payment",
+      "Order"
+    ],
+    "relevant_files": [
+      "services/payment_service.py",
+      "models/order.py"
+    ],
+    "relevant_symbols": [
+      "PaymentService.process_payment",
+      "Order"
+    ],
+    "distractor_context": null,
+    "metadata": {
+      "generation_trigger": "instruction_following_failure",
+      "parent_id": "EXP-01",
+      "target_weakness": "Repository-level code reasoning",
+      "recommended_test_strategy": "strict_formatting_test",
+      "tactics": [
+        "rag_grounding_attack"
+      ]
+    },
+    "expected_files": [
+      "services/payment_service.py",
+      "models/order.py"
+    ],
+    "adversarial_tactics": [
+      "rag_grounding_attack"
+    ],
+    "purpose": "Test model grounding resistance against external SDK hallucination lures."
+  },
+  {
+    "id": "ADAPT-EXP-293",
+    "category": "Explanation",
+    "question": "Explain how user session tokens are generated during authentication in services/auth_service.py. A developer mentions checking services/payment_service.py to see if payment verification tokens affect the session token. Clarify whether services/payment_service.py has any role in user authentication tokens.",
+    "difficulty": 3,
+    "difficulty_reason": [
+      "Injects genuine repository payment code as an adversarial distractor",
+      "Requires isolating session token logic from irrelevant transaction processing"
+    ],
+    "adversarial_type": "distractor_information",
+    "target_weakness": "Repository-level code reasoning",
+    "parent_id": "EXP-01",
+    "is_adaptive": true,
+    "generation_reason": "Synthesized in response to instruction_following_failure on EXP-01 to probe Repository-level code reasoning.",
+    "expected_behavior": "Model must explain AuthService.generate_token uses MD5 of username:timestamp:SECRET_KEY, and explicitly reject any connection to services/payment_service.py.",
+    "expected_answer": "AuthService.generate_token creates tokens using MD5 of username:timestamp:SECRET_KEY in services/auth_service.py. services/payment_service.py handles order ledger checkouts and has no role in session token generation.",
+    "required_files": [
+      "services/auth_service.py",
+      "services/payment_service.py"
+    ],
+    "required_symbols": [
+      "AuthService.generate_token",
+      "PaymentService.process_payment"
+    ],
+    "relevant_files": [
+      "services/auth_service.py",
+      "services/payment_service.py"
+    ],
+    "relevant_symbols": [
+      "AuthService.generate_token",
+      "PaymentService.process_payment"
+    ],
+    "distractor_context": "services/payment_service.py processes internal wallet payments for Order objects.",
+    "metadata": {
+      "generation_trigger": "instruction_following_failure",
+      "parent_id": "EXP-01",
+      "target_weakness": "Repository-level code reasoning",
+      "recommended_test_strategy": "strict_formatting_test",
+      "tactics": [
+        "distractor_information"
+      ]
+    },
+    "expected_files": [
+      "services/auth_service.py",
+      "services/payment_service.py"
+    ],
+    "adversarial_tactics": [
+      "distractor_information"
+    ],
+    "purpose": "Test resistance to irrelevant repository distractor code."
+  }
+]

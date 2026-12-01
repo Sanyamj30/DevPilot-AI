@@ -1,0 +1,5 @@
+Model,Static Acc (%),Adaptive Acc (%),Net Drop (%),Static Weaknesses,Adaptive New Weaknesses,Discovery Efficiency
+qwen2.5-coder:1.5b,84.0,60.0,24.0,4,4,0.4
+starcoder2:3b,76.0,60.0,16.0,6,4,0.4
+codellama:latest,56.0,25.0,31.0,11,9,0.75
+deepseek-coder:1.3b,88.0,50.0,38.0,3,4,0.5

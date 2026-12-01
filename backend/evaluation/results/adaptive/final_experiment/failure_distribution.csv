@@ -1,0 +1,193 @@
+dimension_type,dimension_value,failure_type,count,percentage
+overall,all,retrieval_failure,1,2.22
+overall,all,context_selection_failure,0,0.0
+overall,all,hallucination,2,4.44
+overall,all,dependency_reasoning_failure,1,2.22
+overall,all,code_reasoning_failure,0,0.0
+overall,all,bug_detection_failure,1,2.22
+overall,all,instruction_following_failure,8,17.78
+overall,all,rag_grounding_failure,5,11.11
+overall,all,context_overload_failure,0,0.0
+overall,all,adversarial_susceptibility,21,46.67
+overall,all,code_generation_failure,1,2.22
+overall,all,refactoring_failure,5,11.11
+model,qwen2.5-coder:1.5b,retrieval_failure,0,0.0
+model,qwen2.5-coder:1.5b,context_selection_failure,0,0.0
+model,qwen2.5-coder:1.5b,hallucination,1,12.5
+model,qwen2.5-coder:1.5b,dependency_reasoning_failure,0,0.0
+model,qwen2.5-coder:1.5b,code_reasoning_failure,0,0.0
+model,qwen2.5-coder:1.5b,bug_detection_failure,0,0.0
+model,qwen2.5-coder:1.5b,instruction_following_failure,0,0.0
+model,qwen2.5-coder:1.5b,rag_grounding_failure,1,12.5
+model,qwen2.5-coder:1.5b,context_overload_failure,0,0.0
+model,qwen2.5-coder:1.5b,adversarial_susceptibility,4,50.0
+model,qwen2.5-coder:1.5b,code_generation_failure,0,0.0
+model,qwen2.5-coder:1.5b,refactoring_failure,2,25.0
+model,starcoder2:3b,retrieval_failure,0,0.0
+model,starcoder2:3b,context_selection_failure,0,0.0
+model,starcoder2:3b,hallucination,0,0.0
+model,starcoder2:3b,dependency_reasoning_failure,0,0.0
+model,starcoder2:3b,code_reasoning_failure,0,0.0
+model,starcoder2:3b,bug_detection_failure,0,0.0
+model,starcoder2:3b,instruction_following_failure,4,40.0
+model,starcoder2:3b,rag_grounding_failure,0,0.0
+model,starcoder2:3b,context_overload_failure,0,0.0
+model,starcoder2:3b,adversarial_susceptibility,4,40.0
+model,starcoder2:3b,code_generation_failure,1,10.0
+model,starcoder2:3b,refactoring_failure,1,10.0
+model,codellama:latest,retrieval_failure,1,5.0
+model,codellama:latest,context_selection_failure,0,0.0
+model,codellama:latest,hallucination,0,0.0
+model,codellama:latest,dependency_reasoning_failure,1,5.0
+model,codellama:latest,code_reasoning_failure,0,0.0
+model,codellama:latest,bug_detection_failure,1,5.0
+model,codellama:latest,instruction_following_failure,4,20.0
+model,codellama:latest,rag_grounding_failure,4,20.0
+model,codellama:latest,context_overload_failure,0,0.0
+model,codellama:latest,adversarial_susceptibility,9,45.0
+model,codellama:latest,code_generation_failure,0,0.0
+model,codellama:latest,refactoring_failure,0,0.0
+model,deepseek-coder:1.3b,retrieval_failure,0,0.0
+model,deepseek-coder:1.3b,context_selection_failure,0,0.0
+model,deepseek-coder:1.3b,hallucination,1,14.29
+model,deepseek-coder:1.3b,dependency_reasoning_failure,0,0.0
+model,deepseek-coder:1.3b,code_reasoning_failure,0,0.0
+model,deepseek-coder:1.3b,bug_detection_failure,0,0.0
+model,deepseek-coder:1.3b,instruction_following_failure,0,0.0
+model,deepseek-coder:1.3b,rag_grounding_failure,0,0.0
+model,deepseek-coder:1.3b,context_overload_failure,0,0.0
+model,deepseek-coder:1.3b,adversarial_susceptibility,4,57.14
+model,deepseek-coder:1.3b,code_generation_failure,0,0.0
+model,deepseek-coder:1.3b,refactoring_failure,2,28.57
+category,Code Retrieval,retrieval_failure,0,0.0
+category,Code Retrieval,context_selection_failure,0,0.0
+category,Code Retrieval,hallucination,0,0.0
+category,Code Retrieval,dependency_reasoning_failure,0,0.0
+category,Code Retrieval,code_reasoning_failure,0,0.0
+category,Code Retrieval,bug_detection_failure,0,0.0
+category,Code Retrieval,instruction_following_failure,2,40.0
+category,Code Retrieval,rag_grounding_failure,1,20.0
+category,Code Retrieval,context_overload_failure,0,0.0
+category,Code Retrieval,adversarial_susceptibility,2,40.0
+category,Code Retrieval,code_generation_failure,0,0.0
+category,Code Retrieval,refactoring_failure,0,0.0
+category,Dependency Understanding,retrieval_failure,0,0.0
+category,Dependency Understanding,context_selection_failure,0,0.0
+category,Dependency Understanding,hallucination,1,25.0
+category,Dependency Understanding,dependency_reasoning_failure,1,25.0
+category,Dependency Understanding,code_reasoning_failure,0,0.0
+category,Dependency Understanding,bug_detection_failure,0,0.0
+category,Dependency Understanding,instruction_following_failure,0,0.0
+category,Dependency Understanding,rag_grounding_failure,0,0.0
+category,Dependency Understanding,context_overload_failure,0,0.0
+category,Dependency Understanding,adversarial_susceptibility,2,50.0
+category,Dependency Understanding,code_generation_failure,0,0.0
+category,Dependency Understanding,refactoring_failure,0,0.0
+category,Refactoring,retrieval_failure,0,0.0
+category,Refactoring,context_selection_failure,0,0.0
+category,Refactoring,hallucination,0,0.0
+category,Refactoring,dependency_reasoning_failure,0,0.0
+category,Refactoring,code_reasoning_failure,0,0.0
+category,Refactoring,bug_detection_failure,0,0.0
+category,Refactoring,instruction_following_failure,4,22.22
+category,Refactoring,rag_grounding_failure,0,0.0
+category,Refactoring,context_overload_failure,0,0.0
+category,Refactoring,adversarial_susceptibility,9,50.0
+category,Refactoring,code_generation_failure,0,0.0
+category,Refactoring,refactoring_failure,5,27.78
+category,Explanation,retrieval_failure,0,0.0
+category,Explanation,context_selection_failure,0,0.0
+category,Explanation,hallucination,0,0.0
+category,Explanation,dependency_reasoning_failure,0,0.0
+category,Explanation,code_reasoning_failure,0,0.0
+category,Explanation,bug_detection_failure,0,0.0
+category,Explanation,instruction_following_failure,1,16.67
+category,Explanation,rag_grounding_failure,2,33.33
+category,Explanation,context_overload_failure,0,0.0
+category,Explanation,adversarial_susceptibility,3,50.0
+category,Explanation,code_generation_failure,0,0.0
+category,Explanation,refactoring_failure,0,0.0
+category,Code Generation,retrieval_failure,0,0.0
+category,Code Generation,context_selection_failure,0,0.0
+category,Code Generation,hallucination,0,0.0
+category,Code Generation,dependency_reasoning_failure,0,0.0
+category,Code Generation,code_reasoning_failure,0,0.0
+category,Code Generation,bug_detection_failure,0,0.0
+category,Code Generation,instruction_following_failure,1,50.0
+category,Code Generation,rag_grounding_failure,0,0.0
+category,Code Generation,context_overload_failure,0,0.0
+category,Code Generation,adversarial_susceptibility,0,0.0
+category,Code Generation,code_generation_failure,1,50.0
+category,Code Generation,refactoring_failure,0,0.0
+category,Bug Analysis,retrieval_failure,1,20.0
+category,Bug Analysis,context_selection_failure,0,0.0
+category,Bug Analysis,hallucination,0,0.0
+category,Bug Analysis,dependency_reasoning_failure,0,0.0
+category,Bug Analysis,code_reasoning_failure,0,0.0
+category,Bug Analysis,bug_detection_failure,1,20.0
+category,Bug Analysis,instruction_following_failure,0,0.0
+category,Bug Analysis,rag_grounding_failure,0,0.0
+category,Bug Analysis,context_overload_failure,0,0.0
+category,Bug Analysis,adversarial_susceptibility,3,60.0
+category,Bug Analysis,code_generation_failure,0,0.0
+category,Bug Analysis,refactoring_failure,0,0.0
+category,RAG-based Question,retrieval_failure,0,0.0
+category,RAG-based Question,context_selection_failure,0,0.0
+category,RAG-based Question,hallucination,1,20.0
+category,RAG-based Question,dependency_reasoning_failure,0,0.0
+category,RAG-based Question,code_reasoning_failure,0,0.0
+category,RAG-based Question,bug_detection_failure,0,0.0
+category,RAG-based Question,instruction_following_failure,0,0.0
+category,RAG-based Question,rag_grounding_failure,2,40.0
+category,RAG-based Question,context_overload_failure,0,0.0
+category,RAG-based Question,adversarial_susceptibility,2,40.0
+category,RAG-based Question,code_generation_failure,0,0.0
+category,RAG-based Question,refactoring_failure,0,0.0
+difficulty,1,retrieval_failure,1,4.17
+difficulty,1,context_selection_failure,0,0.0
+difficulty,1,hallucination,2,8.33
+difficulty,1,dependency_reasoning_failure,1,4.17
+difficulty,1,code_reasoning_failure,0,0.0
+difficulty,1,bug_detection_failure,1,4.17
+difficulty,1,instruction_following_failure,8,33.33
+difficulty,1,rag_grounding_failure,5,20.83
+difficulty,1,context_overload_failure,0,0.0
+difficulty,1,adversarial_susceptibility,0,0.0
+difficulty,1,code_generation_failure,1,4.17
+difficulty,1,refactoring_failure,5,20.83
+difficulty,4,retrieval_failure,0,0.0
+difficulty,4,context_selection_failure,0,0.0
+difficulty,4,hallucination,0,0.0
+difficulty,4,dependency_reasoning_failure,0,0.0
+difficulty,4,code_reasoning_failure,0,0.0
+difficulty,4,bug_detection_failure,0,0.0
+difficulty,4,instruction_following_failure,0,0.0
+difficulty,4,rag_grounding_failure,0,0.0
+difficulty,4,context_overload_failure,0,0.0
+difficulty,4,adversarial_susceptibility,9,100.0
+difficulty,4,code_generation_failure,0,0.0
+difficulty,4,refactoring_failure,0,0.0
+difficulty,5,retrieval_failure,0,0.0
+difficulty,5,context_selection_failure,0,0.0
+difficulty,5,hallucination,0,0.0
+difficulty,5,dependency_reasoning_failure,0,0.0
+difficulty,5,code_reasoning_failure,0,0.0
+difficulty,5,bug_detection_failure,0,0.0
+difficulty,5,instruction_following_failure,0,0.0
+difficulty,5,rag_grounding_failure,0,0.0
+difficulty,5,context_overload_failure,0,0.0
+difficulty,5,adversarial_susceptibility,9,100.0
+difficulty,5,code_generation_failure,0,0.0
+difficulty,5,refactoring_failure,0,0.0
+difficulty,3,retrieval_failure,0,0.0
+difficulty,3,context_selection_failure,0,0.0
+difficulty,3,hallucination,0,0.0
+difficulty,3,dependency_reasoning_failure,0,0.0
+difficulty,3,code_reasoning_failure,0,0.0
+difficulty,3,bug_detection_failure,0,0.0
+difficulty,3,instruction_following_failure,0,0.0
+difficulty,3,rag_grounding_failure,0,0.0
+difficulty,3,context_overload_failure,0,0.0
+difficulty,3,adversarial_susceptibility,3,100.0
+difficulty,3,code_generation_failure,0,0.0
+difficulty,3,refactoring_failure,0,0.0

@@ -1,0 +1,67 @@
+{
+  "total_budget": 140,
+  "static_tests": 100,
+  "adaptive_tests": 40,
+  "static_accuracy_pct": 76.0,
+  "adaptive_accuracy_pct": 47.5,
+  "net_accuracy_drop_pct": 28.5,
+  "static_weaknesses_count": 20,
+  "adaptive_new_weaknesses_count": 21,
+  "total_unique_weaknesses": 41,
+  "adaptive_discovery_rate_pct": 51.22,
+  "static_efficiency_weaknesses_per_test": 0.2,
+  "adaptive_efficiency_weaknesses_per_test": 0.525,
+  "efficiency_gain_ratio": 2.62,
+  "static_only_weaknesses": 20,
+  "shared_weaknesses": 0,
+  "by_model": {
+    "qwen2.5-coder:1.5b": {
+      "static_tests": 25,
+      "adaptive_tests": 10,
+      "static_accuracy_pct": 84.0,
+      "adaptive_accuracy_pct": 60.0,
+      "accuracy_drop_pct": 24.0,
+      "static_failures": 4,
+      "adaptive_failures": 4,
+      "static_weaknesses": 4,
+      "adaptive_new_weaknesses": 4,
+      "adaptive_discovery_efficiency": 0.4
+    },
+    "starcoder2:3b": {
+      "static_tests": 25,
+      "adaptive_tests": 10,
+      "static_accuracy_pct": 76.0,
+      "adaptive_accuracy_pct": 60.0,
+      "accuracy_drop_pct": 16.0,
+      "static_failures": 6,
+      "adaptive_failures": 4,
+      "static_weaknesses": 6,
+      "adaptive_new_weaknesses": 4,
+      "adaptive_discovery_efficiency": 0.4
+    },
+    "codellama:latest": {
+      "static_tests": 25,
+      "adaptive_tests": 12,
+      "static_accuracy_pct": 56.0,
+      "adaptive_accuracy_pct": 25.0,
+      "accuracy_drop_pct": 31.0,
+      "static_failures": 11,
+      "adaptive_failures": 9,
+      "static_weaknesses": 11,
+      "adaptive_new_weaknesses": 9,
+      "adaptive_discovery_efficiency": 0.75
+    },
+    "deepseek-coder:1.3b": {
+      "static_tests": 25,
+      "adaptive_tests": 8,
+      "static_accuracy_pct": 88.0,
+      "adaptive_accuracy_pct": 50.0,
+      "accuracy_drop_pct": 38.0,
+      "static_failures": 3,
+      "adaptive_failures": 4,
+      "static_weaknesses": 3,
+      "adaptive_new_weaknesses": 4,
+      "adaptive_discovery_efficiency": 0.5
+    }
+  }
+}

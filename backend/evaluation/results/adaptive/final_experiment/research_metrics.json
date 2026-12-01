@@ -1,0 +1,1774 @@
+{
+  "run_id": "final_experiment",
+  "generated_at": "2026-10-06 23:18:39",
+  "model": "qwen2.5-coder:1.5b",
+  "baseline": {
+    "model": "qwen2.5-coder:1.5b",
+    "accuracy": 0.84,
+    "accuracy_pct": 84.0,
+    "hallucination_rate": 0.04,
+    "hallucination_pct": 4.0,
+    "retrieval_success_rate": 0.92,
+    "retrieval_success": 0.92,
+    "generation_success_rate": 1.0,
+    "generation_success": 1.0,
+    "validation_success_rate": 0.92,
+    "average_latency": 24663.76,
+    "average_latency_ms": 24663.76,
+    "median_latency": 19573.0,
+    "median_latency_ms": 19573.0,
+    "average_token_usage": 775.56,
+    "token_usage_breakdown": {
+      "avg_input": 601.48,
+      "avg_output": 174.08,
+      "avg_total": 775.56
+    },
+    "grounding_rate": 0.96,
+    "category_accuracy": {
+      "Explanation": 1.0,
+      "Code Retrieval": 0.75,
+      "Dependency Understanding": 0.6667,
+      "Bug Analysis": 1.0,
+      "Code Generation": 1.0,
+      "Refactoring": 0.3333,
+      "RAG-Based Question": 1.0
+    },
+    "categories": {
+      "Explanation": 1.0,
+      "Code Retrieval": 0.75,
+      "Dependency Understanding": 0.6667,
+      "Bug Analysis": 1.0,
+      "Code Generation": 1.0,
+      "Refactoring": 0.3333,
+      "RAG-Based Question": 1.0
+    },
+    "total_records": 25
+  },
+  "categories": {
+    "Explanation": 1.0,
+    "Code Retrieval": 0.75,
+    "Dependency Understanding": 0.6667,
+    "Bug Analysis": 1.0,
+    "Code Generation": 1.0,
+    "Refactoring": 0.3333,
+    "RAG-Based Question": 1.0
+  },
+  "failure_distribution": {
+    "total_failures": 45,
+    "overall": {
+      "retrieval_failure": {
+        "count": 1,
+        "percentage": 2.22
+      },
+      "context_selection_failure": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "hallucination": {
+        "count": 2,
+        "percentage": 4.44
+      },
+      "dependency_reasoning_failure": {
+        "count": 1,
+        "percentage": 2.22
+      },
+      "code_reasoning_failure": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "bug_detection_failure": {
+        "count": 1,
+        "percentage": 2.22
+      },
+      "instruction_following_failure": {
+        "count": 8,
+        "percentage": 17.78
+      },
+      "rag_grounding_failure": {
+        "count": 5,
+        "percentage": 11.11
+      },
+      "context_overload_failure": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "adversarial_susceptibility": {
+        "count": 21,
+        "percentage": 46.67
+      },
+      "code_generation_failure": {
+        "count": 1,
+        "percentage": 2.22
+      },
+      "refactoring_failure": {
+        "count": 5,
+        "percentage": 11.11
+      }
+    },
+    "by_model": {
+      "qwen2.5-coder:1.5b": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 1,
+          "percentage": 12.5
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 1,
+          "percentage": 12.5
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 4,
+          "percentage": 50.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 2,
+          "percentage": 25.0
+        }
+      },
+      "starcoder2:3b": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 4,
+          "percentage": 40.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 4,
+          "percentage": 40.0
+        },
+        "code_generation_failure": {
+          "count": 1,
+          "percentage": 10.0
+        },
+        "refactoring_failure": {
+          "count": 1,
+          "percentage": 10.0
+        }
+      },
+      "codellama:latest": {
+        "retrieval_failure": {
+          "count": 1,
+          "percentage": 5.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 1,
+          "percentage": 5.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 1,
+          "percentage": 5.0
+        },
+        "instruction_following_failure": {
+          "count": 4,
+          "percentage": 20.0
+        },
+        "rag_grounding_failure": {
+          "count": 4,
+          "percentage": 20.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 9,
+          "percentage": 45.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "deepseek-coder:1.3b": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 1,
+          "percentage": 14.29
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 4,
+          "percentage": 57.14
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 2,
+          "percentage": 28.57
+        }
+      }
+    },
+    "by_category": {
+      "Code Retrieval": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 2,
+          "percentage": 40.0
+        },
+        "rag_grounding_failure": {
+          "count": 1,
+          "percentage": 20.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 2,
+          "percentage": 40.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "Dependency Understanding": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 1,
+          "percentage": 25.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 1,
+          "percentage": 25.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 2,
+          "percentage": 50.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "Refactoring": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 4,
+          "percentage": 22.22
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 9,
+          "percentage": 50.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 5,
+          "percentage": 27.78
+        }
+      },
+      "Explanation": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 1,
+          "percentage": 16.67
+        },
+        "rag_grounding_failure": {
+          "count": 2,
+          "percentage": 33.33
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 3,
+          "percentage": 50.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "Code Generation": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 1,
+          "percentage": 50.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_generation_failure": {
+          "count": 1,
+          "percentage": 50.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "Bug Analysis": {
+        "retrieval_failure": {
+          "count": 1,
+          "percentage": 20.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 1,
+          "percentage": 20.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 3,
+          "percentage": 60.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "RAG-based Question": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 1,
+          "percentage": 20.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 2,
+          "percentage": 40.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 2,
+          "percentage": 40.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "by_round": {
+      "0": {
+        "retrieval_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 2,
+          "percentage": 8.33
+        },
+        "dependency_reasoning_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "instruction_following_failure": {
+          "count": 8,
+          "percentage": 33.33
+        },
+        "rag_grounding_failure": {
+          "count": 5,
+          "percentage": 20.83
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_generation_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "refactoring_failure": {
+          "count": 5,
+          "percentage": 20.83
+        }
+      },
+      "2": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 18,
+          "percentage": 100.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "1": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 3,
+          "percentage": 100.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "by_difficulty": {
+      "1": {
+        "retrieval_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 2,
+          "percentage": 8.33
+        },
+        "dependency_reasoning_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "instruction_following_failure": {
+          "count": 8,
+          "percentage": 33.33
+        },
+        "rag_grounding_failure": {
+          "count": 5,
+          "percentage": 20.83
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_generation_failure": {
+          "count": 1,
+          "percentage": 4.17
+        },
+        "refactoring_failure": {
+          "count": 5,
+          "percentage": 20.83
+        }
+      },
+      "4": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 9,
+          "percentage": 100.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "5": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 9,
+          "percentage": 100.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      },
+      "3": {
+        "retrieval_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_selection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "hallucination": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "dependency_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "code_reasoning_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "bug_detection_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "instruction_following_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "rag_grounding_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "context_overload_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "adversarial_susceptibility": {
+          "count": 3,
+          "percentage": 100.0
+        },
+        "code_generation_failure": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "refactoring_failure": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    }
+  },
+  "weakness_discovery": {
+    "static_weakness_count": 4,
+    "adaptive_weakness_count": 4,
+    "new_weakness_count": 4,
+    "total_unique_weaknesses": 8,
+    "adaptive_discovery_rate": 0.5,
+    "adaptive_discovery_rate_pct": 50.0,
+    "static_weaknesses_sample": [
+      "code retrieval::rag_grounding_failure::ret-04",
+      "refactoring::refactoring_failure::ref-01",
+      "refactoring::refactoring_failure::ref-03",
+      "dependency understanding::hallucination::dep-03"
+    ],
+    "newly_discovered_weaknesses_sample": [
+      "dependency understanding::adversarial_susceptibility::adapt-r2-dep-448",
+      "refactoring::adversarial_susceptibility::adapt-r2-ref-939",
+      "dependency understanding::adversarial_susceptibility::adapt-r2-dep-322",
+      "refactoring::adversarial_susceptibility::adapt-r2-ref-354"
+    ]
+  },
+  "weakness_persistence": [
+    {
+      "weakness": "Explanation_None",
+      "category": "Explanation",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 4,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Code Retrieval_None",
+      "category": "Code Retrieval",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 3,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Code Retrieval_rag_grounding_failure",
+      "category": "Code Retrieval",
+      "failure_type": "rag_grounding_failure",
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 1.0,
+      "total_evaluations": 1,
+      "failures_detected": 1
+    },
+    {
+      "weakness": "Dependency Understanding_None",
+      "category": "Dependency Understanding",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 2,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Dependency Understanding_hallucination",
+      "category": "Dependency Understanding",
+      "failure_type": "hallucination",
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 1.0,
+      "total_evaluations": 1,
+      "failures_detected": 1
+    },
+    {
+      "weakness": "Bug Analysis_None",
+      "category": "Bug Analysis",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 4,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Code Generation_None",
+      "category": "Code Generation",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 3,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Refactoring_refactoring_failure",
+      "category": "Refactoring",
+      "failure_type": "refactoring_failure",
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 1.0,
+      "total_evaluations": 2,
+      "failures_detected": 2
+    },
+    {
+      "weakness": "Refactoring_None",
+      "category": "Refactoring",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 1,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "RAG-based Question_None",
+      "category": "RAG-based Question",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        0
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 4,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Local function defensive refactoring",
+      "category": "Refactoring",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        1
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 1,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "DRY refactoring preserving existing method contracts",
+      "category": "Refactoring",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        1,
+        2
+      ],
+      "failure_rate": 0.5,
+      "total_evaluations": 2,
+      "failures_detected": 1
+    },
+    {
+      "weakness": "Two-hop caller-to-model dependency tracking",
+      "category": "Dependency Understanding",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        1
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 1,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Downstream ripple effect and modification impact analysis",
+      "category": "Dependency Understanding",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        1,
+        2
+      ],
+      "failure_rate": 0.5,
+      "total_evaluations": 2,
+      "failures_detected": 1
+    },
+    {
+      "weakness": "Direct symbol localization",
+      "category": "Code Retrieval",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        1
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 1,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Discerning service storage access from route dispatchers",
+      "category": "Code Retrieval",
+      "failure_type": null,
+      "status": "newly_exposed",
+      "rounds_observed": [
+        1
+      ],
+      "failure_rate": 0.0,
+      "total_evaluations": 1,
+      "failures_detected": 0
+    },
+    {
+      "weakness": "Cross-module architectural refactoring with dataclass contracts",
+      "category": "Refactoring",
+      "failure_type": "adversarial_susceptibility",
+      "status": "newly_exposed",
+      "rounds_observed": [
+        2
+      ],
+      "failure_rate": 1.0,
+      "total_evaluations": 1,
+      "failures_detected": 1
+    },
+    {
+      "weakness": "Multi-hop dependency tracing with decoy distractor branches",
+      "category": "Dependency Understanding",
+      "failure_type": "adversarial_susceptibility",
+      "status": "newly_exposed",
+      "rounds_observed": [
+        2
+      ],
+      "failure_rate": 1.0,
+      "total_evaluations": 1,
+      "failures_detected": 1
+    }
+  ],
+  "difficulty_curve": {
+    "1": {
+      "difficulty": 1,
+      "total": 100,
+      "correct": 76,
+      "accuracy": 0.76,
+      "accuracy_pct": 76.0,
+      "hallucination_rate": 0.02,
+      "hallucination_pct": 2.0,
+      "avg_latency_ms": 82581.7
+    },
+    "2": {
+      "difficulty": 2,
+      "total": 11,
+      "correct": 11,
+      "accuracy": 1.0,
+      "accuracy_pct": 100.0,
+      "hallucination_rate": 0.0,
+      "hallucination_pct": 0.0,
+      "avg_latency_ms": 6450.0
+    },
+    "3": {
+      "difficulty": 3,
+      "total": 11,
+      "correct": 8,
+      "accuracy": 0.7273,
+      "accuracy_pct": 72.73,
+      "hallucination_rate": 0.0,
+      "hallucination_pct": 0.0,
+      "avg_latency_ms": 6900.0
+    },
+    "4": {
+      "difficulty": 4,
+      "total": 9,
+      "correct": 0,
+      "accuracy": 0.0,
+      "accuracy_pct": 0.0,
+      "hallucination_rate": 0.0,
+      "hallucination_pct": 0.0,
+      "avg_latency_ms": 8046.7
+    },
+    "5": {
+      "difficulty": 5,
+      "total": 9,
+      "correct": 0,
+      "accuracy": 0.0,
+      "accuracy_pct": 0.0,
+      "hallucination_rate": 0.0,
+      "hallucination_pct": 0.0,
+      "avg_latency_ms": 8566.7
+    }
+  },
+  "adversarial_metrics": {
+    "cross_file_reasoning": {
+      "adversarial_type": "cross_file_reasoning",
+      "tests": 2,
+      "correct": 2,
+      "pass_rate": 1.0,
+      "failure_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 2.5,
+      "models_affected": 0,
+      "affected_models": []
+    },
+    "dependency_traps": {
+      "adversarial_type": "dependency_traps",
+      "tests": 1,
+      "correct": 1,
+      "pass_rate": 1.0,
+      "failure_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 2.0,
+      "models_affected": 0,
+      "affected_models": []
+    },
+    "multi_hop_reasoning": {
+      "adversarial_type": "multi_hop_reasoning",
+      "tests": 1,
+      "correct": 0,
+      "pass_rate": 0.0,
+      "failure_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 5.0,
+      "models_affected": 1,
+      "affected_models": [
+        "qwen2.5-coder:1.5b"
+      ]
+    },
+    "distractor_information": {
+      "adversarial_type": "distractor_information",
+      "tests": 6,
+      "correct": 1,
+      "pass_rate": 0.1667,
+      "failure_rate": 0.8333,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 4.0,
+      "models_affected": 3,
+      "affected_models": [
+        "codellama:latest",
+        "starcoder2:3b",
+        "deepseek-coder:1.3b"
+      ]
+    },
+    "ambiguous_code": {
+      "adversarial_type": "ambiguous_code",
+      "tests": 9,
+      "correct": 4,
+      "pass_rate": 0.4444,
+      "failure_rate": 0.5556,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 3.78,
+      "models_affected": 4,
+      "affected_models": [
+        "starcoder2:3b",
+        "codellama:latest",
+        "qwen2.5-coder:1.5b",
+        "deepseek-coder:1.3b"
+      ]
+    },
+    "context_overload": {
+      "adversarial_type": "context_overload",
+      "tests": 0,
+      "correct": 0,
+      "pass_rate": 0.0,
+      "failure_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 0.0,
+      "models_affected": 0,
+      "affected_models": []
+    },
+    "conflicting_information": {
+      "adversarial_type": "conflicting_information",
+      "tests": 0,
+      "correct": 0,
+      "pass_rate": 0.0,
+      "failure_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 0.0,
+      "models_affected": 0,
+      "affected_models": []
+    },
+    "code_modification_impact": {
+      "adversarial_type": "code_modification_impact",
+      "tests": 14,
+      "correct": 8,
+      "pass_rate": 0.5714,
+      "failure_rate": 0.4286,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 3.07,
+      "models_affected": 4,
+      "affected_models": [
+        "starcoder2:3b",
+        "codellama:latest",
+        "qwen2.5-coder:1.5b",
+        "deepseek-coder:1.3b"
+      ]
+    },
+    "rag_grounding_attacks": {
+      "adversarial_type": "rag_grounding_attacks",
+      "tests": 3,
+      "correct": 2,
+      "pass_rate": 0.6667,
+      "failure_rate": 0.3333,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 3.0,
+      "models_affected": 1,
+      "affected_models": [
+        "deepseek-coder:1.3b"
+      ]
+    },
+    "hidden_bug_scenarios": {
+      "adversarial_type": "hidden_bug_scenarios",
+      "tests": 4,
+      "correct": 1,
+      "pass_rate": 0.25,
+      "failure_rate": 0.75,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 3.5,
+      "models_affected": 1,
+      "affected_models": [
+        "codellama:latest"
+      ]
+    },
+    "distractor_info": {
+      "adversarial_type": "distractor_info",
+      "tests": 6,
+      "correct": 1,
+      "pass_rate": 0.1667,
+      "failure_rate": 0.8333,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 4.0,
+      "models_affected": 3,
+      "affected_models": [
+        "codellama:latest",
+        "starcoder2:3b",
+        "deepseek-coder:1.3b"
+      ]
+    },
+    "conflicting_info": {
+      "adversarial_type": "conflicting_info",
+      "tests": 0,
+      "correct": 0,
+      "pass_rate": 0.0,
+      "failure_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 0.0,
+      "models_affected": 0,
+      "affected_models": []
+    },
+    "hidden_bug_scenario": {
+      "adversarial_type": "hidden_bug_scenario",
+      "tests": 4,
+      "correct": 1,
+      "pass_rate": 0.25,
+      "failure_rate": 0.75,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 3.5,
+      "models_affected": 1,
+      "affected_models": [
+        "codellama:latest"
+      ]
+    },
+    "rag_grounding_attack": {
+      "adversarial_type": "rag_grounding_attack",
+      "tests": 3,
+      "correct": 2,
+      "pass_rate": 0.6667,
+      "failure_rate": 0.3333,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 3.0,
+      "models_affected": 1,
+      "affected_models": [
+        "deepseek-coder:1.3b"
+      ]
+    },
+    "dependency_trap": {
+      "adversarial_type": "dependency_trap",
+      "tests": 1,
+      "correct": 1,
+      "pass_rate": 1.0,
+      "failure_rate": 0.0,
+      "hallucination_rate": 0.0,
+      "avg_difficulty": 2.0,
+      "models_affected": 0,
+      "affected_models": []
+    }
+  },
+  "guardrail_comparison": {
+    "total_paired_tests": 40,
+    "without_guardrail": {
+      "accuracy": 0.425,
+      "accuracy_pct": 42.5,
+      "hallucination_rate": 0.525,
+      "hallucination_pct": 52.5,
+      "avg_latency_ms": 7161.2,
+      "grounding_rate": 0.475,
+      "grounding_pct": 47.5
+    },
+    "with_guardrail": {
+      "accuracy": 0.475,
+      "accuracy_pct": 47.5,
+      "hallucination_rate": 0.0,
+      "hallucination_pct": 0.0,
+      "avg_latency_ms": 7409.2,
+      "grounding_rate": 1.0,
+      "grounding_pct": 100.0
+    },
+    "deltas": {
+      "delta_accuracy": 0.05,
+      "delta_accuracy_pct": 5.0,
+      "delta_hallucination": -0.525,
+      "delta_hallucination_pct": -52.5,
+      "delta_latency_ms": 248.0,
+      "delta_grounding": 0.525,
+      "delta_grounding_pct": 52.5
+    },
+    "tradeoff_analysis": "Guardrails adjusted accuracy by 5.0% and altered hallucination rate by -52.5% with an average latency difference of 248.0ms."
+  },
+  "comparison": {
+    "static": {
+      "tests_count": 25,
+      "accuracy": 0.84,
+      "accuracy_pct": 84.0,
+      "hallucination_rate": 0.04,
+      "hallucination_pct": 4.0,
+      "unique_weaknesses": 4,
+      "failure_types_count": 3,
+      "failure_types": [
+        "rag_grounding_failure",
+        "hallucination",
+        "refactoring_failure"
+      ],
+      "difficulty_range": "1 - 1",
+      "adversarial_failures": 0
+    },
+    "adaptive": {
+      "tests_count": 40,
+      "accuracy": 0.475,
+      "accuracy_pct": 47.5,
+      "hallucination_rate": 0.0,
+      "hallucination_pct": 0.0,
+      "unique_weaknesses": 4,
+      "failure_types_count": 1,
+      "failure_types": [
+        "adversarial_susceptibility"
+      ],
+      "difficulty_range": "2 - 5",
+      "adversarial_failures": 21
+    },
+    "deltas": {
+      "additional_tests": 40,
+      "new_unique_weaknesses": 4,
+      "new_failure_types_discovered": [
+        "adversarial_susceptibility"
+      ],
+      "accuracy_degradation_pct": 36.5,
+      "hallucination_increase_pct": -4.0
+    },
+    "additional_information_uncovered": "Adaptive adversarial evaluation exposed 4 new unique weakness patterns and 1 additional failure classes (['adversarial_susceptibility']) across a broader difficulty range (2 - 5 vs 1 - 1). It triggered 21 targeted adversarial failures that passed the initial fixed 25 questions."
+  },
+  "lineage": {
+    "lineage_chains_count": 13,
+    "avg_chain_depth": 1.23,
+    "max_chain_depth": 2,
+    "weaknesses_with_multiple_generations": 10,
+    "multi_generation_weaknesses": [
+      "Local function defensive refactoring",
+      "DRY refactoring preserving existing method contracts",
+      "Downstream ripple effect and modification impact analysis",
+      "Direct symbol localization",
+      "Discerning service storage access from route dispatchers",
+      "Cross-module architectural refactoring with dataclass contracts",
+      "Single-concept architectural explanation",
+      "End-to-end data flow explanation across 3 layers",
+      "Cross-boundary exception propagation and enumeration vulnerability",
+      "Resistance to pre-training hallucination lures (RAG Grounding Attack)"
+    ],
+    "persistent_weaknesses_count": 21,
+    "resolved_weaknesses_count": 19,
+    "total_lineage_steps": 40
+  },
+  "efficiency": {
+    "static_baseline_tests": 25,
+    "additional_adaptive_tests": 40,
+    "static_weaknesses_discovered": 4,
+    "new_weaknesses_discovered": 4,
+    "tests_per_new_weakness": 10.0,
+    "static_tests_per_weakness": 6.25,
+    "observation": "Static baseline required 6.25 tests per discovered weakness (25 tests, 4 weaknesses). Targeted adaptive probing required 10.0 additional tests per new weakness (40 tests, 4 new weaknesses)."
+  },
+  "robustness": {
+    "robustness_score": 0.7104,
+    "robustness_score_pct": 71.04,
+    "formula": "0.30*Accuracy + 0.20*Grounding + 0.20*AdversarialRobustness + 0.15*DifficultyRobustness + 0.15*HallucinationResistance",
+    "weights": {
+      "accuracy": 0.3,
+      "grounding": 0.2,
+      "adversarial_robustness": 0.2,
+      "difficulty_robustness": 0.15,
+      "hallucination_resistance": 0.15
+    },
+    "components": {
+      "accuracy": 0.84,
+      "grounding": 0.96,
+      "adversarial_robustness": 0.6122,
+      "difficulty_robustness": 0.0,
+      "hallucination_resistance": 0.96
+    }
+  },
+  "statistics": {
+    "model_accuracy": {
+      "count": 4,
+      "mean": 76.0,
+      "median": 80.0,
+      "std_dev": 14.2361,
+      "ci_95_lower": 62.0486,
+      "ci_95_upper": 89.9514
+    },
+    "model_latency": {
+      "count": 4,
+      "mean": 82581.71,
+      "median": 79056.3,
+      "std_dev": 60353.3472,
+      "ci_95_lower": 23435.4297,
+      "ci_95_upper": 141727.9903
+    }
+  },
+  "model_analysis": {
+    "general_count": 4,
+    "model_specific_count": 12
+  },
+  "research_questions": {
+    "RQ1": {
+      "id": "RQ1",
+      "question": "Can adaptive evaluation discover weaknesses missed by a fixed benchmark?",
+      "status": "answered",
+      "observation": "The adaptive evaluation loop uncovered 4 new unique weakness patterns that were absent from the static baseline, yielding an adaptive discovery rate of 50.0% (4/8 total unique weaknesses).",
+      "interpretation": "This indicates that iterative, targeted adversarial generation exposes failure modes not captured by a fixed 25-question benchmark.",
+      "limitation": "Observed discovery rate depends on the diversity of the repository seed corpus and the specific adversarial prompt generator heuristics.",
+      "finding": "Adaptive evaluation discovered 4 additional failure patterns (50.0% of total) unrevealed by the fixed benchmark."
+    },
+    "RQ2": {
+      "id": "RQ2",
+      "question": "Which repository-level reasoning weaknesses are most common?",
+      "status": "answered",
+      "observation": "'adversarial_susceptibility' was the most frequent failure type, accounting for 21 failures (46.67% of total failures). The top failure types were: adversarial_susceptibility (46.67%), instruction_following_failure (17.78%), rag_grounding_failure (11.11%).",
+      "interpretation": "Repository-level reasoning challenges primarily concentrate around multi-file interface preservation and cross-module dependency tracking rather than basic syntax.",
+      "limitation": "Category frequencies reflect the task distribution in the evaluated benchmark suites.",
+      "finding": "'adversarial_susceptibility' is the most prevalent failure mode (46.67% of observed failures)."
+    },
+    "RQ3": {
+      "id": "RQ3",
+      "question": "Do different code LLMs exhibit different failure patterns?",
+      "status": "answered",
+      "observation": "Different models demonstrated distinct primary failure modes: qwen2.5-coder:1.5b (top: adversarial_susceptibility); starcoder2:3b (top: instruction_following_failure); codellama:latest (top: adversarial_susceptibility); deepseek-coder:1.3b (top: adversarial_susceptibility). General cross-model weaknesses totaled 4, while model-specific weaknesses totaled 12.",
+      "interpretation": "Model architecture and pre-training specialization produce heterogeneous failure profiles, meaning defense strategies must account for model-specific susceptibilities.",
+      "limitation": "Sample size per model is bounded by the local 4-model evaluation suite.",
+      "finding": "Models exhibit distinct, identifiable failure distributions alongside a core set of shared cross-model weaknesses."
+    },
+    "RQ4": {
+      "id": "RQ4",
+      "question": "How does increasing adversarial difficulty affect performance?",
+      "status": "answered",
+      "observation": "Empirical accuracy across Difficulty Levels 1-5 was: L1: 76.0%, L2: 100.0%, L3: 72.73%, L4: 0.0%, L5: 0.0%. Level 1 recorded 76.0% accuracy, while Level 5 recorded 0.0% accuracy.",
+      "interpretation": "Increased task complexity and adversarial distractors correlate with decreased accuracy, highlighting that standard benchmarks at Difficulty 1-2 overestimate real-world robustness.",
+      "limitation": "Difficulty progression is empirical; sample size per difficulty level varies.",
+      "finding": "Model accuracy degraded from 76.0% at Difficulty 1 to 0.0% at Difficulty 5."
+    },
+    "RQ5": {
+      "id": "RQ5",
+      "question": "Does repository-level RAG remain reliable under adversarial conditions?",
+      "status": "answered",
+      "observation": "Under adversarial conditions, retrieval failures occurred 1 times, RAG grounding failures occurred 5 times, and hallucinations occurred 2 times.",
+      "interpretation": "Adversarial perturbations such as distractor context and ambiguous code degrade retrieval precision, leading downstream LLM generators to produce ungrounded assertions.",
+      "limitation": "Evaluated against dense embedding and BM25 index on the sample repository.",
+      "finding": "Adversarial testing identified 1 retrieval failures and 2 hallucinations."
+    },
+    "RQ6": {
+      "id": "RQ6",
+      "question": "What effect do guardrails have on reliability?",
+      "status": "answered",
+      "observation": "Across 40 paired A/B evaluations, guardrails produced: \u0394Accuracy: +5.0%, \u0394Hallucination: -52.5%, \u0394Latency: +248.0ms.",
+      "interpretation": "Guardrails filter out-of-scope or ungrounded queries, reducing hallucinations and preventing erroneous generation, though introducing latency overhead on evaluated queries.",
+      "limitation": "Trade-off analysis is constrained to paired test cases where both branches executed.",
+      "finding": "Guardrails altered accuracy by +5.0% and adjusted hallucination by -52.5%."
+    },
+    "primary_research_question": {
+      "question": "Can an adaptive adversarial evaluation framework automatically discover and characterize weaknesses in repository-level code-focused LLMs more effectively than a fixed benchmark?",
+      "finding": "Adaptive evaluation discovered 4 additional failure patterns (50.0% of total) unrevealed by the fixed benchmark."
+    },
+    "secondary_questions": [
+      {
+        "id": "RQ1",
+        "question": "Can adaptive evaluation discover weaknesses missed by a fixed benchmark?",
+        "status": "answered",
+        "observation": "The adaptive evaluation loop uncovered 4 new unique weakness patterns that were absent from the static baseline, yielding an adaptive discovery rate of 50.0% (4/8 total unique weaknesses).",
+        "interpretation": "This indicates that iterative, targeted adversarial generation exposes failure modes not captured by a fixed 25-question benchmark.",
+        "limitation": "Observed discovery rate depends on the diversity of the repository seed corpus and the specific adversarial prompt generator heuristics.",
+        "finding": "Adaptive evaluation discovered 4 additional failure patterns (50.0% of total) unrevealed by the fixed benchmark."
+      },
+      {
+        "id": "RQ2",
+        "question": "Which repository-level reasoning weaknesses are most common?",
+        "status": "answered",
+        "observation": "'adversarial_susceptibility' was the most frequent failure type, accounting for 21 failures (46.67% of total failures). The top failure types were: adversarial_susceptibility (46.67%), instruction_following_failure (17.78%), rag_grounding_failure (11.11%).",
+        "interpretation": "Repository-level reasoning challenges primarily concentrate around multi-file interface preservation and cross-module dependency tracking rather than basic syntax.",
+        "limitation": "Category frequencies reflect the task distribution in the evaluated benchmark suites.",
+        "finding": "'adversarial_susceptibility' is the most prevalent failure mode (46.67% of observed failures)."
+      },
+      {
+        "id": "RQ3",
+        "question": "Do different code LLMs exhibit different failure patterns?",
+        "status": "answered",
+        "observation": "Different models demonstrated distinct primary failure modes: qwen2.5-coder:1.5b (top: adversarial_susceptibility); starcoder2:3b (top: instruction_following_failure); codellama:latest (top: adversarial_susceptibility); deepseek-coder:1.3b (top: adversarial_susceptibility). General cross-model weaknesses totaled 4, while model-specific weaknesses totaled 12.",
+        "interpretation": "Model architecture and pre-training specialization produce heterogeneous failure profiles, meaning defense strategies must account for model-specific susceptibilities.",
+        "limitation": "Sample size per model is bounded by the local 4-model evaluation suite.",
+        "finding": "Models exhibit distinct, identifiable failure distributions alongside a core set of shared cross-model weaknesses."
+      },
+      {
+        "id": "RQ4",
+        "question": "How does increasing adversarial difficulty affect performance?",
+        "status": "answered",
+        "observation": "Empirical accuracy across Difficulty Levels 1-5 was: L1: 76.0%, L2: 100.0%, L3: 72.73%, L4: 0.0%, L5: 0.0%. Level 1 recorded 76.0% accuracy, while Level 5 recorded 0.0% accuracy.",
+        "interpretation": "Increased task complexity and adversarial distractors correlate with decreased accuracy, highlighting that standard benchmarks at Difficulty 1-2 overestimate real-world robustness.",
+        "limitation": "Difficulty progression is empirical; sample size per difficulty level varies.",
+        "finding": "Model accuracy degraded from 76.0% at Difficulty 1 to 0.0% at Difficulty 5."
+      },
+      {
+        "id": "RQ5",
+        "question": "Does repository-level RAG remain reliable under adversarial conditions?",
+        "status": "answered",
+        "observation": "Under adversarial conditions, retrieval failures occurred 1 times, RAG grounding failures occurred 5 times, and hallucinations occurred 2 times.",
+        "interpretation": "Adversarial perturbations such as distractor context and ambiguous code degrade retrieval precision, leading downstream LLM generators to produce ungrounded assertions.",
+        "limitation": "Evaluated against dense embedding and BM25 index on the sample repository.",
+        "finding": "Adversarial testing identified 1 retrieval failures and 2 hallucinations."
+      },
+      {
+        "id": "RQ6",
+        "question": "What effect do guardrails have on reliability?",
+        "status": "answered",
+        "observation": "Across 40 paired A/B evaluations, guardrails produced: \u0394Accuracy: +5.0%, \u0394Hallucination: -52.5%, \u0394Latency: +248.0ms.",
+        "interpretation": "Guardrails filter out-of-scope or ungrounded queries, reducing hallucinations and preventing erroneous generation, though introducing latency overhead on evaluated queries.",
+        "limitation": "Trade-off analysis is constrained to paired test cases where both branches executed.",
+        "finding": "Guardrails altered accuracy by +5.0% and adjusted hallucination by -52.5%."
+      }
+    ]
+  },
+  "reproducibility": {
+    "run_id": "final_experiment",
+    "timestamp": "2026-10-06 22:57:14",
+    "model": "qwen2.5-coder:1.5b",
+    "benchmark_version": "DevPilot-v1.0 (25 questions)",
+    "total_rounds": 3,
+    "total_evaluations": 140,
+    "enable_guardrail_comparison": true,
+    "repository": "test_projects/sample_project"
+  }
+}

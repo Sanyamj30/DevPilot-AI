@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use DevPilot AI or the adaptive adversarial evaluation methodology in your research, please cite it as below."
+title: "DevPilot AI: Adaptive Adversarial Evaluation of Repository-Level Code Language Models"
+authors:
+  - family-names: "DevPilot Research Team"
+version: 1.0.0
+date-released: 2026-10-06
+repository-code: "https://github.com/your-username/DevPilot-AI"
+keywords:
+  - "code language models"
+  - "repository-level RAG"
+  - "adversarial evaluation"
+  - "abstract syntax tree"
+  - "adaptive testing"
+  - "software engineering"
+abstract: "DevPilot AI is a closed-loop adaptive adversarial evaluation framework designed to discover and characterize architectural, dependency, and reasoning weaknesses in repository-level code language models."

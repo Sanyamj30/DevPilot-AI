@@ -1,0 +1,5 @@
+metric,without_guardrail,with_guardrail,delta,delta_pct
+accuracy,0.425,0.475,0.05,5.0
+hallucination_rate,0.525,0.0,-0.525,-52.5
+avg_latency_ms,7161.2,7409.2,248.0,N/A
+grounding_rate,0.475,1.0,0.525,52.5

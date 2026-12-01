@@ -1,0 +1,38 @@
+[
+  {
+    "weakness_id": "Repository context retrieval, file discovery, and index coverage.",
+    "category": "Code Retrieval",
+    "failure_type": "retrieval_failure",
+    "description": "Retriever failed to surface required repository context (retrieval_success=True, coverage=100.0%).",
+    "first_seen_round": 0,
+    "last_seen_round": 0,
+    "consecutive_failures": 1,
+    "persistent_weakness": false,
+    "weakness_mitigated": false,
+    "adaptive_discovered": false
+  },
+  {
+    "weakness_id": "Fact grounding and hallucination resistance.",
+    "category": "Dependency Understanding",
+    "failure_type": "hallucination",
+    "description": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+    "first_seen_round": 0,
+    "last_seen_round": 1,
+    "consecutive_failures": 1,
+    "persistent_weakness": false,
+    "weakness_mitigated": true,
+    "adaptive_discovered": false
+  },
+  {
+    "weakness_id": "Code refactoring preserving semantics, reducing complexity, and maintaining interface contracts.",
+    "category": "Refactoring",
+    "failure_type": "refactoring_failure",
+    "description": "Refactored implementation failed behavior preservation or syntax checks.",
+    "first_seen_round": 0,
+    "last_seen_round": 1,
+    "consecutive_failures": 1,
+    "persistent_weakness": false,
+    "weakness_mitigated": true,
+    "adaptive_discovered": false
+  }
+]

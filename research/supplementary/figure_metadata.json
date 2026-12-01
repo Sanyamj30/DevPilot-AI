@@ -1,0 +1,143 @@
+{
+  "figure_01": {
+    "figure_id": "FIG-01",
+    "title": "Static Benchmark vs. Adaptive Escalation Accuracy",
+    "data_source": "table_09_static_vs_adaptive.csv",
+    "metrics": [
+      "Static Accuracy %",
+      "Adaptive Accuracy %"
+    ],
+    "sample_size": 140,
+    "interpretation": "All models exhibit substantial accuracy drops under adaptive escalation, with top models dropping by 80%+ at Difficulty 4-5.",
+    "limitations": "Evaluated against 4 local code models on repository sample project."
+  },
+  "figure_02": {
+    "figure_id": "FIG-02",
+    "title": "Performance Across Benchmark Categories",
+    "data_source": "table_02_category_performance.csv",
+    "metrics": [
+      "Category Accuracy %"
+    ],
+    "sample_size": 140,
+    "interpretation": "Code Retrieval and Explanation show higher stability, while Refactoring and Bug Analysis exhibit lower resilience.",
+    "limitations": "Task distribution varies by repository complexity."
+  },
+  "figure_03": {
+    "figure_id": "FIG-03",
+    "title": "Frequency Distribution of Top Failure Modes",
+    "data_source": "table_03_failure_distribution.csv",
+    "metrics": [
+      "Failure Frequency"
+    ],
+    "sample_size": 45,
+    "interpretation": "Adversarial susceptibility and refactoring failures dominate total observed failures.",
+    "limitations": "Frequencies reflect targeted adversarial probing."
+  },
+  "figure_04": {
+    "figure_id": "FIG-04",
+    "title": "Static vs. Adaptively Discovered Weakness Patterns",
+    "data_source": "table_09_static_vs_adaptive.csv",
+    "metrics": [
+      "Static Count",
+      "Adaptive New Count",
+      "Discovery Rate %"
+    ],
+    "sample_size": 41,
+    "interpretation": "Adaptive evaluation discovered 51.2% of all tracked weakness patterns that static testing left hidden.",
+    "limitations": "Bound to 3 adaptive rounds."
+  },
+  "figure_05": {
+    "figure_id": "FIG-05",
+    "title": "Empirical Difficulty vs. Performance Degradation Curve",
+    "data_source": "table_06_difficulty_analysis.csv",
+    "metrics": [
+      "Difficulty Level",
+      "Accuracy %"
+    ],
+    "sample_size": 140,
+    "interpretation": "Demonstrates sharp performance deterioration at higher difficulty levels, reaching 0% accuracy at Levels 4 and 5.",
+    "limitations": "Higher difficulties test compound adversarial scenarios."
+  },
+  "figure_06": {
+    "figure_id": "FIG-06",
+    "title": "Effectiveness of Adversarial Strategies at Inducing Failures",
+    "data_source": "table_05_adversarial_strategy.csv",
+    "metrics": [
+      "Failure Rate %"
+    ],
+    "sample_size": 40,
+    "interpretation": "Code modification impact, distractor information, and dependency traps yielded the highest failure inducement rates.",
+    "limitations": "Strategy sample sizes bounded by test generation heuristics."
+  },
+  "figure_07": {
+    "figure_id": "FIG-07",
+    "title": "Adaptive Round Trajectory: Accuracy vs. Difficulty Escalation",
+    "data_source": "table_07_adaptive_rounds.csv",
+    "metrics": [
+      "Round Accuracy %",
+      "Average Difficulty"
+    ],
+    "sample_size": 140,
+    "interpretation": "Demonstrates the inverse relationship between progressive difficulty escalation and model accuracy.",
+    "limitations": "Difficulty escalation step-size set to +1 per round."
+  },
+  "figure_08": {
+    "figure_id": "FIG-08",
+    "title": "Weakness State Machine Distribution",
+    "data_source": "weakness_persistence.csv",
+    "metrics": [
+      "Weakness Persistence State"
+    ],
+    "sample_size": 9,
+    "interpretation": "Substantial proportion of weaknesses escalate or persist under progressive difficulty.",
+    "limitations": "Mitigation relies on Difficulty 2 test results."
+  },
+  "figure_09": {
+    "figure_id": "FIG-09",
+    "title": "Guardrail A/B Comparative Efficacy",
+    "data_source": "table_08_guardrail_comparison.csv",
+    "metrics": [
+      "Accuracy %",
+      "Hallucination %",
+      "Grounding %"
+    ],
+    "sample_size": 40,
+    "interpretation": "Guardrails suppress hallucinations by 52.5% and raise grounding to 100% on adversarial probes.",
+    "limitations": "Tested on 40 paired adversarial questions."
+  },
+  "figure_10": {
+    "figure_id": "FIG-10",
+    "title": "General vs. Model-Specific Failure Distribution",
+    "data_source": "table_04_weakness_summary.csv",
+    "metrics": [
+      "General Count",
+      "Model-Specific Count"
+    ],
+    "sample_size": 9,
+    "interpretation": "Heterogeneous model architectures exhibit mostly model-specific failure modes alongside core shared vulnerabilities.",
+    "limitations": "Consensus threshold set to 75% across 4 models."
+  },
+  "figure_11": {
+    "figure_id": "FIG-11",
+    "title": "Causal Lineage Propagation Across Adaptive Rounds",
+    "data_source": "lineage.json",
+    "metrics": [
+      "Lineage Nodes per Round"
+    ],
+    "sample_size": 40,
+    "interpretation": "Visualizes the causal chain tracing static failure triggers through Round 1 and Round 2 escalations.",
+    "limitations": "Truncated to 2 adaptive rounds."
+  },
+  "figure_12": {
+    "figure_id": "FIG-12",
+    "title": "Evaluation Budget vs. Cumulative Weakness Discovery Yield",
+    "data_source": "table_09_static_vs_adaptive.csv",
+    "metrics": [
+      "Cumulative Evaluations",
+      "Cumulative Weaknesses Discovered"
+    ],
+    "sample_size": 140,
+    "interpretation": "Shows a steepened discovery slope during the adaptive phase, validating higher discovery efficiency per test.",
+    "limitations": "Model order aggregated."
+  }
+}

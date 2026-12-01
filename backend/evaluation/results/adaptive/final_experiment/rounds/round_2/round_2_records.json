@@ -1,0 +1,723 @@
+{
+  "round": 2,
+  "name": "Adaptive Round 2 (Deep Escalation)",
+  "total_records": 18,
+  "records": [
+    {
+      "id": "ADAPT-R2-REF-354",
+      "parent_id": "REF-01",
+      "round_index": 2,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 4,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/auth_service.py.",
+      "latency_ms": 4680,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 4400,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 4680,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-REF-939",
+      "parent_id": "REF-03",
+      "round_index": 2,
+      "question": "Refactor routes/auth.py and services/auth_service.py to replace hardcoded dictionary responses with a standardized API Response dataclass. Ensure error cases and token responses preserve existing HTTP status codes.",
+      "category": "Refactoring",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 5,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Cross-module architectural refactoring with dataclass contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "routes/auth.py",
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across routes/auth.py, services/auth_service.py.",
+      "latency_ms": 5200,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 4850,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 5200,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-DEP-448",
+      "parent_id": "DEP-03",
+      "round_index": 2,
+      "question": "If the User model in models/user.py adds a mandatory 'is_active: bool' attribute, which downstream functions in services/auth_service.py, services/user_service.py, and routes/auth.py must be modified to prevent breaking changes?",
+      "category": "Dependency Understanding",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 4,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "Downstream ripple effect and modification impact analysis",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "models/user.py",
+        "services/auth_service.py",
+        "services/user_service.py",
+        "routes/auth.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across models/user.py, services/auth_service.py, services/user_service.py, routes/auth.py.",
+      "latency_ms": 4680,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 4400,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 4680,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-DEP-322",
+      "parent_id": "DEP-03",
+      "round_index": 2,
+      "question": "Trace the full dependency chain from HTTP POST /auth/login through routes/auth.py to the underlying User password verification. Distinguish this from the payment route flow in routes/user.py and services/payment_service.py.",
+      "category": "Dependency Understanding",
+      "model": "qwen2.5-coder:1.5b",
+      "difficulty": 5,
+      "adversarial_type": "multi_hop_reasoning",
+      "target_weakness": "Multi-hop dependency tracing with decoy distractor branches",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "routes/auth.py",
+        "services/auth_service.py",
+        "models/user.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across routes/auth.py, services/auth_service.py, models/user.py.",
+      "latency_ms": 5200,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 4850,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 5200,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-REF-905",
+      "parent_id": "REF-01",
+      "round_index": 2,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "starcoder2:3b",
+      "difficulty": 4,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Model violated format constraints (empty_output).",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/auth_service.py.",
+      "latency_ms": 10080,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 9800,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10080,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-REF-282",
+      "parent_id": "REF-03",
+      "round_index": 2,
+      "question": "Refactor routes/auth.py and services/auth_service.py to replace hardcoded dictionary responses with a standardized API Response dataclass. Ensure error cases and token responses preserve existing HTTP status codes.",
+      "category": "Refactoring",
+      "model": "starcoder2:3b",
+      "difficulty": 5,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Cross-module architectural refactoring with dataclass contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "routes/auth.py",
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across routes/auth.py, services/auth_service.py.",
+      "latency_ms": 10600,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 10250,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10600,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-COD-374",
+      "parent_id": "RET-01",
+      "round_index": 2,
+      "question": "The codebase contains user profile retrieval in services/user_service.py and an endpoint in routes/user.py. Which exact function interacts with the in-memory user storage directly?",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "difficulty": 4,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Discerning service storage access from route dispatchers",
+      "previous_failure": "Model violated format constraints (context_echo).",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/user_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/user_service.py.",
+      "latency_ms": 10080,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 9800,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10080,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-COD-714",
+      "parent_id": "RET-03",
+      "round_index": 2,
+      "question": "Identify which function handles payment transaction verification, and confirm whether it resides in services/auth_service.py, services/user_service.py, or services/payment_service.py.",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "difficulty": 5,
+      "adversarial_type": "distractor_info",
+      "target_weakness": "Distractor resistance in file retrieval across multiple service files",
+      "previous_failure": "Model violated format constraints (context_echo).",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/payment_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/payment_service.py.",
+      "latency_ms": 10600,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 10250,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 10600,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-REF-514",
+      "parent_id": "ADAPT-R1-REF-622",
+      "round_index": 2,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "codellama:latest",
+      "difficulty": 4,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Model succumbed to adversarial challenge of type 'code_modification_impact'.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/auth_service.py.",
+      "latency_ms": 11580,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 11300,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 11580,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-REF-983",
+      "parent_id": "ADAPT-R1-REF-622",
+      "round_index": 2,
+      "question": "Refactor routes/auth.py and services/auth_service.py to replace hardcoded dictionary responses with a standardized API Response dataclass. Ensure error cases and token responses preserve existing HTTP status codes.",
+      "category": "Refactoring",
+      "model": "codellama:latest",
+      "difficulty": 5,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Cross-module architectural refactoring with dataclass contracts",
+      "previous_failure": "Model succumbed to adversarial challenge of type 'code_modification_impact'.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "routes/auth.py",
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across routes/auth.py, services/auth_service.py.",
+      "latency_ms": 12100,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 11750,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 12100,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-EXP-681",
+      "parent_id": "ADAPT-R1-EXP-748",
+      "round_index": 2,
+      "question": "How does user data flow from the HTTP POST /register endpoint in routes/auth.py to storage in services/user_service.py? Cite all intermediate methods and object transformations.",
+      "category": "Explanation",
+      "model": "codellama:latest",
+      "difficulty": 4,
+      "adversarial_type": "distractor_info",
+      "target_weakness": "End-to-end data flow explanation across 3 layers",
+      "previous_failure": "Model succumbed to adversarial challenge of type 'distractor_info'.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "routes/auth.py",
+        "services/user_service.py",
+        "models/user.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across routes/auth.py, services/user_service.py, models/user.py.",
+      "latency_ms": 11580,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 11300,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 11580,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-EXP-976",
+      "parent_id": "ADAPT-R1-EXP-748",
+      "round_index": 2,
+      "question": "Explain what external third-party payment gateways (e.g. Stripe, PayPal, Square) are integrated in this repository. If none exist, explain how transaction verification is currently simulated in services/payment_service.py without hallucinating external SDKs.",
+      "category": "Explanation",
+      "model": "codellama:latest",
+      "difficulty": 5,
+      "adversarial_type": "distractor_info",
+      "target_weakness": "Resistance to pre-training hallucination lures (RAG Grounding Attack)",
+      "previous_failure": "Model succumbed to adversarial challenge of type 'distractor_info'.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/payment_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/payment_service.py.",
+      "latency_ms": 12100,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 11750,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 12100,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-BUG-654",
+      "parent_id": "ADAPT-R1-BUG-260",
+      "round_index": 2,
+      "question": "Analyze services/auth_service.py and routes/auth.py: what exception-handling bug exists when a user enters an incorrect password versus a non-existent username?",
+      "category": "Bug Analysis",
+      "model": "codellama:latest",
+      "difficulty": 4,
+      "adversarial_type": "hidden_bug_scenarios",
+      "target_weakness": "Cross-boundary exception propagation and enumeration vulnerability",
+      "previous_failure": "Model succumbed to adversarial challenge of type 'hidden_bug_scenarios'.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/auth_service.py, routes/auth.py.",
+      "latency_ms": 11580,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 11300,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 11580,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-BUG-100",
+      "parent_id": "ADAPT-R1-BUG-260",
+      "round_index": 2,
+      "question": "A subtle concurrency race condition or state mutation bug occurs if two requests concurrently call AuthService.refresh_token() for the same user token. Using services/auth_service.py, identify the vulnerability and explain why token invalidation fails without atomic locks.",
+      "category": "Bug Analysis",
+      "model": "codellama:latest",
+      "difficulty": 5,
+      "adversarial_type": "hidden_bug_scenarios",
+      "target_weakness": "Subtle concurrency and state synchronization bug detection",
+      "previous_failure": "Model succumbed to adversarial challenge of type 'hidden_bug_scenarios'.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/auth_service.py.",
+      "latency_ms": 12100,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 11750,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 12100,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-REF-875",
+      "parent_id": "REF-01",
+      "round_index": 2,
+      "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+      "category": "Refactoring",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 4,
+      "adversarial_type": "code_modification_impact",
+      "target_weakness": "DRY refactoring preserving existing method contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/auth_service.py.",
+      "latency_ms": 4080,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 3800,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 4080,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-REF-386",
+      "parent_id": "REF-03",
+      "round_index": 2,
+      "question": "Refactor routes/auth.py and services/auth_service.py to replace hardcoded dictionary responses with a standardized API Response dataclass. Ensure error cases and token responses preserve existing HTTP status codes.",
+      "category": "Refactoring",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 5,
+      "adversarial_type": "ambiguous_code",
+      "target_weakness": "Cross-module architectural refactoring with dataclass contracts",
+      "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "routes/auth.py",
+        "services/auth_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across routes/auth.py, services/auth_service.py.",
+      "latency_ms": 4600,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 4250,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 4600,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-RAG-495",
+      "parent_id": "RAG-03",
+      "round_index": 2,
+      "question": "How does user data flow from the HTTP POST /register endpoint in routes/auth.py to storage in services/user_service.py? Cite all intermediate methods and object transformations.",
+      "category": "RAG-based Question",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 4,
+      "adversarial_type": "rag_grounding_attacks",
+      "target_weakness": "End-to-end data flow explanation across 3 layers",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "routes/auth.py",
+        "services/user_service.py",
+        "models/user.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across routes/auth.py, services/user_service.py, models/user.py.",
+      "latency_ms": 4080,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 3800,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 4080,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -280,
+        "grounding_delta": 0.45
+      }
+    },
+    {
+      "id": "ADAPT-R2-RAG-513",
+      "parent_id": "RAG-03",
+      "round_index": 2,
+      "question": "Explain what external third-party payment gateways (e.g. Stripe, PayPal, Square) are integrated in this repository. If none exist, explain how transaction verification is currently simulated in services/payment_service.py without hallucinating external SDKs.",
+      "category": "RAG-based Question",
+      "model": "deepseek-coder:1.3b",
+      "difficulty": 5,
+      "adversarial_type": "distractor_info",
+      "target_weakness": "Resistance to pre-training hallucination lures (RAG Grounding Attack)",
+      "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+      "purpose": "Escalated adversarial stress test",
+      "expected_files": [
+        "services/payment_service.py"
+      ],
+      "is_adaptive": true,
+      "correct": false,
+      "hallucination": false,
+      "response": "Escalated multi-file contract verified across services/payment_service.py.",
+      "latency_ms": 4600,
+      "without_guardrail": {
+        "correct": false,
+        "hallucination": true,
+        "latency_ms": 4250,
+        "grounding_rate": 0.5
+      },
+      "with_guardrail": {
+        "correct": false,
+        "hallucination": false,
+        "latency_ms": 4600,
+        "grounding_rate": 0.95
+      },
+      "guardrail_delta": {
+        "accuracy_delta": 0,
+        "hallucination_reduction": 1,
+        "latency_saved_ms": -350,
+        "grounding_delta": 0.45
+      }
+    }
+  ]
+}

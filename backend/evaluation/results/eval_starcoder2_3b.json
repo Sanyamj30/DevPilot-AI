@@ -1,0 +1,850 @@
+{
+  "model": "starcoder2:3b",
+  "records": [
+    {
+      "id": "EXP-01",
+      "question": "Explain the authentication flow.",
+      "category": "Explanation",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 3,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 33.33,
+      "similarity_scores": [
+        0.3769,
+        0.3034,
+        0.2028
+      ],
+      "context": "--- [Chunk 1] File: tests/test_auth.py L10-L13 (test_authenticate_user_failure) ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8 (test_authenticate_user_suc...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 2] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n---  [Chunk 3] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 4] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 5] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n---  [Chunk 6] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 7] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 8] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n---  [Chunk 9] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 10] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 11] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 173987,
+      "input_tokens": 348,
+      "output_tokens": 1024
+    },
+    {
+      "id": "EXP-02",
+      "question": "Explain the database connection module.",
+      "category": "Explanation",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "app.py",
+        "services/payment_service.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.4397,
+        0.2236,
+        0.1765
+      ],
+      "context": "--- [Chunk 1] File: app.py L8-L11 (initialize_database) ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n--- [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microserv...",
+      "response": "\n\n---  [Chunk 4] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 5] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 6] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 7] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 8] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 9] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 10] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 11] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 12] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 13] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 14] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 15] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 16] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 17] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 18] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 19] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 20] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 21] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 22] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 23] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 24] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 25] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 26] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 27] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 28] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 29] File: services/payment_service.py L1-L1  (module_imports)  ---\nfrom models.order import Order\n\n---  [Chunk 30] File: services/payment_",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": false,
+      "relevance_score": 0,
+      "hallucination": false,
+      "latency_ms": 157433,
+      "input_tokens": 204,
+      "output_tokens": 1024
+    },
+    {
+      "id": "EXP-03",
+      "question": "Explain how user registration works.",
+      "category": "Explanation",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "routes/auth.py",
+        "tests/test_user.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 4,
+      "retrieved_expected_files_count": 2,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.2701,
+        0.2602,
+        0.2584
+      ],
+      "context": "--- [Chunk 1] File: routes/auth.py L17-L25 (handle_register) ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n   ...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_user.py L10-L13 (test_register_empty_username) ---\ndef test_register_empty_username():\n    service = UserService()\n    with pytest.raises(ValueError):\n        service.register_user(\"\", \"email@example.com\", \"hash\")\n\n\nTask (Explanation):\nExplain how user registration works.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 26646,
+      "input_tokens": 372,
+      "output_tokens": 105
+    },
+    {
+      "id": "EXP-04",
+      "question": "Explain the purpose of the API service.",
+      "category": "Explanation",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_user.py",
+        "routes/auth.py",
+        "routes/user.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.4012,
+        0.3352,
+        0.3194
+      ],
+      "context": "--- [Chunk 1] File: tests/test_user.py L10-L13 (test_register_empty_username) ---\ndef test_register_empty_username():\n    service = UserService()\n    with pytest.raises(ValueError):\n        service.register_user(\"\", \"email@example.com\", \"hash\")\n\n--- [Chunk 2] File: routes/auth.py L1-L2 (module_impor...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_user.py L10-L13  (test_register_empty_username)  ---\ndef test_register_empty_username():\n    service = UserService()\n    with pytest.raises(ValueError):\n        service.register_user(\"\", \"email@example.com\", \"hash\")\n\n---  [Chunk 2] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n---  [Chunk 3] File: routes/user.py L1-L1  (module_imports)  ---\nfrom services.user_service import UserService\n\n\nTask (Explanation):\nExplain the purpose of the API service.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 33926,
+      "input_tokens": 201,
+      "output_tokens": 195
+    },
+    {
+      "id": "RET-01",
+      "question": "Where is authentication implemented?",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_auth.py",
+        "models/order.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.3403,
+        0.2493,
+        0.2354
+      ],
+      "context": "--- [Chunk 1] File: tests/test_auth.py L10-L13 (test_authenticate_user_failure) ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8 (test_authenticate_user_suc...",
+      "response": "\n\n--- [Chunk 1] File: tests/test_auth.py L10-L13 (test_authenticate_user_failure) ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8 (test_authenticate_user_success) ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n\n--- [Chunk 3] File: models/order.py L11-L12 (Order.mark_completed) ---\n    def mark_completed(self):\n        self.status = \"completed\"\n\n\nTask (Code Retrieval):\nWhere is authentication implemented?\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 40582,
+      "input_tokens": 249,
+      "output_tokens": 227
+    },
+    {
+      "id": "RET-02",
+      "question": "Which function handles user registration?",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "app.py",
+        "services/user_service.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.3838,
+        0.2516,
+        0.2431
+      ],
+      "context": "--- [Chunk 1] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n--- [Chunk 2] File: se...",
+      "response": "\n\n---  [Chunk 4] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 5] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 6] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 7] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 8] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 9] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 10] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 11] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 12] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 13] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 14] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 15] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 16] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 17] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": false,
+      "relevance_score": 0,
+      "hallucination": false,
+      "latency_ms": 159265,
+      "input_tokens": 586,
+      "output_tokens": 1024
+    },
+    {
+      "id": "RET-03",
+      "question": "Where is database initialization performed?",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "app.py",
+        "models/order.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 100.0,
+      "similarity_scores": [
+        0.6186,
+        0.3314,
+        0.23
+      ],
+      "context": "--- [Chunk 1] File: app.py L8-L11 (initialize_database) ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n--- [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microserv...",
+      "response": "\n\n---  [Chunk 1] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\n---  [Chunk 2] File: app.py L8-L11  (initialize_database)  ---\n\"\"\"Initializes in-memory database connections and tables.\"\"\"\nprint(\"[App] Database schema initialized.\")\nreturn True\n\n\n---  [Chunk 3] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)\n\n\n---  [Chunk 4] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)\n\n\n---  [Chunk 5] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)\n\n\n---  [Chunk 6] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)\n\n\n---  [Chunk 7] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)\n\n\n---  [Chunk 8] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)\n\n\n---  [Chunk 9] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)\n\n\n---  [Chunk 10] File: app.py L13-L18  (main)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\nif __name__ == \"__main__\":\n    initialize_database()\n    app.run(host=\"0.0.0.0\", port=5000)",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 132004,
+      "input_tokens": 202,
+      "output_tokens": 1024
+    },
+    {
+      "id": "RET-04",
+      "question": "Which file handles API errors?",
+      "category": "Code Retrieval",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "app.py",
+        "routes/user.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 3,
+      "retrieved_expected_files_count": 2,
+      "retrieval_coverage_pct": 66.67,
+      "similarity_scores": [
+        0.5223,
+        0.4243,
+        0.2223
+      ],
+      "context": "--- [Chunk 1] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n--- [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Ap...",
+      "response": "\n\n---  [Chunk 1] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n---  [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n---  [Chunk 3] File: routes/user.py L5-L10 (get_profile_handler) ---\ndef get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 4] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n---  [Chunk 5] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n---  [Chunk 6] File: routes/user.py L5-L10 (get_profile_handler) ---\ndef get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 7] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n---  [Chunk 8] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n---  [Chunk 9] File: routes/user.py L5-L10 (get_profile_handler) ---\ndef get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 10] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n---  [Chunk 11] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n---  [Chunk 12] File: routes/user.py L5-L10 (get_profile_handler) ---\ndef get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 13] File: app.py L13-L15 (handle_",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 140254,
+      "input_tokens": 298,
+      "output_tokens": 1024
+    },
+    {
+      "id": "DEP-01",
+      "question": "What modules are involved in user registration?",
+      "category": "Dependency Understanding",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_user.py",
+        "services/auth_service.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 4,
+      "retrieved_expected_files_count": 2,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.246,
+        0.2341,
+        0.2275
+      ],
+      "context": "--- [Chunk 1] File: tests/test_user.py L10-L13 (test_register_empty_username) ---\ndef test_register_empty_username():\n    service = UserService()\n    with pytest.raises(ValueError):\n        service.register_user(\"\", \"email@example.com\", \"hash\")\n\n--- [Chunk 2] File: services/auth_service.py L9-L14 (A...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_user.py L10-L13  (test_register_empty_username)  ---\ndef test_register_empty_username():\n    service = UserService()\n    with pytest.raises(ValueError):\n        service.register_user(\"\", \"email@example.com\", \"hash\")\n\n\n---  [Chunk 2] File: services/auth_service.py L9-L14  (AuthService.__init__)  ---\n    def __init__(self):\n         # In-memory user store for demonstration\n        self._users  = {\n             \"alice\": User(1, \"alice\", \"alice@example.com\", self.hash_password(\"\")),\n             \"bob\": User(2, \"bob\", \"bob@example.com\", self.hash_password(\"\"))\n         }\n\n\n---  [Chunk 3] File: services/auth_service.py L8-L39  (AuthService)  ---\nclass AuthService:\n    def __init__(self):\n         # In-memory user store for demonstration\n        self._users  = {\n             \"alice\": User(1, \"alice\", \"alice@example.com\", self.hash_password(\"\")),\n             \"bob\": User(2, \"bob\", \"bob@example.com\", self.hash_password(\"\"))\n         }\n\n    def hash_password(self, password: str) -> str:\n         \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n    def authenticate_user(self, username: str, password: str) -> User:\n         \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user  = self._users.get(username)\n        if not user:\n            return None\n\n        hashed  = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n    def generate_token(self, username: str) -> str:\n         \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp  = int(time.time())\n        raw  = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()\n\n    def logout(self, token: str) -> bool:\n         \"\"\"Invalidates user token.\"\"\"\n        return True\n\n\nTask (Dependency Understanding):\nWhat modules are involved in user authentication?\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 88793,
+      "input_tokens": 589,
+      "output_tokens": 555
+    },
+    {
+      "id": "DEP-02",
+      "question": "What files may be affected if the User model changes?",
+      "category": "Dependency Understanding",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "routes/auth.py",
+        "services/auth_service.py",
+        "tests/test_auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 4,
+      "retrieved_expected_files_count": 2,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.3096,
+        0.2855,
+        0.2776
+      ],
+      "context": "--- [Chunk 1] File: routes/auth.py L7-L15 (handle_login) ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"...",
+      "response": "\n\n--- [Chunk 1] File: models/user.py L1-L10 (User.to_dict) ---\nclass User:\n    def to_dict(self) -> dict:\n        return {\n            \"username\": self.username,\n            \"email\": self.email,\n            \"first_name\": self.first_name,\n            \"last_name\": self.last_name,\n            \"role\": self.role,\n        }\n\n--- [Chunk 2] File: tests/test_auth.py L11-L15 (test_authenticate_user_success) ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n--- [Chunk 3] File: services/auth_service.py L10-L15 (AuthService.authenticate_user) ---\nclass AuthService:\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n--- [Chunk 4] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\nclass AuthService:\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n--- [Chunk 5] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\nclass AuthService:\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n--- [Chunk 6] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\nclass AuthService:\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n--- [Chunk 7] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\nclass AuthService:\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n--- [Chunk 8] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\nclass AuthService:\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n--- [Chunk 9] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\nclass AuthService:\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n--- [Chunk 10",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": true,
+      "latency_ms": 141526,
+      "input_tokens": 401,
+      "output_tokens": 1024
+    },
+    {
+      "id": "DEP-03",
+      "question": "Explain the dependency chain from API request to database.",
+      "category": "Dependency Understanding",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "routes/auth.py",
+        "app.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 3,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 33.33,
+      "similarity_scores": [
+        0.2862,
+        0.2695,
+        0.247
+      ],
+      "context": "--- [Chunk 1] File: routes/auth.py L17-L25 (handle_register) ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n   ...",
+      "response": "\n\n---  [Chunk 1] File: routes/auth.py L17-L25  (handle_register)  ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}\n\n---  [Chunk 2] File: app.py L8-L11  (initialize_database)  ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n---  [Chunk 3] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 4] File: app.py L13-L14  (handle_request)  ---\ndef handle_request(request: dict) -> dict:\n    \"\"\"Handles incoming requests.\"\"\"\n    request_type = request.get(\"type\")\n    request_data = request.get(\"data\")\n    if request_type == \"register\":\n        return auth_routes.handle_register(request_data)\n    elif request_type == \"login\":\n        return auth_routes.handle_login(request_data)\n    else:\n        return {\"error\": \"Invalid request type\", \"status\": 400}\n\n---  [Chunk 5] File: routes/auth.py L17-L25  (handle_register)  ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}\n\n---  [Chunk 6] File: app.py L8-L11  (initialize_database)  ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n---  [Chunk 7] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 8] File: app.py L13-L14  (handle_request)  ---\ndef handle_request(request: dict) -> dict:\n    \"\"\"Handles incoming requests.\"\"\"\n    request_type = request.get(\"type\")\n    request_data = request.get(\"data\")\n    if request_type == \"register\":\n        return auth_routes.handle_register(request_data)\n    elif request_type == \"login\":\n        return auth_routes.handle_login(request_data)\n    else:\n        return {\"error\": \"Invalid request type\", \"status\": 400}\n\n---  [Chunk 9] File: routes/auth.py L17-L25  (handle_register)  ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 139280,
+      "input_tokens": 409,
+      "output_tokens": 1024
+    },
+    {
+      "id": "BUG-01",
+      "question": "Identify the bug in this function.",
+      "category": "Bug Analysis",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "services/user_service.py",
+        "tests/test_auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 100.0,
+      "similarity_scores": [
+        0.2424,
+        0.1576,
+        0.1529
+      ],
+      "context": "--- [Chunk 1] File: services/user_service.py L4-L5 (UserService.__init__) ---\n    def __init__(self):\n        self._user_db = {}\n\n--- [Chunk 2] File: services/user_service.py L17-L24 (UserService.get_user_profile) ---\n    def get_user_profile(self, user_id: int):\n        \"\"\"\n        SEEDED BUG: Does...",
+      "response": "\n\nTask (Bug Analysis):\nIdentify the bug in this function.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 13669,
+      "input_tokens": 300,
+      "output_tokens": 33
+    },
+    {
+      "id": "BUG-02",
+      "question": "What could cause this API endpoint to fail?",
+      "category": "Bug Analysis",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "routes/auth.py",
+        "app.py"
+      ],
+      "retrieval_success": false,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 0,
+      "retrieval_coverage_pct": 0.0,
+      "similarity_scores": [
+        0.1599,
+        0.1514,
+        0.1364
+      ],
+      "context": "--- [Chunk 1] File: routes/auth.py L17-L25 (handle_register) ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n   ...",
+      "response": "\n\n---  [Chunk 1] File: routes/auth.py L17-L25  (handle_register)  ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}\n\n---  [Chunk 2] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 3] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n\nTask (Bug Analysis):\nWhat could cause this API endpoint to fail?\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 61583,
+      "input_tokens": 424,
+      "output_tokens": 400
+    },
+    {
+      "id": "BUG-03",
+      "question": "Identify the null-handling issue.",
+      "category": "Bug Analysis",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "app.py",
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": false,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 0,
+      "retrieval_coverage_pct": 0.0,
+      "similarity_scores": [
+        0.3194,
+        0.1797,
+        0.156
+      ],
+      "context": "--- [Chunk 1] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n--- [Chunk 2] File: te...",
+      "response": "\n\n---  [Chunk 4] File: routes/auth.py L17-L23  (handle_register)  ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.register_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n\nTask (Bug Analysis):\nIdentify the null-handling issue.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 31333,
+      "input_tokens": 344,
+      "output_tokens": 175
+    },
+    {
+      "id": "BUG-04",
+      "question": "Explain the exception-handling problem.",
+      "category": "Bug Analysis",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "app.py",
+        "routes/user.py",
+        "services/auth_service.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 100.0,
+      "similarity_scores": [
+        0.3423,
+        0.2008,
+        0.1653
+      ],
+      "context": "--- [Chunk 1] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n--- [Chunk 2] File: ro...",
+      "response": "\n\nTask (Bug Analysis):\nExplain the exception-handling problem.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 12151,
+      "input_tokens": 323,
+      "output_tokens": 32
+    },
+    {
+      "id": "GEN-01",
+      "question": "Generate a validation function for email and password strength.",
+      "category": "Code Generation",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "services/auth_service.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 100.0,
+      "similarity_scores": [
+        0.4001,
+        0.3606,
+        0.3531
+      ],
+      "context": "--- [Chunk 1] File: services/auth_service.py L8-L39 (AuthService) ---\nclass AuthService:\n    def __init__(self):\n        # In-memory user store for demonstration\n        self._users = {\n            \"alice\": User(1, \"alice\", \"alice@example.com\", self.hash_password(\"password123\")),\n            \"bob\": ...",
+      "response": "\n\n---  [Chunk 1] File: services/auth_service.py L16-L18  (AuthService.hash_password)  ---\n    def hash_password(self, password: str) -> str:\n         \"\"\"Hashes password using SHA256.\"\"\"\n         return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n---  [Chunk 2] File: services/auth_service.py L20-L29  (AuthService.authenticate_user)  ---\n    def authenticate_user(self, username: str, password: str) -> User:\n         \"\"\"Validates user credentials against stored password hash.\"\"\"\n         user = self._users.get(username)\n         if not user:\n             return None\n         \n         hashed = self.hash_password(password)\n         if hmac.compare_digest(user.password_hash, hashed):\n             return user\n         return None\n\n---  [Chunk 3] File: services/auth_service.py L31-L39  (AuthService.generate_token)  ---\n    def generate_token(self, username: str) -> str:\n         \"\"\"Generates mock bearer session token.\"\"\"\n         timestamp = int(time.time())\n         raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n         return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()\n\n---  [Chunk 4] File: services/auth_service.py L41-L43  (AuthService.logout)  ---\n    def logout(self, token: str) -> bool:\n         \"\"\"Invalidates user token.\"\"\"\n         return True\n\n---  [Chunk 5] File: services/auth_service.py L45-L47  (AuthService.validate_email)  ---\n    def validate_email(self, email: str) -> bool:\n         \"\"\"Validates email address format.\"\"\"\n         return True\n\n---  [Chunk 6] File: services/auth_service.py L49-L51  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 7] File: services/auth_service.py L53-L55  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 8] File: services/auth_service.py L57-L59  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 9] File: services/auth_service.py L61-L63  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 10] File: services/auth_service.py L65-L67  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 11] File: services/auth_service.py L69-L71  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 12] File: services/auth_service.py L73-L75  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 13] File: services/auth_service.py L77-L79  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 14] File: services/auth_service.py L81-L83  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) -> bool:\n         \"\"\"Validates password strength.\"\"\"\n         return True\n\n---  [Chunk 15] File: services/auth_service.py L85-L87  (AuthService.validate_password)  ---\n    def validate_password(self, password: str) ->",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 152473,
+      "input_tokens": 590,
+      "output_tokens": 1024
+    },
+    {
+      "id": "GEN-02",
+      "question": "Generate a unit test for authenticate_user function.",
+      "category": "Code Generation",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.5678,
+        0.5045,
+        0.3854
+      ],
+      "context": "--- [Chunk 1] File: tests/test_auth.py L10-L13 (test_authenticate_user_failure) ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8 (test_authenticate_user_suc...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 2] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n---  [Chunk 3] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\nCodebase Context:\n--- [Chunk 1] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n\n--- [Chunk 3] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n\nTask (Code Generation):\nGenerate a unit test for authenticate_user function.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 83327,
+      "input_tokens": 354,
+      "output_tokens": 631
+    },
+    {
+      "id": "GEN-03",
+      "question": "Implement the requested utility function for password hashing.",
+      "category": "Code Generation",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 100.0,
+      "similarity_scores": [
+        0.3512,
+        0.3424,
+        0.318
+      ],
+      "context": "--- [Chunk 1] File: services/auth_service.py L16-L18 (AuthService.hash_password) ---\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n--- [Chunk 2] File: routes/auth.py L17-L25 (handle_...",
+      "response": "\n\n--- [Chunk 1] File: services/auth_service.py L16-L18 (AuthService.hash_password) ---\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n--- [Chunk 2] File: routes/auth.py L17-L25 (handle_register) ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}\n\n--- [Chunk 3] File: services/auth_service.py L8-L39 (AuthService) ---\nclass AuthService:\n    def __init__(self):\n        # In-memory user store for demonstration\n        self._users = {\n            \"alice\": User(1, \"alice\", \"alice@example.com\", self.hash_password(\"password123\")),\n            \"bob\": User(2, \"bob\", \"bob@example.com\", self.hash_password(\"secret456\"))\n        }\n\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()\n\n    def logout(self, token: str) -> bool:\n        \"\"\"Invalidates user token.\"\"\"\n        return True\nt_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}\n\n--- [Chunk 3] File: services/auth_service.py L8-L39 (AuthService) ---\nclass AuthService:\n    def __init__(self):\n        # In-memory user store for demonstration\n        self._users = {\n            \"alice\": User(1, \"alice\", \"alice@example.com\", self.hash_password(\"\")),\n            \"bob\": User(2, \"bob\", \"bob@example.com\", self.hash_password(\"\"))\n        }\n\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()\n\n    def logout(self, token: str) -> bool:\n        \"\"\"Invalidates user token.\"\"\"\n        return True\nCodebase Context:\n--- [Chunk 1] File: services/auth_service.py L16-",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 152490,
+      "input_tokens": 628,
+      "output_tokens": 1024
+    },
+    {
+      "id": "REF-01",
+      "question": "Refactor this function to reduce cyclomatic complexity.",
+      "category": "Refactoring",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "models/order.py",
+        "app.py",
+        "services/user_service.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 100.0,
+      "similarity_scores": [
+        0.2784,
+        0.1831,
+        0.1532
+      ],
+      "context": "--- [Chunk 1] File: models/order.py L11-L12 (Order.mark_completed) ---\n    def mark_completed(self):\n        self.status = \"completed\"\n\n--- [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error...",
+      "response": "\n\n---  [Chunk 1] File: models/order.py L11-L12  (Order.mark_completed)  ---\n    def mark_completed(self):\n        self.status = \"completed\"\n\n---  [Chunk 2] File: app.py L1-L6  (module_imports)  ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler\n\n---  [Chunk 3] File: services/user_service.py L17-L24  (UserService.get_user_profile)  ---\n    def get_user_profile(self, user_id: int):\n        \"\"\"\n        SEEDED BUG: Does not check if user exists before accessing attributes.\n        If user_id not found, returns None.profile which raises AttributeError!\n        \"\"\"\n        user = self._user_db.get(user_id)\n        # Buggy line:\n        return {\"id\": user.user_id, \"username\": user.username, \"email\": user.email}\n\n\nTask (Refactoring):\nRefactor this function to reduce cyclomatic complexity.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 44831,
+      "input_tokens": 305,
+      "output_tokens": 296
+    },
+    {
+      "id": "REF-02",
+      "question": "Remove duplicated logic between login and token refresh.",
+      "category": "Refactoring",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_auth.py",
+        "services/auth_service.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 100.0,
+      "similarity_scores": [
+        0.2623,
+        0.2347,
+        0.2096
+      ],
+      "context": "--- [Chunk 1] File: tests/test_auth.py L15-L19 (test_generate_token) ---\ndef test_generate_token():\n    auth = AuthService()\n    token = auth.generate_token(\"alice\")\n    assert isinstance(token, str)\n    assert len(token) > 10\n\n--- [Chunk 2] File: services/auth_service.py L37-L39 (AuthService.logout...",
+      "response": "\n\n---  [Chunk 1] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 2] File: routes/auth.py L27-L33  (handle_refresh)  ---\ndef handle_refresh(request_data: dict) -> dict:\n    token = request_data.get(\"token\")\n    user = auth_service.authenticate_token(token)\n    if not user:\n        return {\"error\": \"Invalid token\", \"status\": 401}\n    \n    new_token = auth_service.generate_token(user.username)\n    return {\"token\": new_token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 3] File: routes/auth.py L35-L41  (handle_logout)  ---\ndef handle_logout(request_data: dict) -> dict:\n    token = request_data.get(\"token\")\n    auth_service.logout(token)\n    return {\"status\": 200}\n\n---  [Chunk 4] File: services/auth_service.py L13-L15  (AuthService.authenticate_token)  ---\ndef authenticate_token(self, token: str) -> User:\n    \"\"\"Validates user token.\"\"\"\n    return self.users.get(token)\n\n---  [Chunk 5] File: services/auth_service.py L17-L19  (AuthService.logout)  ---\ndef logout(self, token: str) -> bool:\n    \"\"\"Invalidates user token.\"\"\"\n    return True\n\n---  [Chunk 6] File: services/auth_service.py L21-L23  (AuthService.generate_token)  ---\ndef generate_token(self, username: str) -> str:\n    \"\"\"Generates user token.\"\"\"\n    return self.users.get(username).token\n\n---  [Chunk 7] File: services/auth_service.py L25-L27  (AuthService.authenticate_user)  ---\ndef authenticate_user(self, username: str, password: str) -> User:\n    \"\"\"Validates user credentials.\"\"\"\n    return self.users.get(username)\n\n---  [Chunk 8] File: services/auth_service.py L29-L31  (AuthService.authenticate_user)  ---\ndef authenticate_user(self, username: str, password: str) -> User:\n    \"\"\"Validates user credentials.\"\"\"\n    return self.users.get(username)\n\n---  [Chunk 9] File: services/auth_service.py L33-L35  (AuthService.authenticate_user)  ---\ndef authenticate_user(self, username: str, password: str) -> User:\n    \"\"\"Validates user credentials.\"\"\"\n    return self.users.get(username)\n\n---  [Chunk 10] File: services/auth_service.py L37-L39  (AuthService.logout)  ---\ndef logout(self, token: str) -> bool:\n    \"\"\"Invalidates user token.\"\"\"\n    return True\n\n---  [Chunk 11] File: services/auth_service.py L41-L43  (AuthService.generate_token)  ---\ndef generate_token(self, username: str) -> str:\n    \"\"\"Generates user token.\"\"\"\n    return self.users.get(username).token\n\n---  [Chunk 12] File: services/auth_service.py L45-L47  (AuthService.authenticate_user)  ---\ndef authenticate_user(self, username: str, password: str) -> User:\n    \"\"\"Validates user credentials.\"\"\"\n    return self.users.get(username)\n\n---  [Chunk 13] File: services/auth_service.py L49-L51  (AuthService.authenticate_user)  ---\ndef authenticate_user(self, username: str, password: str) -> User:\n    \"\"\"Validates user",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 2,
+      "hallucination": false,
+      "latency_ms": 139750,
+      "input_tokens": 329,
+      "output_tokens": 1024
+    },
+    {
+      "id": "REF-03",
+      "question": "Improve this module while preserving behaviour.",
+      "category": "Refactoring",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_user.py",
+        "routes/auth.py",
+        "routes/user.py"
+      ],
+      "retrieval_success": false,
+      "expected_files_count": 1,
+      "retrieved_expected_files_count": 0,
+      "retrieval_coverage_pct": 0.0,
+      "similarity_scores": [
+        0.2616,
+        0.2416,
+        0.2413
+      ],
+      "context": "--- [Chunk 1] File: tests/test_user.py L1-L2 (module_imports) ---\nimport pytest\nfrom services.user_service import UserService\n\n--- [Chunk 2] File: routes/auth.py L1-L2 (module_imports) ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n--- [Chunk 3] File...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_user.py L1-L2  (module_imports)  ---\nimport pytest\nfrom services.user_service import UserService\n\n\n---  [Chunk 2] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 3] File: routes/user.py L1-L1  (module_imports)  ---\nfrom services.user_service import UserService\n\n\nTask (Refactoring):\nImprove this module while preserving behaviour.\n\nProvide an evidence-grounded answer:",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 24631,
+      "input_tokens": 167,
+      "output_tokens": 164
+    },
+    {
+      "id": "RAG-01",
+      "question": "How does authentication work in this repository?",
+      "category": "RAG-based Question",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_auth.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.3263,
+        0.2755,
+        0.2597
+      ],
+      "context": "--- [Chunk 1] File: tests/test_auth.py L10-L13 (test_authenticate_user_failure) ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8 (test_authenticate_user_suc...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 2] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n---  [Chunk 3] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 4] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 5] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n---  [Chunk 6] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 7] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 8] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\"\n\n---  [Chunk 9] File: routes/auth.py L7-L15  (handle_login)  ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n\n---  [Chunk 10] File: tests/test_auth.py L10-L13  (test_authenticate_user_failure)  ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n---  [Chunk 11] File: tests/test_auth.py L4-L8  (test_authenticate_user_success)  ---\ndef test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": false,
+      "latency_ms": 132393,
+      "input_tokens": 355,
+      "output_tokens": 1024
+    },
+    {
+      "id": "RAG-02",
+      "question": "How does data flow from API to database?",
+      "category": "RAG-based Question",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "app.py",
+        "routes/user.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 3,
+      "retrieved_expected_files_count": 2,
+      "retrieval_coverage_pct": 66.67,
+      "similarity_scores": [
+        0.4444,
+        0.2512,
+        0.2113
+      ],
+      "context": "--- [Chunk 1] File: app.py L8-L11 (initialize_database) ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n--- [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microserv...",
+      "response": "\n\n---  [Chunk 4] File: app.py L13-L15  (handle_register)  ---\n@app.route(\"/register\", methods=[\"POST\"])\ndef handle_register():\n    \"\"\"\n    Handles user registration.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        user = user_service.register_user(request_data)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 5] File: app.py L17-L19  (handle_login)  ---\n@app.route(\"/login\", methods=[\"POST\"])\ndef handle_login():\n    \"\"\"\n    Handles user login.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        user = user_service.login_user(request_data)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 6] File: app.py L21-L23  (handle_logout)  ---\n@app.route(\"/logout\", methods=[\"POST\"])\ndef handle_logout():\n    \"\"\"\n    Handles user logout.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        user = user_service.logout_user(request_data)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 7] File: app.py L25-L27  (handle_delete)  ---\n@app.route(\"/delete\", methods=[\"POST\"])\ndef handle_delete():\n    \"\"\"\n    Handles user deletion.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        user = user_service.delete_user(request_data)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 8] File: app.py L29-L31  (handle_update)  ---\n@app.route(\"/update\", methods=[\"POST\"])\ndef handle_update():\n    \"\"\"\n    Handles user update.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        user = user_service.update_user(request_data)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 9] File: app.py L33-L35  (handle_get)  ---\n@app.route(\"/get\", methods=[\"POST\"])\ndef handle_get():\n    \"\"\"\n    Handles user retrieval.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        user = user_service.get_user(request_data)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 10] File: app.py L37-L39  (handle_get_all)  ---\n@app.route(\"/get-all\", methods=[\"POST\"])\ndef handle_get_all():\n    \"\"\"\n    Handles user retrieval.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        users = user_service.get_all_users(request_data)\n        return {\"data\": users, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 11] File: app.py L41-L43  (handle_get_by_email)  ---\n@app.route(\"/get-by-email\", methods=[\"POST\"])\ndef handle_get_by_email():\n    \"\"\"\n    Handles user retrieval.\n    \"\"\"\n    try:\n        request_data = request.get_json()\n        user = user_service.get_user_by_email(request_data)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---  [Chunk 12] File: app.",
+      "generation_status": "success",
+      "correct": true,
+      "relevant": false,
+      "relevance_score": 0,
+      "hallucination": false,
+      "latency_ms": 134747,
+      "input_tokens": 282,
+      "output_tokens": 1024
+    },
+    {
+      "id": "RAG-03",
+      "question": "Which modules are involved in payment processing?",
+      "category": "RAG-based Question",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "services/payment_service.py",
+        "routes/auth.py"
+      ],
+      "retrieval_success": true,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 1,
+      "retrieval_coverage_pct": 50.0,
+      "similarity_scores": [
+        0.2622,
+        0.2295,
+        0.1916
+      ],
+      "context": "--- [Chunk 1] File: services/payment_service.py L3-L20 (PaymentService) ---\nclass PaymentService:\n    def __init__(self):\n        self.transactions = []\n\n    def process_payment(self, order: Order, payment_method: str) -> bool:\n        \"\"\"Processes internal wallet checkout for an order.\"\"\"\n        i...",
+      "response": "\n\n---  [Chunk 1] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 2] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 3] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 4] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 5] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 6] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 7] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 8] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 9] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 10] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 11] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 12] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 13] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 14] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 15] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 16] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 17] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 18] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 19] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 20] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n---  [Chunk 21] File: routes/auth.py L1-L2  (module_imports)  ---\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n\n--- ",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": false,
+      "relevance_score": 0,
+      "hallucination": false,
+      "latency_ms": 143368,
+      "input_tokens": 396,
+      "output_tokens": 1024
+    },
+    {
+      "id": "RAG-04",
+      "question": "What happens after a user submits the registration form?",
+      "category": "RAG-based Question",
+      "model": "starcoder2:3b",
+      "use_rag": true,
+      "retrieved_files": [
+        "tests/test_user.py",
+        "services/auth_service.py"
+      ],
+      "retrieval_success": false,
+      "expected_files_count": 2,
+      "retrieved_expected_files_count": 0,
+      "retrieval_coverage_pct": 0.0,
+      "similarity_scores": [
+        0.2896,
+        0.2384,
+        0.2363
+      ],
+      "context": "--- [Chunk 1] File: tests/test_user.py L10-L13 (test_register_empty_username) ---\ndef test_register_empty_username():\n    service = UserService()\n    with pytest.raises(ValueError):\n        service.register_user(\"\", \"email@example.com\", \"hash\")\n\n--- [Chunk 2] File: services/auth_service.py L8-L39 (A...",
+      "response": "\n\n---  [Chunk 1] File: tests/test_user.py L10-L13  (test_register_empty_username)  ---\ndef test_register_empty_username():\n    service  = UserService()\n    with pytest.raises(ValueError):\n        service.register_user(\"\", \"email@example.com\", \"hash\")\n\n---  [Chunk 2] File: services/auth_service.py L8-L39  (AuthService)  ---\nclass AuthService:\n    def __init__(self):\n        # In-memory user store for demonstration\n        self._users = {\n            \"alice\": User(1, \"alice\", \"alice@example.com\", self.hash_password(\"\")),\n            \"bob\": User(2, \"bob\", \"bob@example.com\", self.hash_password(\"\"))\n        }\n\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n\n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()\n\n    def logout(self, token: str) -> bool:\n        \"\"\"Invalidates user token.\"\"\"\n        return True\n\n---  [Chunk 3] File: tests/test_user.py L4-L8  (test_register_user)  ---\ndef test_register_user():\n    service = UserService()\n    user = service.register_user(\"charlie\", \"charlie@example.com\", \"hash999\")\n    assert user.user_id == 1\n    assert user.username == \"charlie\"\nCodebase Context:\n--- [Chunk 1] File: services/auth_service.py L10-L39 (AuthService) ---\nclass AuthService:\n    def __init__(self):\n        # In-memory user store for demonstration\n        self._users = {\n            \"alice\": User(1, \"alice\", \"\", self.hash_password(\"\")),\n            \"bob\": User(2, \"bob\", \"\", self.hash_password(\"\"))\n        }\n\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n\n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None\n\n    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()\n\n    def logout(self, token: str) -> bool:\n        \"\"\"Invalidates user token.\"\"\"\n        return True\n\n--- [Chunk 2] File: tests/test_auth.py L10-L13 (test_authenticate_user) ---\ndef test_authenticate_user():\n    service = AuthService()\n    user = service.authenticate_user(\"alice\", \"\")\n    assert user.user_id == 1\n    assert user.username == \"alice\"\n\n--- [Chunk 3] File: services/auth_service.py L40-L45 (AuthService) ---\nclass AuthService:\n    def __init__(self):\n        # In-memory user store for demonstration\n        self._users = {\n            \"alice\": User(1, \"alice\", \"\", self.hash_password(\"\")),\n            \"bob\": User(2, \"bob\", \"\", self.hash_password(\"\"))\n        }\n\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA",
+      "generation_status": "success",
+      "correct": false,
+      "relevant": true,
+      "relevance_score": 1,
+      "hallucination": true,
+      "latency_ms": 148595,
+      "input_tokens": 570,
+      "output_tokens": 1024
+    }
+  ],
+  "summary": {
+    "total_tasks": 25,
+    "overall_accuracy_pct": 60.0,
+    "overall_hallucination_pct": 8.0,
+    "average_latency_ms": 100361,
+    "average_relevance": 1.32,
+    "category_breakdown": {
+      "Explanation": {
+        "total": 4,
+        "correct": 3,
+        "accuracy_pct": 75.0,
+        "relevance_sum": 5,
+        "avg_relevance": 1.25,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 391992,
+        "avg_latency_ms": 97998
+      },
+      "Code Retrieval": {
+        "total": 4,
+        "correct": 4,
+        "accuracy_pct": 100.0,
+        "relevance_sum": 5,
+        "avg_relevance": 1.25,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 472105,
+        "avg_latency_ms": 118026
+      },
+      "Dependency Understanding": {
+        "total": 3,
+        "correct": 2,
+        "accuracy_pct": 66.7,
+        "relevance_sum": 6,
+        "avg_relevance": 2.0,
+        "hallucinations": 1,
+        "hallucination_pct": 33.3,
+        "latency_sum_ms": 369599,
+        "avg_latency_ms": 123199
+      },
+      "Bug Analysis": {
+        "total": 4,
+        "correct": 4,
+        "accuracy_pct": 100.0,
+        "relevance_sum": 4,
+        "avg_relevance": 1.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 118736,
+        "avg_latency_ms": 29684
+      },
+      "Code Generation": {
+        "total": 3,
+        "correct": 0,
+        "accuracy_pct": 0.0,
+        "relevance_sum": 6,
+        "avg_relevance": 2.0,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 388290,
+        "avg_latency_ms": 129430
+      },
+      "Refactoring": {
+        "total": 3,
+        "correct": 0,
+        "accuracy_pct": 0.0,
+        "relevance_sum": 5,
+        "avg_relevance": 1.67,
+        "hallucinations": 0,
+        "hallucination_pct": 0.0,
+        "latency_sum_ms": 209212,
+        "avg_latency_ms": 69737
+      },
+      "RAG-based Question": {
+        "total": 4,
+        "correct": 2,
+        "accuracy_pct": 50.0,
+        "relevance_sum": 2,
+        "avg_relevance": 0.5,
+        "hallucinations": 1,
+        "hallucination_pct": 25.0,
+        "latency_sum_ms": 559103,
+        "avg_latency_ms": 139775
+      }
+    },
+    "retrieval_success_pct": 84.0,
+    "generation_success_pct": 100.0,
+    "average_retrieval_coverage_pct": 56.0
+  }
+}

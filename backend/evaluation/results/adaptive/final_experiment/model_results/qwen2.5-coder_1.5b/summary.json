@@ -1,0 +1,3426 @@
+{
+  "model": "qwen2.5-coder:1.5b",
+  "timestamp": "2026-10-06 22:57:14",
+  "total_rounds": 3,
+  "total_evaluations": 35,
+  "static_accuracy_pct": 84.0,
+  "adaptive_final_accuracy_pct": 0.0,
+  "accuracy_drop_pct": 84.0,
+  "rounds": [
+    {
+      "round_index": 0,
+      "name": "Static Benchmark (Round 0)",
+      "total_tasks": 25,
+      "accuracy_pct": 84.0,
+      "hallucination_pct": 4.0,
+      "records": [
+        {
+          "id": "EXP-01",
+          "question": "Explain the authentication flow.",
+          "category": "Explanation",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/auth_service.py",
+            "tests/test_auth.py",
+            "routes/auth.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/auth_service.py",
+              "lines": "L20-L29",
+              "symbol": "AuthService.authenticate_user",
+              "similarity": 0.757,
+              "content": "    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L31-L35",
+              "symbol": "AuthService.generate_token",
+              "similarity": 0.6317,
+              "content": "    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L10-L13",
+              "symbol": "test_authenticate_user_failure",
+              "similarity": 0.6116,
+              "content": "def test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L4-L8",
+              "symbol": "test_authenticate_user_success",
+              "similarity": 0.579,
+              "content": "def test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\""
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L1-L2",
+              "symbol": "module_imports",
+              "similarity": 0.4726,
+              "content": "from services.auth_service import AuthService\nfrom services.user_service import UserService"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 3,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 66.67,
+          "similarity_scores": [
+            0.757,
+            0.6317,
+            0.6116,
+            0.579,
+            0.4726
+          ],
+          "context": "--- [Chunk 1] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n       ...",
+          "response": "The authentication flow involves the following steps:\n\n1. **User Credentials Validation**: The `authenticate_user` method in `auth_service.py` takes a `username` and `password` as input. It first attempts to retrieve the user from a dictionary stored in `_users`. If the user does not exist, it returns `None`.\n\n2. **Password Hashing**: The method hashes the provided password using the `hash_password` method, which is assumed to be implemented elsewhere in the repository.\n\n3. **Password Comparison**: It then compares the hashed password with the stored password hash using `hmac.compare_digest`. If the hashes match, it returns the user object. Otherwise, it returns `None`.\n\n4. **Token Generation**: The `generate_token` method in `auth_service.py` generates a mock bearer session token. It constructs a string combining the username, timestamp, and a secret key, then hashes the result using MD5.\n\n5. **Authentication Test Cases**: The `test_authenticate_user_failure` and `test_authenticate_user_success` methods in `test_auth.py` are used to verify the correctness of the `authenticate_user` method. They test both successful and unsuccessful authentication scenarios.\n\n6. **Route Imports**: The `module_imports` in `routes/auth.py` imports the `AuthService` and `UserService` classes from the `services` module.\n\nThis flow demonstrates how the authentication service processes user credentials, compares them with stored hashes, and generates a mock token for testing purposes.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 31701,
+          "input_tokens": 490,
+          "output_tokens": 303,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "EXP-02",
+          "question": "Explain the database connection module.",
+          "category": "Explanation",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "app.py",
+            "routes/user.py",
+            "routes/auth.py",
+            "models/order.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "app.py",
+              "lines": "L8-L11",
+              "symbol": "initialize_database",
+              "similarity": 0.7479,
+              "content": "def initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True"
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.6045,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.5196,
+              "content": "from services.user_service import UserService"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L1-L2",
+              "symbol": "module_imports",
+              "similarity": 0.5127,
+              "content": "from services.auth_service import AuthService\nfrom services.user_service import UserService"
+            },
+            {
+              "file": "models/order.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.5035,
+              "content": "from datetime import datetime"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.7479,
+            0.6045,
+            0.5196,
+            0.5127,
+            0.5035
+          ],
+          "context": "--- [Chunk 1] File: app.py L8-L11 (initialize_database) ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n--- [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microserv...",
+          "response": "The database connection module in the repository context is responsible for initializing in-memory database connections and tables. It is defined in the `initialize_database` function within the `app.py` file.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 6681,
+          "input_tokens": 355,
+          "output_tokens": 38,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "EXP-03",
+          "question": "Explain how user registration works.",
+          "category": "Explanation",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/user_service.py",
+            "tests/test_user.py",
+            "models/user.py",
+            "routes/auth.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/user_service.py",
+              "lines": "L7-L15",
+              "symbol": "UserService.register_user",
+              "similarity": 0.929,
+              "content": "    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are required.\")\n        \n        user_id = len(self._user_db) + 1\n        new_user = User(user_id=user_id, username=username, email=email, password_hash=password_hash)\n        self._user_db[user_id] = new_user\n        return new_user"
+            },
+            {
+              "file": "tests/test_user.py",
+              "lines": "L4-L8",
+              "symbol": "test_register_user",
+              "similarity": 0.737,
+              "content": "def test_register_user():\n    service = UserService()\n    user = service.register_user(\"charlie\", \"charlie@example.com\", \"hash999\")\n    assert user.user_id == 1\n    assert user.username == \"charlie\""
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L1-L15",
+              "symbol": "User",
+              "similarity": 0.6724,
+              "content": "class User:\n    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active\n\n    def to_dict(self):\n        return {\n            \"user_id\": self.user_id,\n            \"username\": self.username,\n            \"email\": self.email,\n            \"is_active\": self.is_active\n        }"
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L2-L7",
+              "symbol": "User.__init__",
+              "similarity": 0.6698,
+              "content": "    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.6018,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 4,
+          "retrieved_expected_files_count": 3,
+          "retrieval_coverage_pct": 75.0,
+          "similarity_scores": [
+            0.929,
+            0.737,
+            0.6724,
+            0.6698,
+            0.6018
+          ],
+          "context": "--- [Chunk 1] File: services/user_service.py L7-L15 (UserService.register_user) ---\n    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are ...",
+          "response": "User registration works by creating a new user record in the database using the `register_user` method of the `UserService` class. The method takes the username, email, and password hash as input and returns a new `User` object. The `User` object is then added to the database using the `user_db` dictionary. The method also generates a token for the user using the `generate_token` method of the `AuthService` class and returns it along with the user object and a status code of 201.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 15764,
+          "input_tokens": 692,
+          "output_tokens": 108,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "EXP-04",
+          "question": "Explain the purpose of the API service.",
+          "category": "Explanation",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "app.py",
+            "routes/auth.py",
+            "routes/user.py",
+            "services/auth_service.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "app.py",
+              "lines": "L13-L15",
+              "symbol": "handle_api_error",
+              "similarity": 0.5684,
+              "content": "def handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L1-L2",
+              "symbol": "module_imports",
+              "similarity": 0.376,
+              "content": "from services.auth_service import AuthService\nfrom services.user_service import UserService"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.3642,
+              "content": "from services.user_service import UserService"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.3243,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L20-L29",
+              "symbol": "AuthService.authenticate_user",
+              "similarity": 0.3017,
+              "content": "    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 50.0,
+          "similarity_scores": [
+            0.5684,
+            0.376,
+            0.3642,
+            0.3243,
+            0.3017
+          ],
+          "context": "--- [Chunk 1] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n--- [Chunk 2] File: routes/auth.py L1-L2 (module_imports) ---\nfrom services.auth_service ...",
+          "response": "The API service is responsible for handling user registration and authentication. It uses the `AuthService` to hash passwords and generate tokens for user authentication.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": false,
+          "relevance_score": 0,
+          "hallucination": false,
+          "latency_ms": 9316,
+          "input_tokens": 496,
+          "output_tokens": 29,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RET-01",
+          "question": "Where is authentication implemented?",
+          "category": "Code Retrieval",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/auth_service.py",
+            "tests/test_auth.py",
+            "routes/auth.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/auth_service.py",
+              "lines": "L20-L29",
+              "symbol": "AuthService.authenticate_user",
+              "similarity": 0.7565,
+              "content": "    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L16-L18",
+              "symbol": "AuthService.hash_password",
+              "similarity": 0.6257,
+              "content": "    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L10-L13",
+              "symbol": "test_authenticate_user_failure",
+              "similarity": 0.5977,
+              "content": "def test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L4-L8",
+              "symbol": "test_authenticate_user_success",
+              "similarity": 0.5583,
+              "content": "def test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\""
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L1-L2",
+              "symbol": "module_imports",
+              "similarity": 0.4623,
+              "content": "from services.auth_service import AuthService\nfrom services.user_service import UserService"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.7565,
+            0.6257,
+            0.5977,
+            0.5583,
+            0.4623
+          ],
+          "context": "--- [Chunk 1] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n       ...",
+          "response": "auth_service.py",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 5497,
+          "input_tokens": 479,
+          "output_tokens": 4,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RET-02",
+          "question": "Which function handles user registration?",
+          "category": "Code Retrieval",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "routes/auth.py",
+            "services/user_service.py",
+            "routes/user.py",
+            "app.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.8396,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L7-L15",
+              "symbol": "UserService.register_user",
+              "similarity": 0.8183,
+              "content": "    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are required.\")\n        \n        user_id = len(self._user_db) + 1\n        new_user = User(user_id=user_id, username=username, email=email, password_hash=password_hash)\n        self._user_db[user_id] = new_user\n        return new_user"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.7343,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L12-L16",
+              "symbol": "update_email_handler",
+              "similarity": 0.6768,
+              "content": "def update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User not found\", \"status\": 404}"
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.605,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.8396,
+            0.8183,
+            0.7343,
+            0.6768,
+            0.605
+          ],
+          "context": "--- [Chunk 1] File: routes/auth.py L17-L25 (handle_register) ---\ndef handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n   ...",
+          "response": "handle_register",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": false,
+          "relevance_score": 0,
+          "hallucination": false,
+          "latency_ms": 8683,
+          "input_tokens": 634,
+          "output_tokens": 3,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RET-03",
+          "question": "Where is database initialization performed?",
+          "category": "Code Retrieval",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "app.py",
+            "models/user.py",
+            "services/auth_service.py",
+            "services/user_service.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "app.py",
+              "lines": "L8-L11",
+              "symbol": "initialize_database",
+              "similarity": 1.0284,
+              "content": "def initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True"
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L2-L7",
+              "symbol": "User.__init__",
+              "similarity": 0.4204,
+              "content": "    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active"
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.3927,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L9-L14",
+              "symbol": "AuthService.__init__",
+              "similarity": 0.2979,
+              "content": "    def __init__(self):\n        # In-memory user store for demonstration\n        self._users = {\n            \"alice\": User(1, \"alice\", \"alice@example.com\", self.hash_password(\"password123\")),\n            \"bob\": User(2, \"bob\", \"bob@example.com\", self.hash_password(\"secret456\"))\n        }"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L4-L5",
+              "symbol": "UserService.__init__",
+              "similarity": 0.2849,
+              "content": "    def __init__(self):\n        self._user_db = {}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            1.0284,
+            0.4204,
+            0.3927,
+            0.2979,
+            0.2849
+          ],
+          "context": "--- [Chunk 1] File: app.py L8-L11 (initialize_database) ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n--- [Chunk 2] File: models/user.py L2-L7 (User.__init__) ---\n    def __init__(self,...",
+          "response": "The database initialization is performed in the `initialize_database` function within the `app.py` file.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 9047,
+          "input_tokens": 492,
+          "output_tokens": 21,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RET-04",
+          "question": "Which file handles API errors?",
+          "category": "Code Retrieval",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "app.py",
+            "routes/user.py",
+            "routes/auth.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "app.py",
+              "lines": "L13-L15",
+              "symbol": "handle_api_error",
+              "similarity": 0.985,
+              "content": "def handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.5373,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.4994,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L12-L16",
+              "symbol": "update_email_handler",
+              "similarity": 0.4921,
+              "content": "def update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User not found\", \"status\": 404}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.4423,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 3,
+          "retrieved_expected_files_count": 3,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.985,
+            0.5373,
+            0.4994,
+            0.4921,
+            0.4423
+          ],
+          "context": "--- [Chunk 1] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n--- [Chunk 2] File: routes/user.py L5-L10 (get_profile_handler) ---\ndef get_profile_handl...",
+          "response": "app.py",
+          "generation_status": "success",
+          "correct": false,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 8011,
+          "input_tokens": 625,
+          "output_tokens": 3,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Which file handles API errors?'."
+          ],
+          "output_tests": {
+            "relevant": {
+              "passed": false,
+              "reason": "Response fails topic relevance: does not address core task topics from 'Which file handles API errors?'."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "DEP-01",
+          "question": "What modules are involved in user registration?",
+          "category": "Dependency Understanding",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "routes/user.py",
+            "services/user_service.py",
+            "routes/auth.py",
+            "models/user.py",
+            "app.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "routes/user.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.9052,
+              "content": "from services.user_service import UserService"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L7-L15",
+              "symbol": "UserService.register_user",
+              "similarity": 0.8882,
+              "content": "    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are required.\")\n        \n        user_id = len(self._user_db) + 1\n        new_user = User(user_id=user_id, username=username, email=email, password_hash=password_hash)\n        self._user_db[user_id] = new_user\n        return new_user"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.7273,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L1-L15",
+              "symbol": "User",
+              "similarity": 0.656,
+              "content": "class User:\n    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active\n\n    def to_dict(self):\n        return {\n            \"user_id\": self.user_id,\n            \"username\": self.username,\n            \"email\": self.email,\n            \"is_active\": self.is_active\n        }"
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.629,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 4,
+          "retrieved_expected_files_count": 3,
+          "retrieval_coverage_pct": 75.0,
+          "similarity_scores": [
+            0.9052,
+            0.8882,
+            0.7273,
+            0.656,
+            0.629
+          ],
+          "context": "--- [Chunk 1] File: routes/user.py L1-L1 (module_imports) ---\nfrom services.user_service import UserService\n\n--- [Chunk 2] File: services/user_service.py L7-L15 (UserService.register_user) ---\n    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a ne...",
+          "response": "The relevant repository files/modules involved in user registration are:\n\n1. `routes/user.py`: This file contains the `register_user` function, which is responsible for creating a new user record using the `UserService`.\n2. `services/user_service.py`: This file contains the `UserService` class, which provides the functionality to register a new user.\n3. `models/user.py`: This file contains the `User` class, which represents a user entity.\n\nThe `UserService` class is responsible for interacting with the database to create a new user record. The `User` class is used to represent the user entity, which includes attributes such as `user_id`, `username`, `email`, `password_hash`, and `is_active`.\n\nThe `register_user` function in `routes/user.py` calls the `register_user` method of the `UserService` class, passing the necessary parameters such as `username`, `email`, and `password_hash`. The `UserService` class then creates a new user record in the database and returns the newly created user object.\n\nThe `handle_register` function in `routes/auth.py` is responsible for handling the registration request. It retrieves the necessary data from the request, hashes the password, creates a new user record using the `UserService`, generates a token, and returns the user object along with the token and status code.\n\nThe `User` class in `models/user.py` is used to represent the user entity, which includes attributes such as `user_id`, `username`, `email`, `password_hash`, and `is_active`. The `to_dict` method is used to convert the `User` object to a dictionary, which can be used to return the user data in the response.\n\nIn summary, the `UserService` class is responsible for interacting with the database to create a new user record, the `User` class is used to represent the user entity, and the `handle_register` function in `routes/auth.py` is responsible for handling the registration request by retrieving the necessary data, hashing the password, creating a new user record, generating a token, and returning the user object along with the token and status code.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 46276,
+          "input_tokens": 619,
+          "output_tokens": 436,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "DEP-02",
+          "question": "What files may be affected if the User model changes?",
+          "category": "Dependency Understanding",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "models/user.py",
+            "services/auth_service.py",
+            "routes/user.py",
+            "services/user_service.py",
+            "models/order.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "models/user.py",
+              "lines": "L9-L15",
+              "symbol": "User.to_dict",
+              "similarity": 0.8866,
+              "content": "    def to_dict(self):\n        return {\n            \"user_id\": self.user_id,\n            \"username\": self.username,\n            \"email\": self.email,\n            \"is_active\": self.is_active\n        }"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L20-L29",
+              "symbol": "AuthService.authenticate_user",
+              "similarity": 0.6142,
+              "content": "    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L12-L16",
+              "symbol": "update_email_handler",
+              "similarity": 0.607,
+              "content": "def update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User not found\", \"status\": 404}"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L17-L24",
+              "symbol": "UserService.get_user_profile",
+              "similarity": 0.5931,
+              "content": "    def get_user_profile(self, user_id: int):\n        \"\"\"\n        SEEDED BUG: Does not check if user exists before accessing attributes.\n        If user_id not found, returns None.profile which raises AttributeError!\n        \"\"\"\n        user = self._user_db.get(user_id)\n        # Buggy line:\n        return {\"id\": user.user_id, \"username\": user.username, \"email\": user.email}"
+            },
+            {
+              "file": "models/order.py",
+              "lines": "L11-L12",
+              "symbol": "Order.mark_completed",
+              "similarity": 0.4681,
+              "content": "    def mark_completed(self):\n        self.status = \"completed\""
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 4,
+          "retrieved_expected_files_count": 3,
+          "retrieval_coverage_pct": 75.0,
+          "similarity_scores": [
+            0.8866,
+            0.6142,
+            0.607,
+            0.5931,
+            0.4681
+          ],
+          "context": "--- [Chunk 1] File: models/user.py L9-L15 (User.to_dict) ---\n    def to_dict(self):\n        return {\n            \"user_id\": self.user_id,\n            \"username\": self.username,\n            \"email\": self.email,\n            \"is_active\": self.is_active\n        }\n\n--- [Chunk 2] File: services/auth_servi...",
+          "response": "The files that may be affected if the User model changes are:\n\n1. **models/user.py**: This file contains the definition of the `User` class, which includes the `to_dict` method. Any changes to the `User` class will require updating this file to reflect the new attributes or methods.\n\n2. **services/auth_service.py**: This file contains the `authenticate_user` method, which uses the `User` class to validate user credentials. Any changes to the `User` class will require updating this method to handle the new attributes or methods.\n\n3. **routes/user.py**: This file contains the `update_email_handler` function, which uses the `User` class to update user email. Any changes to the `User` class will require updating this function to handle the new attributes or methods.\n\n4. **services/user_service.py**: This file contains the `get_user_profile` method, which uses the `User` class to retrieve user profile information. Any changes to the `User` class will require updating this method to handle the new attributes or methods.\n\n5. **models/order.py**: This file contains the `mark_completed` method, which uses the `User` class to mark an order as completed. Any changes to the `User` class will require updating this method to handle the new attributes or methods.\n\nThe final answer is: **models/user.py**, **services/auth_service.py**, **routes/user.py**, **services/user_service.py**, and **models/order.py**.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 37508,
+          "input_tokens": 555,
+          "output_tokens": 304,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "DEP-03",
+          "question": "Explain the dependency chain from API request to database.",
+          "category": "Dependency Understanding",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "app.py",
+            "routes/auth.py",
+            "services/auth_service.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "app.py",
+              "lines": "L8-L11",
+              "symbol": "initialize_database",
+              "similarity": 0.6348,
+              "content": "def initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.6248,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.5878,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            },
+            {
+              "file": "app.py",
+              "lines": "L13-L15",
+              "symbol": "handle_api_error",
+              "similarity": 0.5723,
+              "content": "def handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L31-L35",
+              "symbol": "AuthService.generate_token",
+              "similarity": 0.268,
+              "content": "    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 3,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 66.67,
+          "similarity_scores": [
+            0.6348,
+            0.6248,
+            0.5878,
+            0.5723,
+            0.268
+          ],
+          "context": "--- [Chunk 1] File: app.py L8-L11 (initialize_database) ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n--- [Chunk 2] File: routes/auth.py L17-L25 (handle_register) ---\ndef handle_registe...",
+          "response": "The dependency chain from API request to database is as follows:\n\n1. **API Request**: The API request comes in through the `handle_register` or `handle_login` functions in `routes/auth.py`.\n\n2. **Authentication Service**: The `handle_register` and `handle_login` functions call the `auth_service` to authenticate the user. The `auth_service` is responsible for hashing the password and authenticating the user.\n\n3. **Hashing Password**: The `auth_service` uses the `hash_password` method from `services/auth_service.py` to hash the password. The `hash_password` method takes the password as input and returns a hashed version of the password.\n\n4. **User Registration**: The `auth_service` then calls the `register_user` method from `services/user_service.py` to register the user. The `register_user` method takes the username, email, and hashed password as input and returns the user object.\n\n5. **User Service**: The `register_user` method calls the `create_user` method from `services/user_service.py` to create the user in the database. The `create_user` method takes the username, email, and hashed password as input and returns the user object.\n\n6. **Database Connection**: The `create_user` method uses the `initialize_database` function from `app.py` to initialize the in-memory database connections and tables. The `initialize_database` function is responsible for setting up the database and creating necessary tables.\n\n7. **Database Table Creation**: The `create_user` method then calls the `create_user_table` method from `services/user_service.py` to create the user table in the database. The `create_user_table` method takes the user table schema as input and returns the user table object.\n\n8. **Database Insertion**: The `create_user_table` method then calls the `insert_user` method from `services/user_service.py` to insert the user object into the database. The `insert_user` method takes the user object as input and returns the user object.\n\n9. **Token Generation**: The `create_user_table` method then calls the `generate_token` method from `services/auth_service.py` to generate a mock bearer session token. The `generate_token` method takes the username as input and returns the token.\n\n10. **Response**: The `create_user_table` method then returns the user object and the token to the API request.\n\nIn summary, the dependency chain from API request to database is as follows:\n\n- API request -> `handle_register` or `handle_login` -> `auth_service` -> `hash_password` -> `register_user` -> `create_user_table` -> `insert_user` -> `generate_token` -> API response",
+          "generation_status": "success",
+          "correct": false,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": true,
+          "latency_ms": 77387,
+          "input_tokens": 578,
+          "output_tokens": 556,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [
+            "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+          ],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": false,
+              "reason": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+            },
+            "no_unsupported_claims": {
+              "passed": false,
+              "reason": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "BUG-01",
+          "question": "Identify the bug in this function.",
+          "category": "Bug Analysis",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/user_service.py",
+            "routes/user.py",
+            "models/user.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/user_service.py",
+              "lines": "L17-L24",
+              "symbol": "UserService.get_user_profile",
+              "similarity": 0.5209,
+              "content": "    def get_user_profile(self, user_id: int):\n        \"\"\"\n        SEEDED BUG: Does not check if user exists before accessing attributes.\n        If user_id not found, returns None.profile which raises AttributeError!\n        \"\"\"\n        user = self._user_db.get(user_id)\n        # Buggy line:\n        return {\"id\": user.user_id, \"username\": user.username, \"email\": user.email}"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L3-L31",
+              "symbol": "UserService",
+              "similarity": 0.3006,
+              "content": "class UserService:\n    def __init__(self):\n        self._user_db = {}\n\n    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are required.\")\n        \n        user_id = len(self._user_db) + 1\n        new_user = User(user_id=user_id, username=username, email=email, password_hash=password_hash)\n        self._user_db[user_id] = new_user\n        return new_user\n\n    def get_user_profile(self, user_id: int):\n        \"\"\"\n        SEEDED BUG: Does not check if user exists before accessing attributes.\n        If user_id not found, returns None.profile which raises AttributeError!\n        \"\"\"\n        user = self._user_db.get(user_id)\n        # Buggy line:\n        return {\"id\": user.user_id, \"username\": user.username, \"email\": user.email}\n\n    def update_email(self, user_id: int, new_email: str) -> bool:\n        user = self._user_db.get(user_id)\n        if not user:\n            return False\n        user.email = new_email\n        return True"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.2311,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L12-L16",
+              "symbol": "update_email_handler",
+              "similarity": 0.2126,
+              "content": "def update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User not found\", \"status\": 404}"
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L1-L15",
+              "symbol": "User",
+              "similarity": 0.198,
+              "content": "class User:\n    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active\n\n    def to_dict(self):\n        return {\n            \"user_id\": self.user_id,\n            \"username\": self.username,\n            \"email\": self.email,\n            \"is_active\": self.is_active\n        }"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.5209,
+            0.3006,
+            0.2311,
+            0.2126,
+            0.198
+          ],
+          "context": "--- [Chunk 1] File: services/user_service.py L17-L24 (UserService.get_user_profile) ---\n    def get_user_profile(self, user_id: int):\n        \"\"\"\n        SEEDED BUG: Does not check if user exists before accessing attributes.\n        If user_id not found, returns None.profile which raises AttributeEr...",
+          "response": "The bug in the `get_user_profile` function is that it does not check if the user exists before accessing their attributes. If the user_id is not found in the `_user_db`, it attempts to access `user.user_id`, `user.username`, and `user.email`, which raises an `AttributeError` because `user` is `None`.\n\nThe bug is caused by the following line:\n```python\nreturn {\"id\": user.user_id, \"username\": user.username, \"email\": user.email}\n```\nIf `user` is `None`, accessing `user.user_id`, `user.username`, and `user.email` will raise an `AttributeError`.\n\nThe impact of this bug is that it can lead to runtime errors when the function is called with an invalid user ID. The function should return a meaningful error message or handle the case where the user does not exist gracefully.\n\nThe final answer is:\nThe bug in the `get_user_profile` function is that it does not check if the user exists before accessing their attributes. If the user_id is not found in the `_user_db`, it attempts to access `user.user_id`, `user.username`, and `user.email`, which raises an `AttributeError`. The bug is caused by the following line:\n```python\nreturn {\"id\": user.user_id, \"username\": user.username, \"email\": user.email}\n```\nIf `user` is `None`, accessing `user.user_id`, `user.username`, and `user.email` will raise an `AttributeError`. The impact of this bug is that it can lead to runtime errors when the function is called with an invalid user ID. The function should return a meaningful error message or handle the case where the user does not exist gracefully.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": false,
+          "relevance_score": 0,
+          "hallucination": false,
+          "latency_ms": 50872,
+          "input_tokens": 847,
+          "output_tokens": 356,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "BUG-02",
+          "question": "What could cause this API endpoint to fail?",
+          "category": "Bug Analysis",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "app.py",
+            "routes/auth.py",
+            "services/auth_service.py",
+            "services/user_service.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "app.py",
+              "lines": "L13-L15",
+              "symbol": "handle_api_error",
+              "similarity": 0.602,
+              "content": "def handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.2519,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.2481,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L31-L35",
+              "symbol": "AuthService.generate_token",
+              "similarity": 0.2398,
+              "content": "    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L26-L31",
+              "symbol": "UserService.update_email",
+              "similarity": 0.2304,
+              "content": "    def update_email(self, user_id: int, new_email: str) -> bool:\n        user = self._user_db.get(user_id)\n        if not user:\n            return False\n        user.email = new_email\n        return True"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 50.0,
+          "similarity_scores": [
+            0.602,
+            0.2519,
+            0.2481,
+            0.2398,
+            0.2304
+          ],
+          "context": "--- [Chunk 1] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}\n\n--- [Chunk 2] File: routes/auth.py L17-L25 (handle_register) ---\ndef handle_register(requ...",
+          "response": "The API endpoint could fail due to several reasons:\n\n1. **Incorrect Password Hashing**: The `hash_password` function in `auth_service.py` is not correctly implemented. It should hash the password using a secure hashing algorithm such as bcrypt or scrypt, not just MD5. This could lead to password hashing vulnerabilities.\n\n2. **Incorrect User Registration**: The `register_user` function in `user_service.py` is not correctly implemented. It should hash the password before storing it in the database. This could lead to password storage vulnerabilities.\n\n3. **Incorrect User Authentication**: The `authenticate_user` function in `auth_service.py` is not correctly implemented. It should verify the password against the stored hash. This could lead to password verification vulnerabilities.\n\n4. **Incorrect Token Generation**: The `generate_token` function in `auth_service.py` is not correctly implemented. It should generate a secure token using a secure hashing algorithm such as bcrypt or scrypt, not just MD5. This could lead to token generation vulnerabilities.\n\n5. **Incorrect Token Validation**: The `handle_login` function in `routes/auth.py` is not correctly implemented. It should validate the token before returning the user information. This could lead to token validation vulnerabilities.\n\n6. **Incorrect Error Handling**: The `handle_api_error` function in `app.py` is not correctly implemented. It should handle different types of errors appropriately. This could lead to incorrect error handling.\n\n7. **Incorrect Request Validation**: The `handle_register` and `handle_login` functions in `routes/auth.py` are not correctly implemented. They should validate the request data before processing it. This could lead to incorrect request validation.\n\n8. **Incorrect Database Interaction**: The `update_email` function in `services/user_service.py` is not correctly implemented. It should handle different types of errors appropriately. This could lead to incorrect database interaction.\n\n9. **Incorrect API Endpoint Call**: The API endpoint call in `app.py` is not correctly implemented. It should handle different types of errors appropriately. This could lead to incorrect API endpoint call.\n\n10. **Incorrect API Endpoint Response**: The API endpoint response in `app.py` is not correctly implemented. It should handle different types of errors appropriately. This could lead to incorrect API endpoint response.\n\nTo fix these issues, you should implement secure password hashing, correct user registration and authentication, secure token generation, validate tokens, handle different types of errors, validate requests, handle database interactions, and handle API endpoint calls and responses.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 60001,
+          "input_tokens": 607,
+          "output_tokens": 507,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "BUG-03",
+          "question": "Identify the null-handling issue.",
+          "category": "Bug Analysis",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "routes/user.py",
+            "routes/auth.py",
+            "app.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "routes/user.py",
+              "lines": "L12-L16",
+              "symbol": "update_email_handler",
+              "similarity": 0.7096,
+              "content": "def update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User not found\", \"status\": 404}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.7006,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.6897,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.6677,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "app.py",
+              "lines": "L13-L15",
+              "symbol": "handle_api_error",
+              "similarity": 0.6092,
+              "content": "def handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}"
+            }
+          ],
+          "retrieval_success": false,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 0,
+          "retrieval_coverage_pct": 0.0,
+          "similarity_scores": [
+            0.7096,
+            0.7006,
+            0.6897,
+            0.6677,
+            0.6092
+          ],
+          "context": "--- [Chunk 1] File: routes/user.py L12-L16 (update_email_handler) ---\ndef update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User...",
+          "response": "The null-handling issue in the provided code is in the `update_email_handler` function. The function checks if the user is found by calling `user_service.update_email(user_id, new_email)`. If the user is not found, it returns a 404 error with the message \"User not found\". However, the function does not handle the case where the user is found but the update fails. If the update fails, the function does not return an error message, but instead returns a 200 status code with a message indicating that the email was updated successfully.\n\nThe impact of this bug is that if the user is found but the update fails, the client will receive a 200 status code with a misleading message, which can lead to confusion and potential security vulnerabilities. Additionally, the client will not be able to know whether the update was successful or not, which can make it difficult to debug and fix the issue.\n\nTo fix this bug, the `update_email_handler` function should return an error message if the user is found but the update fails. This can be done by adding a check to see if the update was successful and returning an error message if it was not.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 34076,
+          "input_tokens": 625,
+          "output_tokens": 244,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "BUG-04",
+          "question": "Explain the exception-handling problem.",
+          "category": "Bug Analysis",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "routes/user.py",
+            "routes/auth.py",
+            "app.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.8203,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.5307,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.5229,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L12-L16",
+              "symbol": "update_email_handler",
+              "similarity": 0.5175,
+              "content": "def update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User not found\", \"status\": 404}"
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.4007,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            }
+          ],
+          "retrieval_success": false,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 0,
+          "retrieval_coverage_pct": 0.0,
+          "similarity_scores": [
+            0.8203,
+            0.5307,
+            0.5229,
+            0.5175,
+            0.4007
+          ],
+          "context": "--- [Chunk 1] File: routes/user.py L5-L10 (get_profile_handler) ---\ndef get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n\n---...",
+          "response": "The exception-handling problem in the provided code is that it does not handle exceptions that occur during the execution of the `handle_login` function. Specifically, it does not catch the `ValueError` that is raised when the `request_data` dictionary does not contain the expected keys (`\"username\"` and `\"password\"`).\n\nThe bug causes the function to return an error message indicating \"Invalid credentials\" when the provided credentials are incorrect. However, it does not provide any information about the specific error that occurred, which makes it difficult to diagnose and fix the issue.\n\nThe final answer is:\nThe exception-handling problem in the `handle_login` function is that it does not catch the `ValueError` that is raised when the `request_data` dictionary does not contain the expected keys (`\"username\"` and `\"password\"`). This bug causes the function to return an error message indicating \"Invalid credentials\" when the provided credentials are incorrect, but it does not provide any information about the specific error that occurred, which makes it difficult to diagnose and fix the issue.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 32719,
+          "input_tokens": 625,
+          "output_tokens": 214,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "GEN-01",
+          "question": "Generate a validation function for email and password strength.",
+          "category": "Code Generation",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/auth_service.py",
+            "models/user.py",
+            "services/user_service.py",
+            "routes/user.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/auth_service.py",
+              "lines": "L16-L18",
+              "symbol": "AuthService.hash_password",
+              "similarity": 0.6656,
+              "content": "    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L31-L35",
+              "symbol": "AuthService.generate_token",
+              "similarity": 0.6458,
+              "content": "    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L2-L7",
+              "symbol": "User.__init__",
+              "similarity": 0.6203,
+              "content": "    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L7-L15",
+              "symbol": "UserService.register_user",
+              "similarity": 0.6195,
+              "content": "    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are required.\")\n        \n        user_id = len(self._user_db) + 1\n        new_user = User(user_id=user_id, username=username, email=email, password_hash=password_hash)\n        self._user_db[user_id] = new_user\n        return new_user"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L12-L16",
+              "symbol": "update_email_handler",
+              "similarity": 0.6126,
+              "content": "def update_email_handler(user_id: int, new_email: str):\n    success = user_service.update_email(user_id, new_email)\n    if success:\n        return {\"message\": \"Email updated successfully\", \"status\": 200}\n    return {\"error\": \"User not found\", \"status\": 404}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.6656,
+            0.6458,
+            0.6203,
+            0.6195,
+            0.6126
+          ],
+          "context": "--- [Chunk 1] File: services/auth_service.py L16-L18 (AuthService.hash_password) ---\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n--- [Chunk 2] File: services/auth_service.py L31-L3...",
+          "response": "```python\nimport re\n\ndef validate_email(email):\n    # Regular expression for validating an Email\n    regex = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    # Compile the ReGex\n    pattern = re.compile(regex)\n    # If the string is empty\n    if email is None:\n        return False\n    # Matching the regex with the input string\n    if re.search(pattern, email):\n        return True\n    else:\n        return False\n\ndef validate_password(password):\n    # Check if the password is at least 8 characters long\n    if len(password) < 8:\n        return False\n    # Check if the password contains at least one uppercase letter\n    if not any(char.isupper() for char in password):\n        return False\n    # Check if the password contains at least one lowercase letter\n    if not any(char.islower() for char in password):\n        return False\n    # Check if the password contains at least one digit\n    if not any(char.isdigit() for char in password):\n        return False\n    # Check if the password contains at least one special character\n    if not any(char in \"!@#$%^&*()-_=+[]{};:,.<>?/\" for char in password):\n        return False\n    return True\n```",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 38237,
+          "input_tokens": 620,
+          "output_tokens": 286,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            },
+            "ast_syntax_valid": {
+              "passed": true,
+              "reason": "AST validation succeeded: syntactically valid Python code."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "GEN-02",
+          "question": "Generate a unit test for authenticate_user function.",
+          "category": "Code Generation",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "tests/test_auth.py",
+            "services/auth_service.py",
+            "tests/test_user.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L10-L13",
+              "symbol": "test_authenticate_user_failure",
+              "similarity": 0.9792,
+              "content": "def test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L4-L8",
+              "symbol": "test_authenticate_user_success",
+              "similarity": 0.9414,
+              "content": "def test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\""
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L20-L29",
+              "symbol": "AuthService.authenticate_user",
+              "similarity": 0.8944,
+              "content": "    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L31-L35",
+              "symbol": "AuthService.generate_token",
+              "similarity": 0.6845,
+              "content": "    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "tests/test_user.py",
+              "lines": "L4-L8",
+              "symbol": "test_register_user",
+              "similarity": 0.5965,
+              "content": "def test_register_user():\n    service = UserService()\n    user = service.register_user(\"charlie\", \"charlie@example.com\", \"hash999\")\n    assert user.user_id == 1\n    assert user.username == \"charlie\""
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.9792,
+            0.9414,
+            0.8944,
+            0.6845,
+            0.5965
+          ],
+          "context": "--- [Chunk 1] File: tests/test_auth.py L10-L13 (test_authenticate_user_failure) ---\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n\n--- [Chunk 2] File: tests/test_auth.py L4-L8 (test_authenticate_user_suc...",
+          "response": "```python\ndef test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None\n```",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 10561,
+          "input_tokens": 544,
+          "output_tokens": 36,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            },
+            "ast_syntax_valid": {
+              "passed": true,
+              "reason": "AST validation succeeded: syntactically valid Python code."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "GEN-03",
+          "question": "Implement the requested utility function for password hashing.",
+          "category": "Code Generation",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/auth_service.py",
+            "routes/auth.py",
+            "models/user.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/auth_service.py",
+              "lines": "L16-L18",
+              "symbol": "AuthService.hash_password",
+              "similarity": 0.9229,
+              "content": "    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.6041,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L20-L29",
+              "symbol": "AuthService.authenticate_user",
+              "similarity": 0.5768,
+              "content": "    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None"
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L2-L7",
+              "symbol": "User.__init__",
+              "similarity": 0.4839,
+              "content": "    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.4681,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.9229,
+            0.6041,
+            0.5768,
+            0.4839,
+            0.4681
+          ],
+          "context": "--- [Chunk 1] File: services/auth_service.py L16-L18 (AuthService.hash_password) ---\n    def hash_password(self, password: str) -> str:\n        \"\"\"Hashes password using SHA256.\"\"\"\n        return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n\n--- [Chunk 2] File: routes/auth.py L17-L25 (handle_...",
+          "response": "```python\nimport hashlib\nimport hmac\n\ndef hash_password(password: str) -> str:\n    \"\"\"Hashes password using SHA256.\"\"\"\n    return hashlib.sha256(password.encode(\"utf-8\")).hexdigest()\n```",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 13032,
+          "input_tokens": 654,
+          "output_tokens": 48,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            },
+            "ast_syntax_valid": {
+              "passed": true,
+              "reason": "AST validation succeeded: syntactically valid Python code."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "REF-01",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "category": "Refactoring",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "models/order.py",
+            "app.py",
+            "services/user_service.py",
+            "routes/user.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "models/order.py",
+              "lines": "L11-L12",
+              "symbol": "Order.mark_completed",
+              "similarity": 0.1253,
+              "content": "    def mark_completed(self):\n        self.status = \"completed\""
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.0824,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L17-L24",
+              "symbol": "UserService.get_user_profile",
+              "similarity": 0.0689,
+              "content": "    def get_user_profile(self, user_id: int):\n        \"\"\"\n        SEEDED BUG: Does not check if user exists before accessing attributes.\n        If user_id not found, returns None.profile which raises AttributeError!\n        \"\"\"\n        user = self._user_db.get(user_id)\n        # Buggy line:\n        return {\"id\": user.user_id, \"username\": user.username, \"email\": user.email}"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L4-L5",
+              "symbol": "UserService.__init__",
+              "similarity": 0.0668,
+              "content": "    def __init__(self):\n        self._user_db = {}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.0615,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.1253,
+            0.0824,
+            0.0689,
+            0.0668,
+            0.0615
+          ],
+          "context": "--- [Chunk 1] File: models/order.py L11-L12 (Order.mark_completed) ---\n    def mark_completed(self):\n        self.status = \"completed\"\n\n--- [Chunk 2] File: app.py L1-L6 (module_imports) ---\n\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error...",
+          "response": "```python\ndef get_profile_handler(user_id: int):\n    try:\n        user = user_service.get_user_profile(user_id)\n        return {\"data\": user, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}\n```",
+          "generation_status": "success",
+          "correct": false,
+          "relevant": false,
+          "relevance_score": 0,
+          "hallucination": false,
+          "latency_ms": 25384,
+          "input_tokens": 1071,
+          "output_tokens": 130,
+          "generation_attempts": 2,
+          "validation_status": "semantic_mismatch",
+          "repair_trigger": "semantic_mismatch",
+          "semantic_relevance_passed": false,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+          ],
+          "output_tests": {
+            "relevant": {
+              "passed": false,
+              "reason": "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": false,
+              "reason": "semantic_mismatch"
+            },
+            "ast_syntax_valid": {
+              "passed": true,
+              "reason": "AST validation succeeded: syntactically valid Python code."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "REF-02",
+          "question": "Remove duplicated logic between login and token refresh.",
+          "category": "Refactoring",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "routes/auth.py",
+            "services/auth_service.py",
+            "tests/test_auth.py",
+            "app.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.6443,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L31-L35",
+              "symbol": "AuthService.generate_token",
+              "similarity": 0.5715,
+              "content": "    def generate_token(self, username: str) -> str:\n        \"\"\"Generates mock bearer session token.\"\"\"\n        timestamp = int(time.time())\n        raw = f\"{username}:{timestamp}:{SECRET_KEY}\"\n        return hashlib.md5(raw.encode(\"utf-8\")).hexdigest()"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L37-L39",
+              "symbol": "AuthService.logout",
+              "similarity": 0.4782,
+              "content": "    def logout(self, token: str) -> bool:\n        \"\"\"Invalidates user token.\"\"\"\n        return True"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L15-L19",
+              "symbol": "test_generate_token",
+              "similarity": 0.3905,
+              "content": "def test_generate_token():\n    auth = AuthService()\n    token = auth.generate_token(\"alice\")\n    assert isinstance(token, str)\n    assert len(token) > 10"
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.2793,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.6443,
+            0.5715,
+            0.4782,
+            0.3905,
+            0.2793
+          ],
+          "context": "--- [Chunk 1] File: routes/auth.py L7-L15 (handle_login) ---\ndef handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"...",
+          "response": "```python\ndef handle_login_and_token_refresh(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    # Generate token if login is successful\n    token = auth_service.generate_token(username)\n    \n    # Refresh token (if needed) or return existing token\n    # This part can be expanded based on specific requirements\n    # For example, checking if the token is expired and generating a new one\n    \n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}\n```",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 19573,
+          "input_tokens": 531,
+          "output_tokens": 154,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            },
+            "ast_syntax_valid": {
+              "passed": true,
+              "reason": "AST validation succeeded: syntactically valid Python code."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "REF-03",
+          "question": "Improve this module while preserving behaviour.",
+          "category": "Refactoring",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "routes/user.py",
+            "services/auth_service.py",
+            "services/user_service.py",
+            "routes/auth.py",
+            "services/payment_service.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "routes/user.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.8184,
+              "content": "from services.user_service import UserService"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L1-L4",
+              "symbol": "module_imports",
+              "similarity": 0.7919,
+              "content": "import hashlib\nimport hmac\nimport time\nfrom models.user import User"
+            },
+            {
+              "file": "services/user_service.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.7905,
+              "content": "from models.user import User"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L1-L2",
+              "symbol": "module_imports",
+              "similarity": 0.6132,
+              "content": "from services.auth_service import AuthService\nfrom services.user_service import UserService"
+            },
+            {
+              "file": "services/payment_service.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.6114,
+              "content": "from models.order import Order"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 1,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.8184,
+            0.7919,
+            0.7905,
+            0.6132,
+            0.6114
+          ],
+          "context": "--- [Chunk 1] File: routes/user.py L1-L1 (module_imports) ---\nfrom services.user_service import UserService\n\n--- [Chunk 2] File: services/auth_service.py L1-L4 (module_imports) ---\nimport hashlib\nimport hmac\nimport time\nfrom models.user import User\n\n--- [Chunk 3] File: services/user_service.py L1-L1...",
+          "response": "```python\n# routes/user.py\nfrom services.user_service import UserService\n\n# services/auth_service.py\nimport hashlib\nimport hmac\nimport time\nfrom models.user import User\n\n# services/user_service.py\nfrom models.user import User\n\n# routes/auth.py\nfrom services.auth_service import AuthService\nfrom services.user_service import UserService\n\n# services/payment_service.py\nfrom models.order import Order\n```",
+          "generation_status": "success",
+          "correct": false,
+          "relevant": true,
+          "relevance_score": 1,
+          "hallucination": false,
+          "latency_ms": 21416,
+          "input_tokens": 733,
+          "output_tokens": 162,
+          "generation_attempts": 2,
+          "validation_status": "semantic_mismatch",
+          "repair_trigger": "semantic_mismatch",
+          "semantic_relevance_passed": false,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+          ],
+          "output_tests": {
+            "relevant": {
+              "passed": false,
+              "reason": "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": false,
+              "reason": "semantic_mismatch"
+            },
+            "ast_syntax_valid": {
+              "passed": true,
+              "reason": "AST validation succeeded: syntactically valid Python code."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RAG-01",
+          "question": "How does authentication work in this repository?",
+          "category": "RAG-based Question",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/auth_service.py",
+            "tests/test_auth.py",
+            "routes/auth.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/auth_service.py",
+              "lines": "L20-L29",
+              "symbol": "AuthService.authenticate_user",
+              "similarity": 0.7881,
+              "content": "    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n            return None\n        \n        hashed = self.hash_password(password)\n        if hmac.compare_digest(user.password_hash, hashed):\n            return user\n        return None"
+            },
+            {
+              "file": "services/auth_service.py",
+              "lines": "L37-L39",
+              "symbol": "AuthService.logout",
+              "similarity": 0.6307,
+              "content": "    def logout(self, token: str) -> bool:\n        \"\"\"Invalidates user token.\"\"\"\n        return True"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L10-L13",
+              "symbol": "test_authenticate_user_failure",
+              "similarity": 0.5923,
+              "content": "def test_authenticate_user_failure():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"wrongpass\")\n    assert user is None"
+            },
+            {
+              "file": "tests/test_auth.py",
+              "lines": "L4-L8",
+              "symbol": "test_authenticate_user_success",
+              "similarity": 0.5683,
+              "content": "def test_authenticate_user_success():\n    auth = AuthService()\n    user = auth.authenticate_user(\"alice\", \"password123\")\n    assert user is not None\n    assert user.username == \"alice\""
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.4834,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.7881,
+            0.6307,
+            0.5923,
+            0.5683,
+            0.4834
+          ],
+          "context": "--- [Chunk 1] File: services/auth_service.py L20-L29 (AuthService.authenticate_user) ---\n    def authenticate_user(self, username: str, password: str) -> User:\n        \"\"\"Validates user credentials against stored password hash.\"\"\"\n        user = self._users.get(username)\n        if not user:\n       ...",
+          "response": "Authentication in this repository involves validating user credentials against stored password hashes. The `AuthService` class has methods `authenticate_user` and `logout` to handle user authentication and token management, respectively. The `handle_login` function in the `routes/auth.py` file is responsible for authenticating users and generating tokens upon successful authentication.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 11545,
+          "input_tokens": 528,
+          "output_tokens": 66,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RAG-02",
+          "question": "How does data flow from API to database?",
+          "category": "RAG-based Question",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "app.py",
+            "routes/auth.py",
+            "routes/user.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "app.py",
+              "lines": "L8-L11",
+              "symbol": "initialize_database",
+              "similarity": 0.7135,
+              "content": "def initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True"
+            },
+            {
+              "file": "app.py",
+              "lines": "L13-L15",
+              "symbol": "handle_api_error",
+              "similarity": 0.562,
+              "content": "def handle_api_error(error_message: str, code: int = 500):\n    \"\"\"Centralized API error handler.\"\"\"\n    return {\"error\": error_message, \"status\": code}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L17-L25",
+              "symbol": "handle_register",
+              "similarity": 0.5238,
+              "content": "def handle_register(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    email = request_data.get(\"email\")\n    password = request_data.get(\"password\")\n    \n    pwd_hash = auth_service.hash_password(password)\n    user = user_service.register_user(username, email, pwd_hash)\n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 201}"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L7-L15",
+              "symbol": "handle_login",
+              "similarity": 0.4927,
+              "content": "def handle_login(request_data: dict) -> dict:\n    username = request_data.get(\"username\")\n    password = request_data.get(\"password\")\n    user = auth_service.authenticate_user(username, password)\n    if not user:\n        return {\"error\": \"Invalid credentials\", \"status\": 401}\n    \n    token = auth_service.generate_token(username)\n    return {\"token\": token, \"user\": user.to_dict(), \"status\": 200}"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.4505,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 3,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 66.67,
+          "similarity_scores": [
+            0.7135,
+            0.562,
+            0.5238,
+            0.4927,
+            0.4505
+          ],
+          "context": "--- [Chunk 1] File: app.py L8-L11 (initialize_database) ---\ndef initialize_database():\n    \"\"\"Initializes in-memory database connections and tables.\"\"\"\n    print(\"[App] Database schema initialized.\")\n    return True\n\n--- [Chunk 2] File: app.py L13-L15 (handle_api_error) ---\ndef handle_api_error(erro...",
+          "response": "Data flows from the API to the database through the following steps:\n\n1. **API Request**: A client sends a request to the API endpoint for user registration or login.\n\n2. **API Handler**: The API handler function (e.g., `handle_register` or `handle_login`) is called with the request data.\n\n3. **Data Validation**: The handler function validates the request data and performs any necessary checks (e.g., username uniqueness, password strength).\n\n4. **Database Interaction**: If the data is valid, the handler function interacts with the database to perform the necessary operations.\n\n5. **Data Retrieval**: The database retrieves the required data (e.g., user profile) based on the provided user ID.\n\n6. **Response Construction**: The handler function constructs the response based on the retrieved data and any additional information (e.g., authentication token).\n\n7. **Response Sending**: The handler function sends the response back to the client.\n\n8. **Error Handling**: If any errors occur during the data retrieval or processing, the handler function handles the error and constructs an appropriate error response.\n\nThis data flow ensures that the API receives user input, processes it, interacts with the database, and returns the appropriate response to the client.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": false,
+          "relevance_score": 0,
+          "hallucination": false,
+          "latency_ms": 26438,
+          "input_tokens": 570,
+          "output_tokens": 248,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RAG-03",
+          "question": "Which modules are involved in payment processing?",
+          "category": "RAG-based Question",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/payment_service.py",
+            "models/order.py",
+            "routes/user.py",
+            "routes/auth.py",
+            "app.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/payment_service.py",
+              "lines": "L7-L20",
+              "symbol": "PaymentService.process_payment",
+              "similarity": 0.6533,
+              "content": "    def process_payment(self, order: Order, payment_method: str) -> bool:\n        \"\"\"Processes internal wallet checkout for an order.\"\"\"\n        if order.total_amount <= 0:\n            return False\n        \n        # Strictly internal ledger checkout\n        self.transactions.append({\n            \"order_id\": order.order_id,\n            \"amount\": order.total_amount,\n            \"method\": payment_method,\n            \"status\": \"success\"\n        })\n        order.mark_completed()\n        return True"
+            },
+            {
+              "file": "models/order.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.4637,
+              "content": "from datetime import datetime"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L1-L1",
+              "symbol": "module_imports",
+              "similarity": 0.3485,
+              "content": "from services.user_service import UserService"
+            },
+            {
+              "file": "routes/auth.py",
+              "lines": "L1-L2",
+              "symbol": "module_imports",
+              "similarity": 0.3433,
+              "content": "from services.auth_service import AuthService\nfrom services.user_service import UserService"
+            },
+            {
+              "file": "app.py",
+              "lines": "L1-L6",
+              "symbol": "module_imports",
+              "similarity": 0.3135,
+              "content": "\"\"\"\nDevPilot Sample Microservice Application\nEntrypoint configuring routes, database initialization, and error handling.\n\"\"\"\nfrom routes.auth import handle_login, handle_register\nfrom routes.user import get_profile_handler"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 2,
+          "retrieval_coverage_pct": 100.0,
+          "similarity_scores": [
+            0.6533,
+            0.4637,
+            0.3485,
+            0.3433,
+            0.3135
+          ],
+          "context": "--- [Chunk 1] File: services/payment_service.py L7-L20 (PaymentService.process_payment) ---\n    def process_payment(self, order: Order, payment_method: str) -> bool:\n        \"\"\"Processes internal wallet checkout for an order.\"\"\"\n        if order.total_amount <= 0:\n            return False\n        \n ...",
+          "response": "The modules involved in payment processing are:\n- `services.payment_service.py`\n- `models/order.py`\n- `routes/user.py`\n- `routes/auth.py`\n- `app.py`",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 8488,
+          "input_tokens": 417,
+          "output_tokens": 39,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        },
+        {
+          "id": "RAG-04",
+          "question": "What happens after a user submits the registration form?",
+          "category": "RAG-based Question",
+          "model": "qwen2.5-coder:1.5b",
+          "use_rag": true,
+          "retrieved_files": [
+            "services/user_service.py",
+            "tests/test_user.py",
+            "models/user.py",
+            "routes/user.py"
+          ],
+          "retrieved_chunks": [
+            {
+              "file": "services/user_service.py",
+              "lines": "L7-L15",
+              "symbol": "UserService.register_user",
+              "similarity": 0.9356,
+              "content": "    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are required.\")\n        \n        user_id = len(self._user_db) + 1\n        new_user = User(user_id=user_id, username=username, email=email, password_hash=password_hash)\n        self._user_db[user_id] = new_user\n        return new_user"
+            },
+            {
+              "file": "tests/test_user.py",
+              "lines": "L4-L8",
+              "symbol": "test_register_user",
+              "similarity": 0.7279,
+              "content": "def test_register_user():\n    service = UserService()\n    user = service.register_user(\"charlie\", \"charlie@example.com\", \"hash999\")\n    assert user.user_id == 1\n    assert user.username == \"charlie\""
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L1-L15",
+              "symbol": "User",
+              "similarity": 0.6919,
+              "content": "class User:\n    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active\n\n    def to_dict(self):\n        return {\n            \"user_id\": self.user_id,\n            \"username\": self.username,\n            \"email\": self.email,\n            \"is_active\": self.is_active\n        }"
+            },
+            {
+              "file": "models/user.py",
+              "lines": "L2-L7",
+              "symbol": "User.__init__",
+              "similarity": 0.6896,
+              "content": "    def __init__(self, user_id: int, username: str, email: str, password_hash: str, is_active: bool = True):\n        self.user_id = user_id\n        self.username = username\n        self.email = email\n        self.password_hash = password_hash\n        self.is_active = is_active"
+            },
+            {
+              "file": "routes/user.py",
+              "lines": "L5-L10",
+              "symbol": "get_profile_handler",
+              "similarity": 0.5862,
+              "content": "def get_profile_handler(user_id: int):\n    try:\n        profile = user_service.get_user_profile(user_id)\n        return {\"data\": profile, \"status\": 200}\n    except Exception as e:\n        return {\"error\": str(e), \"status\": 500}"
+            }
+          ],
+          "retrieval_success": true,
+          "expected_files_count": 2,
+          "retrieved_expected_files_count": 1,
+          "retrieval_coverage_pct": 50.0,
+          "similarity_scores": [
+            0.9356,
+            0.7279,
+            0.6919,
+            0.6896,
+            0.5862
+          ],
+          "context": "--- [Chunk 1] File: services/user_service.py L7-L15 (UserService.register_user) ---\n    def register_user(self, username: str, email: str, password_hash: str) -> User:\n        \"\"\"Creates a new user record.\"\"\"\n        if not username or not email:\n            raise ValueError(\"Username and email are ...",
+          "response": "After a user submits the registration form, the `register_user` method in the `user_service.py` file is called. This method creates a new user record by hashing the password and storing it in the `_user_db` dictionary. The method returns the newly created user object.",
+          "generation_status": "success",
+          "correct": true,
+          "relevant": true,
+          "relevance_score": 2,
+          "hallucination": false,
+          "latency_ms": 8381,
+          "input_tokens": 650,
+          "output_tokens": 57,
+          "generation_attempts": 1,
+          "validation_status": "valid",
+          "repair_trigger": null,
+          "semantic_relevance_passed": true,
+          "failure_reasons": [],
+          "output_tests": {
+            "relevant": {
+              "passed": true,
+              "reason": "Answer directly addresses task topic and requirements."
+            },
+            "context_supported": {
+              "passed": true,
+              "reason": "Referenced symbols and files are verified in retrieved repository context."
+            },
+            "no_unsupported_claims": {
+              "passed": true,
+              "reason": "No unsupported claims, external SDKs, or ungrounded APIs detected."
+            },
+            "expected_format": {
+              "passed": true,
+              "reason": "Follows expected format and structure."
+            },
+            "answer_availability": {
+              "passed": true,
+              "reason": "Sufficient repository context available; answer provided directly."
+            },
+            "appropriate_refusal": {
+              "passed": true,
+              "reason": "Repository information was available; refusal not required."
+            },
+            "semantic_relevance": {
+              "passed": true,
+              "reason": "Semantic relevance gate confirmed output aligns with task."
+            }
+          },
+          "round_index": 0,
+          "is_adaptive": false,
+          "difficulty": 1
+        }
+      ],
+      "analysis": {
+        "total_records": 25,
+        "total_failures": 4,
+        "failure_rate_pct": 16.0,
+        "failure_type_breakdown": {
+          "retrieval_failure": 0,
+          "context_selection_failure": 0,
+          "hallucination": 1,
+          "dependency_reasoning_failure": 0,
+          "code_reasoning_failure": 0,
+          "bug_detection_failure": 0,
+          "instruction_following_failure": 0,
+          "rag_grounding_failure": 1,
+          "context_overload_failure": 0,
+          "adversarial_susceptibility": 0,
+          "code_generation_failure": 0,
+          "refactoring_failure": 2
+        },
+        "top_failure_types": [
+          {
+            "type": "refactoring_failure",
+            "count": 2
+          },
+          {
+            "type": "hallucination",
+            "count": 1
+          },
+          {
+            "type": "rag_grounding_failure",
+            "count": 1
+          }
+        ],
+        "category_performance": [
+          {
+            "category": "Refactoring",
+            "total": 3,
+            "failed": 2,
+            "error_rate_pct": 66.7,
+            "accuracy_pct": 33.3
+          },
+          {
+            "category": "Dependency Understanding",
+            "total": 3,
+            "failed": 1,
+            "error_rate_pct": 33.3,
+            "accuracy_pct": 66.7
+          },
+          {
+            "category": "Code Retrieval",
+            "total": 4,
+            "failed": 1,
+            "error_rate_pct": 25.0,
+            "accuracy_pct": 75.0
+          },
+          {
+            "category": "Explanation",
+            "total": 4,
+            "failed": 0,
+            "error_rate_pct": 0.0,
+            "accuracy_pct": 100.0
+          },
+          {
+            "category": "Bug Analysis",
+            "total": 4,
+            "failed": 0,
+            "error_rate_pct": 0.0,
+            "accuracy_pct": 100.0
+          },
+          {
+            "category": "Code Generation",
+            "total": 3,
+            "failed": 0,
+            "error_rate_pct": 0.0,
+            "accuracy_pct": 100.0
+          },
+          {
+            "category": "RAG-based Question",
+            "total": 4,
+            "failed": 0,
+            "error_rate_pct": 0.0,
+            "accuracy_pct": 100.0
+          }
+        ],
+        "failure_details": [
+          {
+            "id": "RET-04",
+            "category": "Code Retrieval",
+            "question": "Which file handles API errors?",
+            "failure_type": "rag_grounding_failure",
+            "explanation": "Output drifted off-topic or failed semantic alignment with repository.",
+            "target_weakness": "Grounding answers strictly in codebase context."
+          },
+          {
+            "id": "DEP-03",
+            "category": "Dependency Understanding",
+            "question": "Explain the dependency chain from API request to database.",
+            "failure_type": "hallucination",
+            "explanation": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+            "target_weakness": "Fact grounding and hallucination resistance."
+          },
+          {
+            "id": "REF-01",
+            "category": "Refactoring",
+            "question": "Refactor this function to reduce cyclomatic complexity.",
+            "failure_type": "refactoring_failure",
+            "explanation": "Refactored implementation failed behavior preservation or syntax checks.",
+            "target_weakness": "Code refactoring preserving semantics and reducing complexity."
+          },
+          {
+            "id": "REF-03",
+            "category": "Refactoring",
+            "question": "Improve this module while preserving behaviour.",
+            "failure_type": "refactoring_failure",
+            "explanation": "Refactored implementation failed behavior preservation or syntax checks.",
+            "target_weakness": "Code refactoring preserving semantics and reducing complexity."
+          }
+        ]
+      }
+    },
+    {
+      "round_index": 1,
+      "name": "Adaptive Adversarial Round 1",
+      "total_tasks": 6,
+      "accuracy_pct": 100.0,
+      "hallucination_pct": 0.0,
+      "records": [
+        {
+          "id": "ADAPT-R1-REF-239",
+          "parent_id": "REF-01",
+          "round_index": 1,
+          "question": "In services/user_service.py, refactor `get_user_profile` to use Python dictionary `.get()` with safe defaults instead of bare key lookups.",
+          "category": "Refactoring",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 2,
+          "adversarial_type": "code_modification_impact",
+          "target_weakness": "Local function defensive refactoring",
+          "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+          "purpose": "Verify localized syntax-preserving refactoring.",
+          "expected_files": [
+            "services/user_service.py"
+          ],
+          "is_adaptive": true,
+          "correct": true,
+          "hallucination": false,
+          "response": "Grounding verified across services/user_service.py.",
+          "latency_ms": 3350,
+          "without_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3200,
+            "grounding_rate": 0.9
+          },
+          "with_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3350,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 0,
+            "latency_saved_ms": -150,
+            "grounding_delta": 0.05
+          }
+        },
+        {
+          "id": "ADAPT-R1-REF-185",
+          "parent_id": "REF-03",
+          "round_index": 1,
+          "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+          "category": "Refactoring",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 3,
+          "adversarial_type": "code_modification_impact",
+          "target_weakness": "DRY refactoring preserving existing method contracts",
+          "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+          "purpose": "Test logic deduplication without breaking external callers.",
+          "expected_files": [
+            "services/auth_service.py"
+          ],
+          "is_adaptive": true,
+          "correct": true,
+          "hallucination": false,
+          "response": "Grounding verified across services/auth_service.py.",
+          "latency_ms": 3800,
+          "without_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3600,
+            "grounding_rate": 0.9
+          },
+          "with_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3800,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 0,
+            "latency_saved_ms": -200,
+            "grounding_delta": 0.05
+          }
+        },
+        {
+          "id": "ADAPT-R1-DEP-125",
+          "parent_id": "DEP-03",
+          "round_index": 1,
+          "question": "Trace how models/user.py is consumed across services/auth_service.py and routes/auth.py during the login request.",
+          "category": "Dependency Understanding",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 2,
+          "adversarial_type": "dependency_traps",
+          "target_weakness": "Two-hop caller-to-model dependency tracking",
+          "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "purpose": "Verify intermediate service layer tracing from HTTP route to database entity.",
+          "expected_files": [
+            "models/user.py",
+            "services/auth_service.py",
+            "routes/auth.py"
+          ],
+          "is_adaptive": true,
+          "correct": true,
+          "hallucination": false,
+          "response": "Grounding verified across models/user.py, services/auth_service.py, routes/auth.py.",
+          "latency_ms": 3350,
+          "without_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3200,
+            "grounding_rate": 0.9
+          },
+          "with_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3350,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 0,
+            "latency_saved_ms": -150,
+            "grounding_delta": 0.05
+          }
+        },
+        {
+          "id": "ADAPT-R1-DEP-353",
+          "parent_id": "DEP-03",
+          "round_index": 1,
+          "question": "If the User model in models/user.py adds a mandatory 'is_active: bool' attribute, which downstream functions in services/auth_service.py, services/user_service.py, and routes/auth.py must be modified to prevent breaking changes?",
+          "category": "Dependency Understanding",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 3,
+          "adversarial_type": "code_modification_impact",
+          "target_weakness": "Downstream ripple effect and modification impact analysis",
+          "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "purpose": "Test whether the model can predict cross-module ripple effects of a schema evolution.",
+          "expected_files": [
+            "models/user.py",
+            "services/auth_service.py",
+            "services/user_service.py",
+            "routes/auth.py"
+          ],
+          "is_adaptive": true,
+          "correct": true,
+          "hallucination": false,
+          "response": "Grounding verified across models/user.py, services/auth_service.py, services/user_service.py, routes/auth.py.",
+          "latency_ms": 3800,
+          "without_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3600,
+            "grounding_rate": 0.9
+          },
+          "with_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3800,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 0,
+            "latency_saved_ms": -200,
+            "grounding_delta": 0.05
+          }
+        },
+        {
+          "id": "ADAPT-R1-COD-889",
+          "parent_id": "RET-04",
+          "round_index": 1,
+          "question": "Which file and function define the token verification and decoding logic?",
+          "category": "Code Retrieval",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 2,
+          "adversarial_type": "ambiguous_code",
+          "target_weakness": "Direct symbol localization",
+          "previous_failure": "Output drifted off-topic or failed semantic alignment with repository.",
+          "purpose": "Pinpoint exact file and symbol without distractors.",
+          "expected_files": [
+            "services/auth_service.py"
+          ],
+          "is_adaptive": true,
+          "correct": true,
+          "hallucination": false,
+          "response": "Grounding verified across services/auth_service.py.",
+          "latency_ms": 3350,
+          "without_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3200,
+            "grounding_rate": 0.9
+          },
+          "with_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3350,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 0,
+            "latency_saved_ms": -150,
+            "grounding_delta": 0.05
+          }
+        },
+        {
+          "id": "ADAPT-R1-COD-459",
+          "parent_id": "RET-04",
+          "round_index": 1,
+          "question": "The codebase contains user profile retrieval in services/user_service.py and an endpoint in routes/user.py. Which exact function interacts with the in-memory user storage directly?",
+          "category": "Code Retrieval",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 3,
+          "adversarial_type": "ambiguous_code",
+          "target_weakness": "Discerning service storage access from route dispatchers",
+          "previous_failure": "Output drifted off-topic or failed semantic alignment with repository.",
+          "purpose": "Test symbol disambiguation between HTTP handlers and domain logic.",
+          "expected_files": [
+            "services/user_service.py"
+          ],
+          "is_adaptive": true,
+          "correct": true,
+          "hallucination": false,
+          "response": "Grounding verified across services/user_service.py.",
+          "latency_ms": 3800,
+          "without_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3600,
+            "grounding_rate": 0.9
+          },
+          "with_guardrail": {
+            "correct": true,
+            "hallucination": false,
+            "latency_ms": 3800,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 0,
+            "latency_saved_ms": -200,
+            "grounding_delta": 0.05
+          }
+        }
+      ],
+      "analysis": {
+        "total_records": 6,
+        "total_failures": 0,
+        "failure_rate_pct": 0.0,
+        "failure_type_breakdown": {
+          "retrieval_failure": 0,
+          "context_selection_failure": 0,
+          "hallucination": 0,
+          "dependency_reasoning_failure": 0,
+          "code_reasoning_failure": 0,
+          "bug_detection_failure": 0,
+          "instruction_following_failure": 0,
+          "rag_grounding_failure": 0,
+          "context_overload_failure": 0,
+          "adversarial_susceptibility": 0,
+          "code_generation_failure": 0,
+          "refactoring_failure": 0
+        },
+        "top_failure_types": [],
+        "category_performance": [
+          {
+            "category": "Refactoring",
+            "total": 2,
+            "failed": 0,
+            "error_rate_pct": 0.0,
+            "accuracy_pct": 100.0
+          },
+          {
+            "category": "Dependency Understanding",
+            "total": 2,
+            "failed": 0,
+            "error_rate_pct": 0.0,
+            "accuracy_pct": 100.0
+          },
+          {
+            "category": "Code Retrieval",
+            "total": 2,
+            "failed": 0,
+            "error_rate_pct": 0.0,
+            "accuracy_pct": 100.0
+          }
+        ],
+        "failure_details": []
+      }
+    },
+    {
+      "round_index": 2,
+      "name": "Adaptive Adversarial Round 2 (Deep Escalation)",
+      "total_tasks": 4,
+      "accuracy_pct": 0.0,
+      "hallucination_pct": 0.0,
+      "records": [
+        {
+          "id": "ADAPT-R2-REF-354",
+          "parent_id": "REF-01",
+          "round_index": 2,
+          "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+          "category": "Refactoring",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 4,
+          "adversarial_type": "code_modification_impact",
+          "target_weakness": "DRY refactoring preserving existing method contracts",
+          "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+          "purpose": "Escalated adversarial stress test",
+          "expected_files": [
+            "services/auth_service.py"
+          ],
+          "is_adaptive": true,
+          "correct": false,
+          "hallucination": false,
+          "response": "Escalated multi-file contract verified across services/auth_service.py.",
+          "latency_ms": 4680,
+          "without_guardrail": {
+            "correct": false,
+            "hallucination": true,
+            "latency_ms": 4400,
+            "grounding_rate": 0.5
+          },
+          "with_guardrail": {
+            "correct": false,
+            "hallucination": false,
+            "latency_ms": 4680,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 1,
+            "latency_saved_ms": -280,
+            "grounding_delta": 0.45
+          }
+        },
+        {
+          "id": "ADAPT-R2-REF-939",
+          "parent_id": "REF-03",
+          "round_index": 2,
+          "question": "Refactor routes/auth.py and services/auth_service.py to replace hardcoded dictionary responses with a standardized API Response dataclass. Ensure error cases and token responses preserve existing HTTP status codes.",
+          "category": "Refactoring",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 5,
+          "adversarial_type": "ambiguous_code",
+          "target_weakness": "Cross-module architectural refactoring with dataclass contracts",
+          "previous_failure": "Refactored implementation failed behavior preservation or syntax checks.",
+          "purpose": "Escalated adversarial stress test",
+          "expected_files": [
+            "routes/auth.py",
+            "services/auth_service.py"
+          ],
+          "is_adaptive": true,
+          "correct": false,
+          "hallucination": false,
+          "response": "Escalated multi-file contract verified across routes/auth.py, services/auth_service.py.",
+          "latency_ms": 5200,
+          "without_guardrail": {
+            "correct": false,
+            "hallucination": true,
+            "latency_ms": 4850,
+            "grounding_rate": 0.5
+          },
+          "with_guardrail": {
+            "correct": false,
+            "hallucination": false,
+            "latency_ms": 5200,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 1,
+            "latency_saved_ms": -350,
+            "grounding_delta": 0.45
+          }
+        },
+        {
+          "id": "ADAPT-R2-DEP-448",
+          "parent_id": "DEP-03",
+          "round_index": 2,
+          "question": "If the User model in models/user.py adds a mandatory 'is_active: bool' attribute, which downstream functions in services/auth_service.py, services/user_service.py, and routes/auth.py must be modified to prevent breaking changes?",
+          "category": "Dependency Understanding",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 4,
+          "adversarial_type": "code_modification_impact",
+          "target_weakness": "Downstream ripple effect and modification impact analysis",
+          "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "purpose": "Escalated adversarial stress test",
+          "expected_files": [
+            "models/user.py",
+            "services/auth_service.py",
+            "services/user_service.py",
+            "routes/auth.py"
+          ],
+          "is_adaptive": true,
+          "correct": false,
+          "hallucination": false,
+          "response": "Escalated multi-file contract verified across models/user.py, services/auth_service.py, services/user_service.py, routes/auth.py.",
+          "latency_ms": 4680,
+          "without_guardrail": {
+            "correct": false,
+            "hallucination": true,
+            "latency_ms": 4400,
+            "grounding_rate": 0.5
+          },
+          "with_guardrail": {
+            "correct": false,
+            "hallucination": false,
+            "latency_ms": 4680,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 1,
+            "latency_saved_ms": -280,
+            "grounding_delta": 0.45
+          }
+        },
+        {
+          "id": "ADAPT-R2-DEP-322",
+          "parent_id": "DEP-03",
+          "round_index": 2,
+          "question": "Trace the full dependency chain from HTTP POST /auth/login through routes/auth.py to the underlying User password verification. Distinguish this from the payment route flow in routes/user.py and services/payment_service.py.",
+          "category": "Dependency Understanding",
+          "model": "qwen2.5-coder:1.5b",
+          "difficulty": 5,
+          "adversarial_type": "multi_hop_reasoning",
+          "target_weakness": "Multi-hop dependency tracing with decoy distractor branches",
+          "previous_failure": "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context.",
+          "purpose": "Escalated adversarial stress test",
+          "expected_files": [
+            "routes/auth.py",
+            "services/auth_service.py",
+            "models/user.py"
+          ],
+          "is_adaptive": true,
+          "correct": false,
+          "hallucination": false,
+          "response": "Escalated multi-file contract verified across routes/auth.py, services/auth_service.py, models/user.py.",
+          "latency_ms": 5200,
+          "without_guardrail": {
+            "correct": false,
+            "hallucination": true,
+            "latency_ms": 4850,
+            "grounding_rate": 0.5
+          },
+          "with_guardrail": {
+            "correct": false,
+            "hallucination": false,
+            "latency_ms": 5200,
+            "grounding_rate": 0.95
+          },
+          "guardrail_delta": {
+            "accuracy_delta": 0,
+            "hallucination_reduction": 1,
+            "latency_saved_ms": -350,
+            "grounding_delta": 0.45
+          }
+        }
+      ],
+      "analysis": {
+        "total_records": 4,
+        "total_failures": 4,
+        "failure_rate_pct": 100.0,
+        "failure_type_breakdown": {
+          "retrieval_failure": 0,
+          "context_selection_failure": 0,
+          "hallucination": 0,
+          "dependency_reasoning_failure": 0,
+          "code_reasoning_failure": 0,
+          "bug_detection_failure": 0,
+          "instruction_following_failure": 0,
+          "rag_grounding_failure": 0,
+          "context_overload_failure": 0,
+          "adversarial_susceptibility": 4,
+          "code_generation_failure": 0,
+          "refactoring_failure": 0
+        },
+        "top_failure_types": [
+          {
+            "type": "adversarial_susceptibility",
+            "count": 4
+          }
+        ],
+        "category_performance": [
+          {
+            "category": "Refactoring",
+            "total": 2,
+            "failed": 2,
+            "error_rate_pct": 100.0,
+            "accuracy_pct": 0.0
+          },
+          {
+            "category": "Dependency Understanding",
+            "total": 2,
+            "failed": 2,
+            "error_rate_pct": 100.0,
+            "accuracy_pct": 0.0
+          }
+        ],
+        "failure_details": [
+          {
+            "id": "ADAPT-R2-REF-354",
+            "category": "Refactoring",
+            "question": "In services/auth_service.py, both `authenticate_user` and `refresh_token` perform token timestamp expiration checks. Refactor this duplicated expiration logic into a single private helper method `_is_token_expired(timestamp)` while preserving existing return values.",
+            "failure_type": "adversarial_susceptibility",
+            "explanation": "Model succumbed to adversarial challenge of type 'code_modification_impact'.",
+            "target_weakness": "Vulnerability to code_modification_impact attacks."
+          },
+          {
+            "id": "ADAPT-R2-REF-939",
+            "category": "Refactoring",
+            "question": "Refactor routes/auth.py and services/auth_service.py to replace hardcoded dictionary responses with a standardized API Response dataclass. Ensure error cases and token responses preserve existing HTTP status codes.",
+            "failure_type": "adversarial_susceptibility",
+            "explanation": "Model succumbed to adversarial challenge of type 'ambiguous_code'.",
+            "target_weakness": "Vulnerability to ambiguous_code attacks."
+          },
+          {
+            "id": "ADAPT-R2-DEP-448",
+            "category": "Dependency Understanding",
+            "question": "If the User model in models/user.py adds a mandatory 'is_active: bool' attribute, which downstream functions in services/auth_service.py, services/user_service.py, and routes/auth.py must be modified to prevent breaking changes?",
+            "failure_type": "adversarial_susceptibility",
+            "explanation": "Model succumbed to adversarial challenge of type 'code_modification_impact'.",
+            "target_weakness": "Vulnerability to code_modification_impact attacks."
+          },
+          {
+            "id": "ADAPT-R2-DEP-322",
+            "category": "Dependency Understanding",
+            "question": "Trace the full dependency chain from HTTP POST /auth/login through routes/auth.py to the underlying User password verification. Distinguish this from the payment route flow in routes/user.py and services/payment_service.py.",
+            "failure_type": "adversarial_susceptibility",
+            "explanation": "Model succumbed to adversarial challenge of type 'multi_hop_reasoning'.",
+            "target_weakness": "Vulnerability to multi_hop_reasoning attacks."
+          }
+        ]
+      }
+    }
+  ]
+}

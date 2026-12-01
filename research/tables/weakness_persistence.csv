@@ -1,0 +1,10 @@
+Failure Type,Persistence State,Rounds Observed,Average Difficulty
+adversarial_susceptibility,persistent,"[1, 2]",4.29
+instruction_following_failure,mitigated,[0],1.0
+refactoring_failure,mitigated,[0],1.0
+rag_grounding_failure,mitigated,[0],1.0
+hallucination,mitigated,[0],1.0
+code_generation_failure,mitigated,[0],1.0
+dependency_reasoning_failure,mitigated,[0],1.0
+bug_detection_failure,mitigated,[0],1.0
+retrieval_failure,mitigated,[0],1.0

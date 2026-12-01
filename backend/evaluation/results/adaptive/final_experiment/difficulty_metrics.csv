@@ -1,0 +1,6 @@
+model,difficulty,total_tests,correct,accuracy,hallucination_rate,avg_latency_ms
+qwen2.5-coder:1.5b,1,100,76,0.76,0.02,82581.7
+qwen2.5-coder:1.5b,2,11,11,1.0,0.0,6450.0
+qwen2.5-coder:1.5b,3,11,8,0.7273,0.0,6900.0
+qwen2.5-coder:1.5b,4,9,0,0.0,0.0,8046.7
+qwen2.5-coder:1.5b,5,9,0,0.0,0.0,8566.7

@@ -1,0 +1,961 @@
+{
+  "title": "Final 4-Model Controlled Benchmark",
+  "timestamp": "2026-09-22 01:08:32",
+  "total_evaluations": 100,
+  "evaluation_scope": {
+    "models_count": 4,
+    "questions_per_model": 25,
+    "total_evaluations": 100,
+    "models": [
+      "qwen2.5-coder:1.5b",
+      "starcoder2:3b",
+      "codellama:latest",
+      "deepseek-coder:1.3b"
+    ],
+    "categories": [
+      "Explanation",
+      "Code Retrieval",
+      "Dependency Understanding",
+      "Bug Analysis",
+      "Code Generation",
+      "Refactoring",
+      "RAG-based Question"
+    ]
+  },
+  "model_summaries": {
+    "qwen2.5-coder:1.5b": {
+      "total_tasks": 25,
+      "overall_accuracy_pct": 84.0,
+      "overall_hallucination_pct": 4.0,
+      "average_latency_ms": 24663,
+      "average_relevance": 1.2,
+      "category_breakdown": {
+        "Explanation": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 5,
+          "avg_relevance": 1.25,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 63462,
+          "avg_latency_ms": 15865
+        },
+        "Code Retrieval": {
+          "total": 4,
+          "correct": 3,
+          "accuracy_pct": 75.0,
+          "relevance_sum": 4,
+          "avg_relevance": 1.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 31238,
+          "avg_latency_ms": 7809
+        },
+        "Dependency Understanding": {
+          "total": 3,
+          "correct": 2,
+          "accuracy_pct": 66.7,
+          "relevance_sum": 6,
+          "avg_relevance": 2.0,
+          "hallucinations": 1,
+          "hallucination_pct": 33.3,
+          "latency_sum_ms": 161171,
+          "avg_latency_ms": 53723
+        },
+        "Bug Analysis": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 4,
+          "avg_relevance": 1.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 177668,
+          "avg_latency_ms": 44417
+        },
+        "Code Generation": {
+          "total": 3,
+          "correct": 3,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 3,
+          "avg_relevance": 1.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 61830,
+          "avg_latency_ms": 20610
+        },
+        "Refactoring": {
+          "total": 3,
+          "correct": 1,
+          "accuracy_pct": 33.3,
+          "relevance_sum": 2,
+          "avg_relevance": 0.67,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 66373,
+          "avg_latency_ms": 22124
+        },
+        "RAG-based Question": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 6,
+          "avg_relevance": 1.5,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 54852,
+          "avg_latency_ms": 13713
+        }
+      },
+      "retrieval_success_pct": 92.0,
+      "generation_success_pct": 100.0,
+      "average_retrieval_coverage_pct": 79.0,
+      "semantic_relevance_pass_rate_pct": 92.0,
+      "average_generation_attempts": 1.08
+    },
+    "starcoder2:3b": {
+      "total_tasks": 25,
+      "overall_accuracy_pct": 76.0,
+      "overall_hallucination_pct": 0.0,
+      "average_latency_ms": 119844,
+      "average_relevance": 0.32,
+      "category_breakdown": {
+        "Explanation": {
+          "total": 4,
+          "correct": 3,
+          "accuracy_pct": 75.0,
+          "relevance_sum": 0,
+          "avg_relevance": 0.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 500738,
+          "avg_latency_ms": 125184
+        },
+        "Code Retrieval": {
+          "total": 4,
+          "correct": 2,
+          "accuracy_pct": 50.0,
+          "relevance_sum": 0,
+          "avg_relevance": 0.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 357483,
+          "avg_latency_ms": 89370
+        },
+        "Dependency Understanding": {
+          "total": 3,
+          "correct": 3,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 1,
+          "avg_relevance": 0.33,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 331753,
+          "avg_latency_ms": 110584
+        },
+        "Bug Analysis": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 1,
+          "avg_relevance": 0.25,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 776560,
+          "avg_latency_ms": 194140
+        },
+        "Code Generation": {
+          "total": 3,
+          "correct": 2,
+          "accuracy_pct": 66.7,
+          "relevance_sum": 3,
+          "avg_relevance": 1.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 319266,
+          "avg_latency_ms": 106422
+        },
+        "Refactoring": {
+          "total": 3,
+          "correct": 1,
+          "accuracy_pct": 33.3,
+          "relevance_sum": 1,
+          "avg_relevance": 0.33,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 289283,
+          "avg_latency_ms": 96427
+        },
+        "RAG-based Question": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 2,
+          "avg_relevance": 0.5,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 421020,
+          "avg_latency_ms": 105255
+        }
+      },
+      "retrieval_success_pct": 92.0,
+      "generation_success_pct": 96.0,
+      "average_retrieval_coverage_pct": 79.0,
+      "semantic_relevance_pass_rate_pct": 84.0,
+      "average_generation_attempts": 1.88
+    },
+    "codellama:latest": {
+      "total_tasks": 25,
+      "overall_accuracy_pct": 56.0,
+      "overall_hallucination_pct": 0.0,
+      "average_latency_ms": 147550,
+      "average_relevance": 0.88,
+      "category_breakdown": {
+        "Explanation": {
+          "total": 4,
+          "correct": 2,
+          "accuracy_pct": 50.0,
+          "relevance_sum": 3,
+          "avg_relevance": 0.75,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 533937,
+          "avg_latency_ms": 133484
+        },
+        "Code Retrieval": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 8,
+          "avg_relevance": 2.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 288643,
+          "avg_latency_ms": 72160
+        },
+        "Dependency Understanding": {
+          "total": 3,
+          "correct": 2,
+          "accuracy_pct": 66.7,
+          "relevance_sum": 4,
+          "avg_relevance": 1.33,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 452583,
+          "avg_latency_ms": 150861
+        },
+        "Bug Analysis": {
+          "total": 4,
+          "correct": 2,
+          "accuracy_pct": 50.0,
+          "relevance_sum": 2,
+          "avg_relevance": 0.5,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 762163,
+          "avg_latency_ms": 190540
+        },
+        "Code Generation": {
+          "total": 3,
+          "correct": 2,
+          "accuracy_pct": 66.7,
+          "relevance_sum": 2,
+          "avg_relevance": 0.67,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 454073,
+          "avg_latency_ms": 151357
+        },
+        "Refactoring": {
+          "total": 3,
+          "correct": 0,
+          "accuracy_pct": 0.0,
+          "relevance_sum": 0,
+          "avg_relevance": 0.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 546658,
+          "avg_latency_ms": 182219
+        },
+        "RAG-based Question": {
+          "total": 4,
+          "correct": 2,
+          "accuracy_pct": 50.0,
+          "relevance_sum": 3,
+          "avg_relevance": 0.75,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 650705,
+          "avg_latency_ms": 162676
+        }
+      },
+      "retrieval_success_pct": 92.0,
+      "generation_success_pct": 56.0,
+      "average_retrieval_coverage_pct": 79.0,
+      "semantic_relevance_pass_rate_pct": 56.0,
+      "average_generation_attempts": 1.0
+    },
+    "deepseek-coder:1.3b": {
+      "total_tasks": 25,
+      "overall_accuracy_pct": 88.0,
+      "overall_hallucination_pct": 4.0,
+      "average_latency_ms": 38268,
+      "average_relevance": 1.24,
+      "category_breakdown": {
+        "Explanation": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 5,
+          "avg_relevance": 1.25,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 126487,
+          "avg_latency_ms": 31621
+        },
+        "Code Retrieval": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 8,
+          "avg_relevance": 2.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 56402,
+          "avg_latency_ms": 14100
+        },
+        "Dependency Understanding": {
+          "total": 3,
+          "correct": 3,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 6,
+          "avg_relevance": 2.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 100631,
+          "avg_latency_ms": 33543
+        },
+        "Bug Analysis": {
+          "total": 4,
+          "correct": 4,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 3,
+          "avg_relevance": 0.75,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 194606,
+          "avg_latency_ms": 48651
+        },
+        "Code Generation": {
+          "total": 3,
+          "correct": 3,
+          "accuracy_pct": 100.0,
+          "relevance_sum": 3,
+          "avg_relevance": 1.0,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 78054,
+          "avg_latency_ms": 26018
+        },
+        "Refactoring": {
+          "total": 3,
+          "correct": 1,
+          "accuracy_pct": 33.3,
+          "relevance_sum": 2,
+          "avg_relevance": 0.67,
+          "hallucinations": 0,
+          "hallucination_pct": 0.0,
+          "latency_sum_ms": 103051,
+          "avg_latency_ms": 34350
+        },
+        "RAG-based Question": {
+          "total": 4,
+          "correct": 3,
+          "accuracy_pct": 75.0,
+          "relevance_sum": 4,
+          "avg_relevance": 1.0,
+          "hallucinations": 1,
+          "hallucination_pct": 25.0,
+          "latency_sum_ms": 297481,
+          "avg_latency_ms": 74370
+        }
+      },
+      "retrieval_success_pct": 92.0,
+      "generation_success_pct": 100.0,
+      "average_retrieval_coverage_pct": 79.0,
+      "semantic_relevance_pass_rate_pct": 96.0,
+      "average_generation_attempts": 1.08
+    }
+  },
+  "seven_category_comparison": {
+    "Explanation": {
+      "qwen2.5-coder:1.5b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 15865,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      },
+      "starcoder2:3b": {
+        "accuracy_pct": 75.0,
+        "avg_latency_ms": 125184,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 3
+      },
+      "codellama:latest": {
+        "accuracy_pct": 50.0,
+        "avg_latency_ms": 133484,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 2
+      },
+      "deepseek-coder:1.3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 31621,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      }
+    },
+    "Code Retrieval": {
+      "qwen2.5-coder:1.5b": {
+        "accuracy_pct": 75.0,
+        "avg_latency_ms": 7809,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 3
+      },
+      "starcoder2:3b": {
+        "accuracy_pct": 50.0,
+        "avg_latency_ms": 89370,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 2
+      },
+      "codellama:latest": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 72160,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      },
+      "deepseek-coder:1.3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 14100,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      }
+    },
+    "Dependency Understanding": {
+      "qwen2.5-coder:1.5b": {
+        "accuracy_pct": 66.7,
+        "avg_latency_ms": 53723,
+        "hallucination_pct": 33.3,
+        "total": 3,
+        "correct": 2
+      },
+      "starcoder2:3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 110584,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 3
+      },
+      "codellama:latest": {
+        "accuracy_pct": 66.7,
+        "avg_latency_ms": 150861,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 2
+      },
+      "deepseek-coder:1.3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 33543,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 3
+      }
+    },
+    "Bug Analysis": {
+      "qwen2.5-coder:1.5b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 44417,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      },
+      "starcoder2:3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 194140,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      },
+      "codellama:latest": {
+        "accuracy_pct": 50.0,
+        "avg_latency_ms": 190540,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 2
+      },
+      "deepseek-coder:1.3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 48651,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      }
+    },
+    "Code Generation": {
+      "qwen2.5-coder:1.5b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 20610,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 3
+      },
+      "starcoder2:3b": {
+        "accuracy_pct": 66.7,
+        "avg_latency_ms": 106422,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 2
+      },
+      "codellama:latest": {
+        "accuracy_pct": 66.7,
+        "avg_latency_ms": 151357,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 2
+      },
+      "deepseek-coder:1.3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 26018,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 3
+      }
+    },
+    "Refactoring": {
+      "qwen2.5-coder:1.5b": {
+        "accuracy_pct": 33.3,
+        "avg_latency_ms": 22124,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 1
+      },
+      "starcoder2:3b": {
+        "accuracy_pct": 33.3,
+        "avg_latency_ms": 96427,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 1
+      },
+      "codellama:latest": {
+        "accuracy_pct": 0.0,
+        "avg_latency_ms": 182219,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 0
+      },
+      "deepseek-coder:1.3b": {
+        "accuracy_pct": 33.3,
+        "avg_latency_ms": 34350,
+        "hallucination_pct": 0.0,
+        "total": 3,
+        "correct": 1
+      }
+    },
+    "RAG-based Question": {
+      "qwen2.5-coder:1.5b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 13713,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      },
+      "starcoder2:3b": {
+        "accuracy_pct": 100.0,
+        "avg_latency_ms": 105255,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 4
+      },
+      "codellama:latest": {
+        "accuracy_pct": 50.0,
+        "avg_latency_ms": 162676,
+        "hallucination_pct": 0.0,
+        "total": 4,
+        "correct": 2
+      },
+      "deepseek-coder:1.3b": {
+        "accuracy_pct": 75.0,
+        "avg_latency_ms": 74370,
+        "hallucination_pct": 25.0,
+        "total": 4,
+        "correct": 3
+      }
+    }
+  },
+  "retrieval_metrics": {
+    "qwen2.5-coder:1.5b": {
+      "retrieval_success_pct": 92.0,
+      "average_retrieval_coverage_pct": 79.0
+    },
+    "starcoder2:3b": {
+      "retrieval_success_pct": 92.0,
+      "average_retrieval_coverage_pct": 79.0
+    },
+    "codellama:latest": {
+      "retrieval_success_pct": 92.0,
+      "average_retrieval_coverage_pct": 79.0
+    },
+    "deepseek-coder:1.3b": {
+      "retrieval_success_pct": 92.0,
+      "average_retrieval_coverage_pct": 79.0
+    }
+  },
+  "generation_metrics": {
+    "qwen2.5-coder:1.5b": {
+      "generation_success_pct": 100.0,
+      "average_generation_attempts": 1.08
+    },
+    "starcoder2:3b": {
+      "generation_success_pct": 96.0,
+      "average_generation_attempts": 1.88
+    },
+    "codellama:latest": {
+      "generation_success_pct": 56.0,
+      "average_generation_attempts": 1.0
+    },
+    "deepseek-coder:1.3b": {
+      "generation_success_pct": 100.0,
+      "average_generation_attempts": 1.08
+    }
+  },
+  "output_validation_metrics": {
+    "qwen2.5-coder:1.5b": {
+      "semantic_relevance_pass_rate_pct": 92.0,
+      "overall_hallucination_pct": 4.0,
+      "overall_accuracy_pct": 84.0
+    },
+    "starcoder2:3b": {
+      "semantic_relevance_pass_rate_pct": 84.0,
+      "overall_hallucination_pct": 0.0,
+      "overall_accuracy_pct": 76.0
+    },
+    "codellama:latest": {
+      "semantic_relevance_pass_rate_pct": 56.0,
+      "overall_hallucination_pct": 0.0,
+      "overall_accuracy_pct": 56.0
+    },
+    "deepseek-coder:1.3b": {
+      "semantic_relevance_pass_rate_pct": 96.0,
+      "overall_hallucination_pct": 4.0,
+      "overall_accuracy_pct": 88.0
+    }
+  },
+  "failure_analysis": {
+    "qwen2.5-coder:1.5b": {
+      "total_failures": 4,
+      "failures_by_category": {
+        "Code Retrieval": 1,
+        "Dependency Understanding": 1,
+        "Refactoring": 2
+      },
+      "failure_details": [
+        {
+          "id": "RET-04",
+          "category": "Code Retrieval",
+          "question": "Which file handles API errors?",
+          "validation_status": "valid",
+          "generation_status": "success",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Which file handles API errors?'."
+          ]
+        },
+        {
+          "id": "DEP-03",
+          "category": "Dependency Understanding",
+          "question": "Explain the dependency chain from API request to database.",
+          "validation_status": "valid",
+          "generation_status": "success",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+          ]
+        },
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "validation_status": "semantic_mismatch",
+          "generation_status": "success",
+          "repair_trigger": "semantic_mismatch",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+          ]
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "validation_status": "semantic_mismatch",
+          "generation_status": "success",
+          "repair_trigger": "semantic_mismatch",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+          ]
+        }
+      ]
+    },
+    "starcoder2:3b": {
+      "total_failures": 6,
+      "failures_by_category": {
+        "Explanation": 1,
+        "Code Retrieval": 2,
+        "Code Generation": 1,
+        "Refactoring": 2
+      },
+      "failure_details": [
+        {
+          "id": "EXP-03",
+          "category": "Explanation",
+          "question": "Explain how user registration works.",
+          "validation_status": "semantic_mismatch",
+          "generation_status": "success",
+          "repair_trigger": "pathological_repetition",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Explain how user registration works.'."
+          ]
+        },
+        {
+          "id": "RET-01",
+          "category": "Code Retrieval",
+          "question": "Where is authentication implemented?",
+          "validation_status": "repaired",
+          "generation_status": "success",
+          "repair_trigger": "context_echo",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Where is authentication implemented?'."
+          ]
+        },
+        {
+          "id": "RET-03",
+          "category": "Code Retrieval",
+          "question": "Where is database initialization performed?",
+          "validation_status": "repaired",
+          "generation_status": "success",
+          "repair_trigger": "context_echo",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Where is database initialization performed?'."
+          ]
+        },
+        {
+          "id": "GEN-02",
+          "category": "Code Generation",
+          "question": "Generate a unit test for authenticate_user function.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": []
+        },
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "validation_status": "semantic_mismatch",
+          "generation_status": "success",
+          "repair_trigger": "empty_output",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+          ]
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "validation_status": "semantic_mismatch",
+          "generation_status": "success",
+          "repair_trigger": "semantic_mismatch",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+          ]
+        }
+      ]
+    },
+    "codellama:latest": {
+      "total_failures": 11,
+      "failures_by_category": {
+        "Explanation": 2,
+        "Dependency Understanding": 1,
+        "Bug Analysis": 2,
+        "Code Generation": 1,
+        "Refactoring": 3,
+        "RAG-based Question": 2
+      },
+      "failure_details": [
+        {
+          "id": "EXP-01",
+          "category": "Explanation",
+          "question": "Explain the authentication flow.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": []
+        },
+        {
+          "id": "EXP-03",
+          "category": "Explanation",
+          "question": "Explain how user registration works.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": []
+        },
+        {
+          "id": "DEP-03",
+          "category": "Dependency Understanding",
+          "question": "Explain the dependency chain from API request to database.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Explain the dependency chain from API request to database.'."
+          ]
+        },
+        {
+          "id": "BUG-01",
+          "category": "Bug Analysis",
+          "question": "Identify the bug in this function.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": []
+        },
+        {
+          "id": "BUG-03",
+          "category": "Bug Analysis",
+          "question": "Identify the null-handling issue.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": []
+        },
+        {
+          "id": "GEN-01",
+          "category": "Code Generation",
+          "question": "Generate a validation function for email and password strength.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Generate a validation function for email and password strength.'.",
+            "Expected valid Python code block for Code Generation/Refactoring task, but none was found."
+          ]
+        },
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'.",
+            "Expected valid Python code block for Code Generation/Refactoring task, but none was found."
+          ]
+        },
+        {
+          "id": "REF-02",
+          "category": "Refactoring",
+          "question": "Remove duplicated logic between login and token refresh.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Expected valid Python code block for Code Generation/Refactoring task, but none was found."
+          ]
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'.",
+            "Expected valid Python code block for Code Generation/Refactoring task, but none was found."
+          ]
+        },
+        {
+          "id": "RAG-01",
+          "category": "RAG-based Question",
+          "question": "How does authentication work in this repository?",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": []
+        },
+        {
+          "id": "RAG-02",
+          "category": "RAG-based Question",
+          "question": "How does data flow from API to database?",
+          "validation_status": "fallback",
+          "generation_status": "fallback",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'How does data flow from API to database?'."
+          ]
+        }
+      ]
+    },
+    "deepseek-coder:1.3b": {
+      "total_failures": 3,
+      "failures_by_category": {
+        "Refactoring": 2,
+        "RAG-based Question": 1
+      },
+      "failure_details": [
+        {
+          "id": "REF-01",
+          "category": "Refactoring",
+          "question": "Refactor this function to reduce cyclomatic complexity.",
+          "validation_status": "valid",
+          "generation_status": "success",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Refactor this function to reduce cyclomatic complexity.'."
+          ]
+        },
+        {
+          "id": "REF-03",
+          "category": "Refactoring",
+          "question": "Improve this module while preserving behaviour.",
+          "validation_status": "semantic_mismatch",
+          "generation_status": "success",
+          "repair_trigger": "semantic_mismatch",
+          "failure_reasons": [
+            "Response fails topic relevance: does not address core task topics from 'Improve this module while preserving behaviour.'."
+          ]
+        },
+        {
+          "id": "RAG-03",
+          "category": "RAG-based Question",
+          "question": "Which modules are involved in payment processing?",
+          "validation_status": "valid",
+          "generation_status": "success",
+          "repair_trigger": null,
+          "failure_reasons": [
+            "Hallucination detected: cited repository file 'services/user_service.py' is not present in retrieved context."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+﻿[DevPilot] Auto-indexing sample project: C:\Users\sanya\.gemini\antigravity-ide\scratch\DevPilot-AI\test_projects\sample_project
+[DevPilot] Auto-indexing secondary project: C:\Users\sanya\.gemini\antigravity-ide\scratch\DevPilot-AI\test_projects\secondary_project
+All imports OK

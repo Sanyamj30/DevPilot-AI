@@ -1,0 +1,201 @@
+{
+  "overall": {
+    "latency": {
+      "mean": 61103.86,
+      "median": 33397.5,
+      "std": 68039.35,
+      "min": 2750,
+      "max": 369006,
+      "p95": 182245,
+      "p99": 259639
+    },
+    "accuracy": {
+      "mean": 0.68,
+      "median": 1.0,
+      "std": 0.47,
+      "min": 0.0,
+      "max": 1.0,
+      "p95": 1.0,
+      "p99": 1.0
+    },
+    "total_evaluations": 140
+  },
+  "by_model": {
+    "qwen2.5-coder:1.5b": {
+      "total_records": 35,
+      "static_records": 25,
+      "adaptive_records": 10,
+      "accuracy": {
+        "mean": 0.77,
+        "median": 1.0,
+        "std": 0.43,
+        "min": 0.0,
+        "max": 1.0,
+        "p95": 1.0,
+        "p99": 1.0
+      },
+      "latency_ms": {
+        "mean": 18794.4,
+        "median": 9316,
+        "std": 18478.35,
+        "min": 3350,
+        "max": 77387,
+        "p95": 60001,
+        "p99": 77387
+      },
+      "hallucination": {
+        "count": 1,
+        "rate": 0.0286,
+        "rate_pct": 2.86
+      },
+      "retrieval": {
+        "retrieval_success_rate": 0.9429,
+        "context_support_rate": 0.9714
+      },
+      "generation": {
+        "generation_success_rate": 1.0,
+        "syntax_validity_rate": 0.9429,
+        "repair_rate": 0.0571
+      },
+      "adaptive_evaluation": {
+        "total_rounds": 3,
+        "generated_tests": 10,
+        "executed_tests": 10,
+        "average_difficulty": 3.3,
+        "max_difficulty_reached": 5
+      }
+    },
+    "starcoder2:3b": {
+      "total_records": 35,
+      "static_records": 25,
+      "adaptive_records": 10,
+      "accuracy": {
+        "mean": 0.71,
+        "median": 1.0,
+        "std": 0.46,
+        "min": 0.0,
+        "max": 1.0,
+        "p95": 1.0,
+        "p99": 1.0
+      },
+      "latency_ms": {
+        "mean": 88271.8,
+        "median": 92851,
+        "std": 76657.51,
+        "min": 8450,
+        "max": 369006,
+        "p95": 259639,
+        "p99": 369006
+      },
+      "hallucination": {
+        "count": 0,
+        "rate": 0.0,
+        "rate_pct": 0.0
+      },
+      "retrieval": {
+        "retrieval_success_rate": 0.9429,
+        "context_support_rate": 1.0
+      },
+      "generation": {
+        "generation_success_rate": 0.9714,
+        "syntax_validity_rate": 0.3429,
+        "repair_rate": 0.6286
+      },
+      "adaptive_evaluation": {
+        "total_rounds": 3,
+        "generated_tests": 10,
+        "executed_tests": 10,
+        "average_difficulty": 3.3,
+        "max_difficulty_reached": 5
+      }
+    },
+    "codellama:latest": {
+      "total_records": 37,
+      "static_records": 25,
+      "adaptive_records": 12,
+      "accuracy": {
+        "mean": 0.46,
+        "median": 0.0,
+        "std": 0.51,
+        "min": 0.0,
+        "max": 1.0,
+        "p95": 1.0,
+        "p99": 1.0
+      },
+      "latency_ms": {
+        "mean": 103271.68,
+        "median": 113851,
+        "std": 76118.33,
+        "min": 9950,
+        "max": 251258,
+        "p95": 182480,
+        "p99": 251258
+      },
+      "hallucination": {
+        "count": 0,
+        "rate": 0.0,
+        "rate_pct": 0.0
+      },
+      "retrieval": {
+        "retrieval_success_rate": 0.9459,
+        "context_support_rate": 1.0
+      },
+      "generation": {
+        "generation_success_rate": 0.7027,
+        "syntax_validity_rate": 0.7027,
+        "repair_rate": 0.0
+      },
+      "adaptive_evaluation": {
+        "total_rounds": 3,
+        "generated_tests": 12,
+        "executed_tests": 12,
+        "average_difficulty": 3.5,
+        "max_difficulty_reached": 5
+      }
+    },
+    "deepseek-coder:1.3b": {
+      "total_records": 33,
+      "static_records": 25,
+      "adaptive_records": 8,
+      "accuracy": {
+        "mean": 0.79,
+        "median": 1.0,
+        "std": 0.42,
+        "min": 0.0,
+        "max": 1.0,
+        "p95": 1.0,
+        "p99": 1.0
+      },
+      "latency_ms": {
+        "mean": 29884.0,
+        "median": 24114,
+        "std": 34025.91,
+        "min": 2750,
+        "max": 194823,
+        "p95": 59078,
+        "p99": 194823
+      },
+      "hallucination": {
+        "count": 1,
+        "rate": 0.0303,
+        "rate_pct": 3.03
+      },
+      "retrieval": {
+        "retrieval_success_rate": 0.9394,
+        "context_support_rate": 0.9697
+      },
+      "generation": {
+        "generation_success_rate": 1.0,
+        "syntax_validity_rate": 0.9394,
+        "repair_rate": 0.0606
+      },
+      "adaptive_evaluation": {
+        "total_rounds": 3,
+        "generated_tests": 8,
+        "executed_tests": 8,
+        "average_difficulty": 3.5,
+        "max_difficulty_reached": 5
+      }
+    }
+  }
+}
